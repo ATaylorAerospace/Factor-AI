@@ -11,7 +11,7 @@ from factor.agents.prompts import KNOWLEDGE_PROMPT
 from factor.config import settings
 from factor.harness.circuit_breaker import CircuitBreaker
 from factor.harness.model_wrapper import GuardedBedrockModel
-from factor.tools.rag import search_synthetic_knowledge
+from factor.tools.rag import search_contract_corpus, search_synthetic_knowledge
 from factor.tools.classification import classify_domain
 from factor.tools.citations import extract_citations
 
@@ -38,7 +38,12 @@ def create_knowledge_agent(breaker: CircuitBreaker | None = None) -> Agent:
     agent = Agent(
         model=model,
         system_prompt=KNOWLEDGE_PROMPT,
-        tools=[search_synthetic_knowledge, classify_domain, extract_citations],
+        tools=[
+            search_synthetic_knowledge,
+            search_contract_corpus,
+            classify_domain,
+            extract_citations,
+        ],
     )
 
     logger.info("Created Knowledge Agent with model=%s guarded=%s",

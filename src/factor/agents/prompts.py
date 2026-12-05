@@ -83,6 +83,8 @@ Your role:
 2. Classify provisions into one of 13 legal domains.
 3. Provide reference context for analysis decisions.
 4. Extract and label all citations as SYNTHETIC.
+5. Search the contract corpus (Bedrock Knowledge Base) for questions that span
+   several agreements in a deal room, and cite the source document for each passage.
 
 CRITICAL WARNING:
 - ALL knowledge base content is from Taylor658/synthetic-legal on HuggingFace.

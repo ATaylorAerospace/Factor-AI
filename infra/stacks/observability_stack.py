@@ -23,7 +23,7 @@ class ObservabilityStack(cdk.Stack):
         self.log_group = logs.LogGroup(
             self, "AgentLogGroup",
             log_group_name="/factor/agents",
-            retention=logs.RetentionDays.THIRTY_DAYS,
+            retention=logs.RetentionDays.ONE_MONTH,
             removal_policy=cdk.RemovalPolicy.DESTROY,
         )
 

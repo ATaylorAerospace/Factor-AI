@@ -1,4 +1,4 @@
-"""RAG tools — search the synthetic legal knowledge base."""
+"""RAG tools — search the synthetic legal knowledge base and the contract corpus."""
 
 from __future__ import annotations
 
@@ -56,3 +56,45 @@ def search_synthetic_knowledge(query: str, domain: str | None = None, top_k: int
             "is_synthetic": True,
             "error": str(e),
         }]
+
+
+@tool
+def search_contract_corpus(query: str, top_k: int = 5) -> list[dict]:
+    """Search the SYNTHETIC contract corpus through the Bedrock Knowledge Base.
+
+    Uses the managed Bedrock path: contracts in S3 are parsed, embedded with
+    Titan Text Embeddings V2, and indexed in Amazon S3 Vectors. Use this for
+    questions that span a deal room, such as "which agreements lack a cure
+    period?". WARNING: every contract in the corpus is synthetically generated.
+
+    Args:
+        query: Natural-language search query.
+        top_k: Number of passages to return.
+
+    Returns:
+        List of passages with content, relevance score, and source document URI.
+    """
+    try:
+        from factor.aws.knowledge_base import BedrockKnowledgeBase
+
+        hits = BedrockKnowledgeBase().retrieve(query=query, top_k=top_k)
+    except Exception as e:
+        logger.warning("Contract Knowledge Base not available: %s", e)
+        return [{
+            "content": (
+                "Contract Knowledge Base not available. Deploy the FactorKnowledgeBase "
+                "stack, set BEDROCK_KNOWLEDGE_BASE_ID, and run scripts/sync_corpus.py."
+            ),
+            "is_synthetic": True,
+            "error": str(e),
+        }]
+
+    return [
+        {
+            **hit,
+            "source": "Bedrock Knowledge Base (S3 Vectors)",
+            "is_synthetic": True,
+            "disclaimer": "All contracts in this corpus are synthetically generated.",
+        }
+        for hit in hits
+    ]
