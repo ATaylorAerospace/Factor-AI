@@ -277,6 +277,7 @@ The corpus this path serves is specified in [`data/corpus/`](data/corpus/README.
 | Document types | NDA, lease, loan, merger, employment, license, supply |
 | Formats | 100 PDF · 70 DOCX · 30 TXT |
 | Difficulty | 120 clean · 50 paraphrased · 20 decoy · 10 stress |
+| Embedded images | 10 documents (5%), PDF and DOCX only |
 | Cross-document conflicts | 16 deal rooms with planted conflicts · 4 consistent controls |
 
 **Status:** the specs for all 200 documents are generated and committed (`python scripts/generate_corpus_specs.py`, seed 42). The contract text itself has not been written yet; it is written from the specs, rendered to `data/corpus/documents/` (git-ignored), and loaded with `scripts/sync_corpus.py`.

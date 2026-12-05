@@ -49,6 +49,7 @@
         }
       ],
       "target_pages": 9,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -93,6 +94,7 @@
         }
       ],
       "target_pages": 4,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -150,6 +152,7 @@
         }
       ],
       "target_pages": 5,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -208,6 +211,7 @@
         }
       ],
       "target_pages": 9,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -249,6 +253,7 @@
         }
       ],
       "target_pages": 5,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -292,6 +297,7 @@
         }
       ],
       "target_pages": 6,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -331,6 +337,11 @@
         }
       ],
       "target_pages": 8,
+      "image": {
+        "kind": "trademark_specimen",
+        "description": "Specimen of the licensed mark as an exhibit",
+        "is_synthetic": true
+      },
       "is_synthetic": true
     },
     {
@@ -376,6 +387,7 @@
         }
       ],
       "target_pages": 9,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -420,6 +432,7 @@
         }
       ],
       "target_pages": 8,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -476,6 +489,7 @@
         }
       ],
       "target_pages": 5,
+      "image": null,
       "is_synthetic": true
     }
   ],

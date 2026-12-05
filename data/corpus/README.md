@@ -30,6 +30,7 @@ A corpus of **200 synthetic contracts in 20 deal rooms**, built to exercise and 
 | Difficulty | 120 clean, 50 paraphrased, 20 decoy, 10 stress |
 | Missing provisions | 70 documents complete; 130 omit one to three provisions from the app's checklist for that type |
 | Planted risk signals | 545, drawn from `data/risk_rubric.json` |
+| Embedded images | 10 documents (5%), PDF and DOCX only: structure charts, org charts, repayment charts, a floor plan, a trademark specimen, a product diagram |
 | Cross-document conflicts | 16 deal rooms have a governing-law and/or liability-cap conflict; 4 are fully consistent controls |
 
 Difficulty levels:
@@ -44,7 +45,9 @@ Difficulty levels:
 - `specs/deal_NNN.json` — one deal room: parties, base governing law and liability cap, planted inconsistencies, and ten document specs.
 - `manifest.jsonl` — one line per document, for quick filtering.
 
-Each document spec has: `doc_id`, `deal_id`, `doc_type`, `format`, `file_path`, `difficulty`, `parties`, `governing_law`, `liability_cap`, `provisions_present`, `provisions_missing`, `risk_signals`, `target_pages`, and `is_synthetic`.
+Each document spec has: `doc_id`, `deal_id`, `doc_type`, `format`, `file_path`, `difficulty`, `parties`, `governing_law`, `liability_cap`, `provisions_present`, `provisions_missing`, `risk_signals`, `target_pages`, `image`, and `is_synthetic`.
+
+`image` is `null` for 190 documents. For the other 10 it gives the kind of image and a description. Every image is generated for the corpus and must not be a real logo, seal, signature, photograph, or plan. Plain-text documents never have one. The Knowledge Base default parser indexes text only, so these documents show what is lost when a contract carries content in an image.
 
 ## Regenerating
 

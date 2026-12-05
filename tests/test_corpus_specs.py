@@ -99,6 +99,15 @@ def test_planted_inconsistencies_match_the_documents(deals):
     assert consistent >= 4  # control deal rooms
 
 
+def test_five_percent_of_documents_have_an_image(documents):
+    with_image = [doc for doc in documents if doc["image"] is not None]
+    assert len(with_image) == 10  # 5% of 200
+    for doc in with_image:
+        assert doc["format"] in ("pdf", "docx")  # plain text cannot hold an image
+        assert doc["image"]["kind"] == gen.IMAGE_KINDS[doc["doc_type"]][0]
+        assert doc["image"]["is_synthetic"] is True
+
+
 def test_everything_is_marked_synthetic(deals, documents):
     assert all(deal["is_synthetic"] for deal in deals)
     assert all(doc["is_synthetic"] for doc in documents)

@@ -41,6 +41,20 @@ DOC_TYPES = ["nda", "lease", "loan", "merger", "employment", "license", "supply"
 DIFFICULTY_MIX = {"clean": 120, "paraphrased": 50, "decoy": 20, "stress": 10}
 FORMAT_MIX = {"pdf": 100, "docx": 70, "txt": 30}
 
+# 5% of the corpus embeds an image. Plain-text files cannot hold one, so image
+# documents are drawn only from the PDF and DOCX documents.
+IMAGE_DOC_COUNT = TOTAL_DOCS * 5 // 100
+IMAGE_FORMATS = ("pdf", "docx")
+IMAGE_KINDS = {
+    "nda": ("company_seal", "Embossed-style company seal beside the signature block"),
+    "lease": ("floor_plan", "Floor plan of the leased premises as an exhibit"),
+    "loan": ("repayment_chart", "Repayment schedule chart as an exhibit"),
+    "merger": ("structure_chart", "Post-closing corporate structure chart as an exhibit"),
+    "employment": ("org_chart", "Reporting-line organization chart as an exhibit"),
+    "license": ("trademark_specimen", "Specimen of the licensed mark as an exhibit"),
+    "supply": ("product_diagram", "Labelled product diagram in the specifications schedule"),
+}
+
 DIFFICULTY_NOTES = {
     "clean": "Standard drafting. Planted risk signals appear verbatim.",
     "paraphrased": (
@@ -154,6 +168,7 @@ def _build_document(
         "provisions_missing": missing,
         "risk_signals": _plant_risk_signals(present, rubric, difficulty, rng),
         "target_pages": rng.randint(20, 30) if difficulty == "stress" else rng.randint(4, 9),
+        "image": None,
         "is_synthetic": True,
     }
 
@@ -194,6 +209,27 @@ def _plant_inconsistencies(deal: dict, rng: random.Random) -> None:
         })
 
 
+def _assign_images(deals: list[dict], seed: int) -> None:
+    """Mark exactly IMAGE_DOC_COUNT PDF/DOCX documents as containing an image.
+
+    Uses its own random stream so the rest of the spec does not change when the
+    image share does.
+    """
+    rng = random.Random(f"{seed}-images")
+    eligible = [
+        doc for deal in deals for doc in deal["documents"] if doc["format"] in IMAGE_FORMATS
+    ]
+    for doc in rng.sample(eligible, IMAGE_DOC_COUNT):
+        kind, description = IMAGE_KINDS[doc["doc_type"]]
+        doc["image"] = {
+            "kind": kind,
+            "description": description,
+            # The image is generated for the corpus; it must not be a real
+            # logo, seal, signature, photograph, or plan.
+            "is_synthetic": True,
+        }
+
+
 def generate_corpus(seed: int = DEFAULT_SEED) -> list[dict]:
     """Return the full corpus as a list of deal-room specs."""
     rng = random.Random(seed)
@@ -228,6 +264,7 @@ def generate_corpus(seed: int = DEFAULT_SEED) -> list[dict]:
         _plant_inconsistencies(deal, rng)
         del deal["number"]
         deals.append(deal)
+    _assign_images(deals, seed)
     return deals
 
 
@@ -248,6 +285,7 @@ def write_corpus(deals: list[dict], out_dir: Path) -> int:
                 "file_path": doc["file_path"],
                 "provisions_missing": doc["provisions_missing"],
                 "risk_signal_count": len(doc["risk_signals"]),
+                "has_image": doc["image"] is not None,
                 "is_synthetic": True,
             }))
     (out_dir / "manifest.jsonl").write_text("\n".join(manifest_lines) + "\n")

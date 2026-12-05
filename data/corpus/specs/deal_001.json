@@ -53,6 +53,7 @@
         }
       ],
       "target_pages": 4,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -116,6 +117,7 @@
         }
       ],
       "target_pages": 6,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -167,6 +169,7 @@
         }
       ],
       "target_pages": 4,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -232,6 +235,11 @@
         }
       ],
       "target_pages": 26,
+      "image": {
+        "kind": "structure_chart",
+        "description": "Post-closing corporate structure chart as an exhibit",
+        "is_synthetic": true
+      },
       "is_synthetic": true
     },
     {
@@ -280,6 +288,7 @@
         }
       ],
       "target_pages": 6,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -331,6 +340,7 @@
         }
       ],
       "target_pages": 7,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -388,6 +398,7 @@
         }
       ],
       "target_pages": 4,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -431,6 +442,7 @@
         }
       ],
       "target_pages": 9,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -482,6 +494,7 @@
         }
       ],
       "target_pages": 7,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -540,6 +553,7 @@
         }
       ],
       "target_pages": 6,
+      "image": null,
       "is_synthetic": true
     }
   ],

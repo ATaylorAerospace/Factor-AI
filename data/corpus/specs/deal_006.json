@@ -55,6 +55,7 @@
         }
       ],
       "target_pages": 4,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -100,6 +101,7 @@
         }
       ],
       "target_pages": 5,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -158,6 +160,7 @@
         }
       ],
       "target_pages": 8,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -206,6 +209,7 @@
         }
       ],
       "target_pages": 9,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -245,6 +249,7 @@
         }
       ],
       "target_pages": 7,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -290,6 +295,7 @@
         }
       ],
       "target_pages": 4,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -339,6 +345,7 @@
         }
       ],
       "target_pages": 5,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -378,6 +385,7 @@
         }
       ],
       "target_pages": 30,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -424,6 +432,7 @@
         }
       ],
       "target_pages": 7,
+      "image": null,
       "is_synthetic": true
     },
     {
@@ -495,6 +504,7 @@
         }
       ],
       "target_pages": 8,
+      "image": null,
       "is_synthetic": true
     }
   ],
