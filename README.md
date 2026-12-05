@@ -89,7 +89,7 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 | 🎯 **Coordinator** | Orchestrates pipeline, delegates tasks, assembles results | `ingest_documents`, `analyze_provisions`, `search_knowledge`, `generate_report` | ✅ Stable |
 | 📄 **Ingestion** | Parses PDF/DOCX, chunks into provisions | `parse_pdf`, `parse_docx`, `chunk_provisions` | ✅ Stable |
 | 🔍 **Analysis** | Detects types, scores risk, finds gaps, compares | `detect_provision_type`, `score_risk`, `find_gaps`, `compare_across_documents` | ✅ Stable |
-| 📚 **Knowledge** | Searches synthetic KB, classifies domains, extracts citations | `search_synthetic_knowledge`, `classify_domain`, `extract_citations` | ✅ Stable |
+| 📚 **Knowledge** | Searches synthetic KB and the contract corpus, classifies domains, extracts citations | `search_synthetic_knowledge`, `search_contract_corpus`, `classify_domain`, `extract_citations` | ✅ Stable |
 | 📊 **Reporting** | Builds reports, exports Excel/HTML | `build_risk_report`, `export_excel`, `export_html` | ✅ Stable |
 
 ---
@@ -104,6 +104,7 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 - 🗂️ **Per-Document Attribution** - Every risk score and gap names its source file, clause type, and a text excerpt, in the dashboard and in exports
 - 🧯 **Resilient Batches** - Corrupt, password-protected, or scanned (image-only) files are reported as *not analyzed* while the rest of the batch completes
 - 📚 **RAG Knowledge Search** - Synthetic legal knowledge base (Taylor658/synthetic-legal)
+- 🗄️ **Managed Contract Corpus** - Contracts in S3 indexed by a Bedrock Knowledge Base on Amazon S3 Vectors (no OpenSearch)
 - 📋 **Structured Reports** - Executive summary, risk assessment, gap analysis, comparison results
 - 📥 **Export** - One-click download of Excel (with disclaimer tab) and HTML (with disclaimers on every page)
 - ⚡ **SSE Streaming** - Real-time, per-document progress via Server-Sent Events; parsing and scoring run off the event loop so the server stays responsive
@@ -131,7 +132,7 @@ factor/
 │   ├── tools/               # @tool decorated functions + contract-type detection
 │   ├── knowledge/           # ChromaDB vector store + dataset loader
 │   ├── models/              # Pydantic data models
-│   ├── aws/                 # Bedrock, AgentCore, S3, Cognito
+│   ├── aws/                 # Bedrock, Knowledge Base, AgentCore, S3, Cognito
 │   ├── reporting/           # HTML report templates
 │   ├── db/                  # Session store (thread-safe)
 │   ├── app.py               # FastAPI + SSE streaming
@@ -212,6 +213,62 @@ docker compose up -d phoenix
 
 ---
 
+## 🗄️ Managed Bedrock Path: Contract Corpus on S3 Vectors
+
+The contract corpus is served through the managed Bedrock path. Documents live in S3, a Bedrock Knowledge Base parses and embeds them, and agents retrieve passages through a tool.
+
+```
+s3://<documents-bucket>/corpus/      contract corpus (PDF, DOCX, TXT)
+        │  ingestion job
+        ▼
+Bedrock Knowledge Base               default parser · fixed-size chunks (512 tokens, 15% overlap)
+        │  Titan Text Embeddings V2 (1024 dimensions)
+        ▼
+Amazon S3 Vectors index              cosine · float32
+        │  bedrock:Retrieve
+        ▼
+search_contract_corpus tool          Knowledge Agent
+```
+
+### The vector store is S3 Vectors, and cannot become OpenSearch
+
+OpenSearch Serverless bills by the hour even when idle, and the Bedrock console's quick-create flow selects it. This repo never uses the console flow, and three things keep it that way:
+
+| Safeguard | Where | What it does |
+|-----------|-------|--------------|
+| Explicit storage type | `infra/stacks/knowledge_base_stack.py` | The Knowledge Base is declared with `StorageConfiguration.Type = S3_VECTORS` and a vector bucket and index created in the same stack |
+| Synth-time guard | `infra/stacks/guards.py` | A CDK aspect on the whole app fails `cdk synth` / `cdk deploy` if any Knowledge Base uses another storage type, or if any OpenSearch resource appears in any stack |
+| Tests in CI | `tests/test_infra/` | Assert the synthesized template uses `S3_VECTORS`, contains no OpenSearch resource, and that the guard rejects an OpenSearch-backed Knowledge Base |
+
+The application code only queries the Knowledge Base and starts ingestion jobs. It never creates one, so it cannot create one with a different vector store.
+
+### Deploy and load the corpus
+
+```bash
+# 1. Provision the bucket, vector index, and Knowledge Base
+cd infra && cdk deploy FactorStorage FactorKnowledgeBase
+
+# 2. Copy the stack outputs into the environment
+export FACTOR_S3_BUCKET=<BucketName>
+export BEDROCK_KNOWLEDGE_BASE_ID=<KnowledgeBaseId>
+export BEDROCK_KB_DATA_SOURCE_ID=<DataSourceId>
+
+# 3. Upload the corpus and run ingestion
+python scripts/sync_corpus.py path/to/corpus --wait
+```
+
+Titan Text Embeddings V2 must be available to the account in the deployment Region. Ingestion uses the Knowledge Base default parser, so there are no Bedrock Data Automation or model-parsing charges; costs are embedding tokens plus S3 Vectors storage and queries.
+
+| Env Var | Default | Description |
+|---------|---------|-------------|
+| `BEDROCK_KNOWLEDGE_BASE_ID` | *(empty)* | Knowledge Base ID from the `FactorKnowledgeBase` stack |
+| `BEDROCK_KB_DATA_SOURCE_ID` | *(empty)* | Data source ID, needed to start ingestion jobs |
+| `FACTOR_CORPUS_PREFIX` | `corpus/` | S3 prefix the Knowledge Base ingests from |
+
+The synthetic legal reference dataset (Taylor658/synthetic-legal) still uses local ChromaDB; only the contract corpus goes through the Knowledge Base.
+
+---
+
 ## 🏁 Getting Started
 
 ### Prerequisites
@@ -275,7 +332,8 @@ pytest tests/ -v --cov=src/factor
 | 💰 **Cost Guardrail** | Custom circuit breaker harness | Budget + loop-detection hard halt |
 | 🔐 **Identity** | Bedrock AgentCore Identity / Cognito | Authentication |
 | 🔢 **Embeddings** | sentence-transformers | Vector embeddings |
-| 📚 **Vector Store** | ChromaDB (local) / Bedrock KB (prod) | Dataset indexing |
+| 📚 **Vector Store (reference data)** | ChromaDB (local) | Synthetic legal dataset indexing |
+| 🗄️ **Contract Corpus RAG** | Bedrock Knowledge Base + Amazon S3 Vectors + Titan Text Embeddings V2 | Managed ingestion, embedding, retrieval |
 | ☁️ **Storage** | Amazon S3 | Document storage |
 | 🗄️ **Metadata** | Amazon DynamoDB | Session + results |
 | 📄 **Doc Parsing** | PyMuPDF + python-docx + pdfplumber | Text extraction |

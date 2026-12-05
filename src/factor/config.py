@@ -23,6 +23,12 @@ class Settings(BaseSettings):
     agentcore_memory_store_id: str = "factor-memory"
     agentcore_gateway_id: str = "factor-gateway"
 
+    # Bedrock Knowledge Base (managed RAG over the contract corpus; S3 Vectors store).
+    # IDs come from the FactorKnowledgeBase CDK stack outputs.
+    bedrock_knowledge_base_id: str = ""
+    bedrock_kb_data_source_id: str = ""
+    factor_corpus_prefix: str = "corpus/"
+
     # Application
     factor_env: Literal["development", "staging", "production"] = "development"
     factor_knowledge_path: str = "./data/chroma"

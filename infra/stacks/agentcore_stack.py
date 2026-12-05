@@ -16,6 +16,7 @@ class AgentCoreStack(cdk.Stack):
         construct_id: str,
         storage_stack,
         auth_stack,
+        knowledge_base_stack=None,
         **kwargs,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
@@ -51,5 +52,14 @@ class AgentCoreStack(cdk.Stack):
                 resources=[auth_stack.user_pool.user_pool_arn],
             )
         )
+
+        if knowledge_base_stack is not None:
+            # Query-only access to the contract Knowledge Base.
+            self.agent_role.add_to_policy(
+                iam.PolicyStatement(
+                    actions=["bedrock:Retrieve"],
+                    resources=[knowledge_base_stack.knowledge_base.attr_knowledge_base_arn],
+                )
+            )
 
         cdk.CfnOutput(self, "AgentRoleArn", value=self.agent_role.role_arn)
