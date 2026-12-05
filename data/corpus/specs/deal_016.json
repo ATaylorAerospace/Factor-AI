@@ -1,0 +1,533 @@
+{
+  "deal_id": "deal_016",
+  "deal_name": "Project Sorrelgate",
+  "buyer": "Yarrowcrest Systems Corp.",
+  "target": "Ostrelholt Technologies Inc.",
+  "counterparties": [
+    "Zephrenmere Systems Corp.",
+    "Eskelwick Properties LLC",
+    "Aldermere Biosciences Inc."
+  ],
+  "governing_law": "Delaware",
+  "liability_cap": "$500,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_016_doc_01",
+      "deal_id": "deal_016",
+      "doc_type": "merger",
+      "format": "pdf",
+      "file_path": "deal_016/deal_016_doc_01_merger.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Yarrowcrest Systems Corp.",
+        "Ostrelholt Technologies Inc."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "materiality threshold",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "punitive damages",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "no assignment",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "reasonable term",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "narrow definition",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_016_doc_02",
+      "deal_id": "deal_016",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_016/deal_016_doc_02_employment.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ostrelholt Technologies Inc.",
+        "Ysolde Ilvaneholt"
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "indemnification"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_016_doc_03",
+      "deal_id": "deal_016",
+      "doc_type": "license",
+      "format": "docx",
+      "file_path": "deal_016/deal_016_doc_03_license.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Yarrowcrest Systems Corp.",
+        "Ostrelholt Technologies Inc."
+      ],
+      "governing_law": "England and Wales",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "perpetual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "aggregate limit",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_016_doc_04",
+      "deal_id": "deal_016",
+      "doc_type": "supply",
+      "format": "docx",
+      "file_path": "deal_016/deal_016_doc_04_supply.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Yarrowcrest Systems Corp.",
+        "Eskelwick Properties LLC"
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "narrow definition",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "industry standard",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_016_doc_05",
+      "deal_id": "deal_016",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_016/deal_016_doc_05_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Yarrowcrest Systems Corp.",
+        "Ostrelholt Technologies Inc."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "all industries",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_016_doc_06",
+      "deal_id": "deal_016",
+      "doc_type": "lease",
+      "format": "docx",
+      "file_path": "deal_016/deal_016_doc_06_lease.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Yarrowcrest Systems Corp.",
+        "Zephrenmere Systems Corp."
+      ],
+      "governing_law": "England and Wales",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "unlimited",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_016_doc_07",
+      "deal_id": "deal_016",
+      "doc_type": "loan",
+      "format": "docx",
+      "file_path": "deal_016/deal_016_doc_07_loan.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Yarrowcrest Systems Corp.",
+        "Ostrelholt Technologies Inc."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "representations_warranties",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "indemnification"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "materiality threshold",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no wind-down",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_016_doc_08",
+      "deal_id": "deal_016",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_016/deal_016_doc_08_merger.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Yarrowcrest Systems Corp.",
+        "Aldermere Biosciences Inc."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "one-sided limitation",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "no assignment",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "includes pandemic",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_016_doc_09",
+      "deal_id": "deal_016",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_016/deal_016_doc_09_employment.pdf",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Ostrelholt Technologies Inc.",
+        "Davor Pelhamford"
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "confidentiality",
+        "governing_law",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "severability",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "overly broad scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_016_doc_10",
+      "deal_id": "deal_016",
+      "doc_type": "license",
+      "format": "txt",
+      "file_path": "deal_016/deal_016_doc_10_license.txt",
+      "difficulty": "stress",
+      "difficulty_note": "Long document with irregular numbering, schedules, and tables.",
+      "parties": [
+        "Yarrowcrest Systems Corp.",
+        "Eskelwick Properties LLC"
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "limitation_of_liability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "limited survival period",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 23,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "governing_law",
+      "majority_value": "Delaware",
+      "conflicting_value": "England and Wales",
+      "doc_ids": [
+        "deal_016_doc_03",
+        "deal_016_doc_06"
+      ]
+    },
+    {
+      "type": "liability_cap",
+      "majority_value": "$500,000",
+      "conflicting_value": "$5,000,000",
+      "doc_ids": [
+        "deal_016_doc_04"
+      ]
+    }
+  ]
+}

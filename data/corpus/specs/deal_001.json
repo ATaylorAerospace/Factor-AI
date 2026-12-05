@@ -1,0 +1,556 @@
+{
+  "deal_id": "deal_001",
+  "deal_name": "Project Quillonvale",
+  "buyer": "Ilvanewick Industries Inc.",
+  "target": "Ulvarridge Capital Partners LP",
+  "counterparties": [
+    "Brackwick Biosciences Inc.",
+    "Zephrenfield Capital Partners LP",
+    "Farrowvale Properties LLC"
+  ],
+  "governing_law": "Ontario",
+  "liability_cap": "fees paid in the preceding 12 months",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_001_doc_01",
+      "deal_id": "deal_001",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_001/deal_001_doc_01_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ilvanewick Industries Inc.",
+        "Ulvarridge Capital Partners LP"
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "reasonable term",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "limited duration",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_001_doc_02",
+      "deal_id": "deal_001",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_001/deal_001_doc_02_lease.pdf",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Ilvanewick Industries Inc.",
+        "Farrowvale Properties LLC"
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "limitation_of_liability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no wind-down",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "capped",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "short notice",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "knowledge qualifier absent",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_001_doc_03",
+      "deal_id": "deal_001",
+      "doc_type": "loan",
+      "format": "docx",
+      "file_path": "deal_001/deal_001_doc_03_loan.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ilvanewick Industries Inc.",
+        "Ulvarridge Capital Partners LP"
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_001_doc_04",
+      "deal_id": "deal_001",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_001/deal_001_doc_04_merger.docx",
+      "difficulty": "stress",
+      "difficulty_note": "Long document with irregular numbering, schedules, and tables.",
+      "parties": [
+        "Ilvanewick Industries Inc.",
+        "Zephrenfield Capital Partners LP"
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "change_of_control",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "materiality threshold",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "gross negligence excluded",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "no carve-outs",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 26,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_001_doc_05",
+      "deal_id": "deal_001",
+      "doc_type": "employment",
+      "format": "docx",
+      "file_path": "deal_001/deal_001_doc_05_employment.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvarridge Capital Partners LP",
+        "Corwin Lorrinridge"
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "overly broad scope",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "reasonable",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_001_doc_06",
+      "deal_id": "deal_001",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_001/deal_001_doc_06_license.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ilvanewick Industries Inc.",
+        "Brackwick Biosciences Inc."
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "no carve-outs",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "direct damages only",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_001_doc_07",
+      "deal_id": "deal_001",
+      "doc_type": "supply",
+      "format": "docx",
+      "file_path": "deal_001/deal_001_doc_07_supply.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ilvanewick Industries Inc.",
+        "Ulvarridge Capital Partners LP"
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "limitation_of_liability",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "sole expense",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no pandemic",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_001_doc_08",
+      "deal_id": "deal_001",
+      "doc_type": "nda",
+      "format": "docx",
+      "file_path": "deal_001/deal_001_doc_08_nda.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ilvanewick Industries Inc.",
+        "Farrowvale Properties LLC"
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "all industries",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_001_doc_09",
+      "deal_id": "deal_001",
+      "doc_type": "lease",
+      "format": "docx",
+      "file_path": "deal_001/deal_001_doc_09_lease.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ilvanewick Industries Inc.",
+        "Ulvarridge Capital Partners LP"
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "entire_agreement"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "reasonable venue",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no termination right",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "materiality threshold",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_001_doc_10",
+      "deal_id": "deal_001",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_001/deal_001_doc_10_loan.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ilvanewick Industries Inc.",
+        "Zephrenfield Capital Partners LP"
+      ],
+      "governing_law": "Ontario",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "entire_agreement",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "force_majeure",
+        "notice",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "no cap",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no wind-down",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "no assignment",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "liability_cap",
+      "majority_value": "fees paid in the preceding 12 months",
+      "conflicting_value": "$500,000",
+      "doc_ids": [
+        "deal_001_doc_04"
+      ]
+    }
+  ]
+}

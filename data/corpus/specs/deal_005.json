@@ -1,0 +1,556 @@
+{
+  "deal_id": "deal_005",
+  "deal_name": "Project Garnetfield",
+  "buyer": "Ravenelholt Capital Partners LP",
+  "target": "Farrowgate Technologies Inc.",
+  "counterparties": [
+    "Jorvikholt Industries Inc.",
+    "Zephrenmere Properties LLC",
+    "Ravenelholt Industries Inc."
+  ],
+  "governing_law": "Washington",
+  "liability_cap": "fees paid in the preceding 12 months",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_005_doc_01",
+      "deal_id": "deal_005",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_005/deal_005_doc_01_license.pdf",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Ravenelholt Capital Partners LP",
+        "Farrowgate Technologies Inc."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "one-sided limitation",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "knowledge qualified",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_005_doc_02",
+      "deal_id": "deal_005",
+      "doc_type": "supply",
+      "format": "txt",
+      "file_path": "deal_005/deal_005_doc_02_supply.txt",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ravenelholt Capital Partners LP",
+        "Ravenelholt Industries Inc."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "broad scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_005_doc_03",
+      "deal_id": "deal_005",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_005/deal_005_doc_03_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ravenelholt Capital Partners LP",
+        "Farrowgate Technologies Inc."
+      ],
+      "governing_law": null,
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "entire_agreement",
+        "notice"
+      ],
+      "provisions_missing": [
+        "governing_law",
+        "indemnification",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "overly broad definition",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "specific industry",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_005_doc_04",
+      "deal_id": "deal_005",
+      "doc_type": "lease",
+      "format": "txt",
+      "file_path": "deal_005/deal_005_doc_04_lease.txt",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ravenelholt Capital Partners LP",
+        "Zephrenmere Properties LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_005_doc_05",
+      "deal_id": "deal_005",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_005/deal_005_doc_05_loan.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ravenelholt Capital Partners LP",
+        "Farrowgate Technologies Inc."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "no cap",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_005_doc_06",
+      "deal_id": "deal_005",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_005/deal_005_doc_06_merger.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ravenelholt Capital Partners LP",
+        "Jorvikholt Industries Inc."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "knowledge qualifier absent",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "perpetual",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_005_doc_07",
+      "deal_id": "deal_005",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_005/deal_005_doc_07_employment.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Farrowgate Technologies Inc.",
+        "Corwin Tavishwick"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "entire_agreement"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "overly broad definition",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "unlimited",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_005_doc_08",
+      "deal_id": "deal_005",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_005/deal_005_doc_08_license.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ravenelholt Capital Partners LP",
+        "Ravenelholt Industries Inc."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "punitive damages",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_005_doc_09",
+      "deal_id": "deal_005",
+      "doc_type": "supply",
+      "format": "txt",
+      "file_path": "deal_005/deal_005_doc_09_supply.txt",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ravenelholt Capital Partners LP",
+        "Farrowgate Technologies Inc."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "force_majeure",
+        "representations_warranties",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "limitation_of_liability",
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no wind-down",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "gross negligence excluded",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no pandemic",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_005_doc_10",
+      "deal_id": "deal_005",
+      "doc_type": "nda",
+      "format": "docx",
+      "file_path": "deal_005/deal_005_doc_10_nda.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ravenelholt Capital Partners LP",
+        "Zephrenmere Properties LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "reasonable geographic scope",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "unlimited",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": []
+}

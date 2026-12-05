@@ -145,9 +145,9 @@ factor/
 │       ├── api/             # API client
 │       └── types/           # TypeScript types
 ├── tests/                   # pytest test suite
-├── scripts/                 # Seed KB, generate samples, deploy, benchmark
+├── scripts/                 # Seed KB, corpus specs + sync, samples, deploy, benchmark
 ├── policies/                # Cedar policy files
-├── data/                    # Provision definitions, risk rubric, samples
+├── data/                    # Provision definitions, risk rubric, samples, corpus specs
 ├── infra/                   # AWS CDK stacks
 ├── docker-compose.yml       # Self-hosted Arize Phoenix (telemetry)
 └── docker/                  # API + Frontend Dockerfiles, docker-compose
@@ -266,6 +266,20 @@ Titan Text Embeddings V2 must be available to the account in the deployment Regi
 | `FACTOR_CORPUS_PREFIX` | `corpus/` | S3 prefix the Knowledge Base ingests from |
 
 The synthetic legal reference dataset (Taylor658/synthetic-legal) still uses local ChromaDB; only the contract corpus goes through the Knowledge Base.
+
+### The corpus: 200 synthetic contracts in 20 deal rooms
+
+The corpus this path serves is specified in [`data/corpus/`](data/corpus/README.md). Each document has a spec stating its type, parties, governing law, liability cap, present and deliberately missing provisions, and planted risk signals, so the specs are also the answer key for measuring detection, gap analysis, scoring, and cross-document comparison.
+
+| Dimension | Mix |
+|-----------|-----|
+| Deal rooms | 20 × 10 documents |
+| Document types | NDA, lease, loan, merger, employment, license, supply |
+| Formats | 100 PDF · 70 DOCX · 30 TXT |
+| Difficulty | 120 clean · 50 paraphrased · 20 decoy · 10 stress |
+| Cross-document conflicts | 16 deal rooms with planted conflicts · 4 consistent controls |
+
+**Status:** the specs for all 200 documents are generated and committed (`python scripts/generate_corpus_specs.py`, seed 42). The contract text itself has not been written yet; it is written from the specs, rendered to `data/corpus/documents/` (git-ignored), and loaded with `scripts/sync_corpus.py`.
 
 ---
 

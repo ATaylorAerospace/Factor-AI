@@ -1,0 +1,530 @@
+{
+  "deal_id": "deal_009",
+  "deal_name": "Project Ilvanefield",
+  "buyer": "Ulvargate Industries Inc.",
+  "target": "Quillonfield Logistics Ltd.",
+  "counterparties": [
+    "Farrowcrest Biosciences Inc.",
+    "Sorrelwick Holdings LLC",
+    "Corvelwick Capital Partners LP"
+  ],
+  "governing_law": "Texas",
+  "liability_cap": "two times annual fees",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_009_doc_01",
+      "deal_id": "deal_009",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_009/deal_009_doc_01_merger.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvargate Industries Inc.",
+        "Quillonfield Logistics Ltd."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "two times annual fees",
+      "provisions_present": [
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "notice",
+        "entire_agreement",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "representations_warranties",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "gross negligence excluded",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "veto right",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_009_doc_02",
+      "deal_id": "deal_009",
+      "doc_type": "employment",
+      "format": "docx",
+      "file_path": "deal_009/deal_009_doc_02_employment.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Quillonfield Logistics Ltd.",
+        "Davor Yarrowholt"
+      ],
+      "governing_law": "Texas",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "perpetual",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_009_doc_03",
+      "deal_id": "deal_009",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_009/deal_009_doc_03_license.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvargate Industries Inc.",
+        "Quillonfield Logistics Ltd."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "two times annual fees",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "public information excluded",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "capped",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "one-sided limitation",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_009_doc_04",
+      "deal_id": "deal_009",
+      "doc_type": "supply",
+      "format": "docx",
+      "file_path": "deal_009/deal_009_doc_04_supply.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ulvargate Industries Inc.",
+        "Sorrelwick Holdings LLC"
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "two times annual fees",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "reasonable cap amount",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_009_doc_05",
+      "deal_id": "deal_009",
+      "doc_type": "nda",
+      "format": "docx",
+      "file_path": "deal_009/deal_009_doc_05_nda.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ulvargate Industries Inc.",
+        "Quillonfield Logistics Ltd."
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "reasonable",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_009_doc_06",
+      "deal_id": "deal_009",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_009/deal_009_doc_06_lease.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvargate Industries Inc.",
+        "Farrowcrest Biosciences Inc."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "two times annual fees",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "indemnification"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "narrow definition",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_009_doc_07",
+      "deal_id": "deal_009",
+      "doc_type": "loan",
+      "format": "docx",
+      "file_path": "deal_009/deal_009_doc_07_loan.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvargate Industries Inc.",
+        "Quillonfield Logistics Ltd."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "two times annual fees",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "broad indemnification",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "short notice",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_009_doc_08",
+      "deal_id": "deal_009",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_009/deal_009_doc_08_merger.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ulvargate Industries Inc.",
+        "Corvelwick Capital Partners LP"
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "two times annual fees",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "change_of_control",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "mutual termination rights",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "limited duration",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "reasonable term",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "termination if extended",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 5,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_009_doc_09",
+      "deal_id": "deal_009",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_009/deal_009_doc_09_employment.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Quillonfield Logistics Ltd.",
+        "Tobin Garnetwick"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "termination"
+      ],
+      "risk_signals": [],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_009_doc_10",
+      "deal_id": "deal_009",
+      "doc_type": "license",
+      "format": "docx",
+      "file_path": "deal_009/deal_009_doc_10_license.docx",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Ulvargate Industries Inc.",
+        "Sorrelwick Holdings LLC"
+      ],
+      "governing_law": null,
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "governing_law"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "sole expense",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "broad scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "governing_law",
+      "majority_value": "Texas",
+      "conflicting_value": "Illinois",
+      "doc_ids": [
+        "deal_009_doc_05",
+        "deal_009_doc_09"
+      ]
+    },
+    {
+      "type": "liability_cap",
+      "majority_value": "two times annual fees",
+      "conflicting_value": "$500,000",
+      "doc_ids": [
+        "deal_009_doc_10"
+      ]
+    }
+  ]
+}

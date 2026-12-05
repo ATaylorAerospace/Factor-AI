@@ -1,0 +1,505 @@
+{
+  "deal_id": "deal_015",
+  "deal_name": "Project Marlowfield",
+  "buyer": "Ulvarfield Industries Inc.",
+  "target": "Quilloncrest Holdings LLC",
+  "counterparties": [
+    "Tavishfield Technologies Inc.",
+    "Lorrinmere Logistics Ltd.",
+    "Norvanecrest Technologies Inc."
+  ],
+  "governing_law": "Texas",
+  "liability_cap": "fees paid in the preceding 12 months",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_015_doc_01",
+      "deal_id": "deal_015",
+      "doc_type": "nda",
+      "format": "docx",
+      "file_path": "deal_015/deal_015_doc_01_nda.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvarfield Industries Inc.",
+        "Quilloncrest Holdings LLC"
+      ],
+      "governing_law": "Texas",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [
+        "non_compete"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "overly broad definition",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_015_doc_02",
+      "deal_id": "deal_015",
+      "doc_type": "lease",
+      "format": "txt",
+      "file_path": "deal_015/deal_015_doc_02_lease.txt",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ulvarfield Industries Inc.",
+        "Norvanecrest Technologies Inc."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "broad indemnification",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "direct damages only",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "includes pandemic",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_015_doc_03",
+      "deal_id": "deal_015",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_015/deal_015_doc_03_loan.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvarfield Industries Inc.",
+        "Quilloncrest Holdings LLC"
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "capped",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_015_doc_04",
+      "deal_id": "deal_015",
+      "doc_type": "merger",
+      "format": "pdf",
+      "file_path": "deal_015/deal_015_doc_04_merger.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvarfield Industries Inc.",
+        "Lorrinmere Logistics Ltd."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "industry standard",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "punitive damages",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "reasonable venue",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "reasonable term",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "narrow definition",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_015_doc_05",
+      "deal_id": "deal_015",
+      "doc_type": "employment",
+      "format": "docx",
+      "file_path": "deal_015/deal_015_doc_05_employment.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Quilloncrest Holdings LLC",
+        "Tobin Norvanestone"
+      ],
+      "governing_law": "Texas",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "non_compete",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_015_doc_06",
+      "deal_id": "deal_015",
+      "doc_type": "license",
+      "format": "docx",
+      "file_path": "deal_015/deal_015_doc_06_license.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvarfield Industries Inc.",
+        "Tavishfield Technologies Inc."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "confidentiality"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "direct damages only",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_015_doc_07",
+      "deal_id": "deal_015",
+      "doc_type": "supply",
+      "format": "docx",
+      "file_path": "deal_015/deal_015_doc_07_supply.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ulvarfield Industries Inc.",
+        "Quilloncrest Holdings LLC"
+      ],
+      "governing_law": null,
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "governing_law",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "narrow definition",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_015_doc_08",
+      "deal_id": "deal_015",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_015/deal_015_doc_08_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvarfield Industries Inc.",
+        "Norvanecrest Technologies Inc."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "termination",
+        "governing_law",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "non_assignment"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "reasonable geographic scope",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_015_doc_09",
+      "deal_id": "deal_015",
+      "doc_type": "lease",
+      "format": "docx",
+      "file_path": "deal_015/deal_015_doc_09_lease.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvarfield Industries Inc.",
+        "Quilloncrest Holdings LLC"
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "indemnification"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "narrow definition",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_015_doc_10",
+      "deal_id": "deal_015",
+      "doc_type": "loan",
+      "format": "txt",
+      "file_path": "deal_015/deal_015_doc_10_loan.txt",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ulvarfield Industries Inc.",
+        "Lorrinmere Logistics Ltd."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "no materiality qualifier",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": []
+}

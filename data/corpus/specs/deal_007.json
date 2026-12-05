@@ -1,0 +1,517 @@
+{
+  "deal_id": "deal_007",
+  "deal_name": "Project Quillonford",
+  "buyer": "Tavishfield Biosciences Inc.",
+  "target": "Lorringate Properties LLC",
+  "counterparties": [
+    "Norvaneholt Holdings LLC",
+    "Ulvarholt Industries Inc.",
+    "Keswinstone Properties LLC"
+  ],
+  "governing_law": "Illinois",
+  "liability_cap": "$500,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_007_doc_01",
+      "deal_id": "deal_007",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_007/deal_007_doc_01_employment.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Lorringate Properties LLC",
+        "Elska Lorringate"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "entire_agreement",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "specific industry",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_007_doc_02",
+      "deal_id": "deal_007",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_007/deal_007_doc_02_license.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Tavishfield Biosciences Inc.",
+        "Keswinstone Properties LLC"
+      ],
+      "governing_law": null,
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "notice"
+      ],
+      "provisions_missing": [
+        "governing_law",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_007_doc_03",
+      "deal_id": "deal_007",
+      "doc_type": "supply",
+      "format": "pdf",
+      "file_path": "deal_007/deal_007_doc_03_supply.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Tavishfield Biosciences Inc.",
+        "Lorringate Properties LLC"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "proportional to fees",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 5,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_007_doc_04",
+      "deal_id": "deal_007",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_007/deal_007_doc_04_nda.pdf",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Tavishfield Biosciences Inc.",
+        "Ulvarholt Industries Inc."
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "reasonable term",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "overly broad scope",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no wind-down",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "reasonable venue",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_007_doc_05",
+      "deal_id": "deal_007",
+      "doc_type": "lease",
+      "format": "txt",
+      "file_path": "deal_007/deal_007_doc_05_lease.txt",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Tavishfield Biosciences Inc.",
+        "Lorringate Properties LLC"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "force_majeure",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "limitation_of_liability",
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "knowledge qualified",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_007_doc_06",
+      "deal_id": "deal_007",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_007/deal_007_doc_06_loan.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Tavishfield Biosciences Inc.",
+        "Norvaneholt Holdings LLC"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "proportional to fees",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "veto right",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_007_doc_07",
+      "deal_id": "deal_007",
+      "doc_type": "merger",
+      "format": "txt",
+      "file_path": "deal_007/deal_007_doc_07_merger.txt",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Tavishfield Biosciences Inc.",
+        "Lorringate Properties LLC"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "non_compete",
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "low_risk",
+          "signal": "reasonable conditions",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_007_doc_08",
+      "deal_id": "deal_007",
+      "doc_type": "employment",
+      "format": "docx",
+      "file_path": "deal_007/deal_007_doc_08_employment.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Lorringate Properties LLC",
+        "Osric Wexmoorfield"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "perpetual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "overly broad definition",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_007_doc_09",
+      "deal_id": "deal_007",
+      "doc_type": "license",
+      "format": "txt",
+      "file_path": "deal_007/deal_007_doc_09_license.txt",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Tavishfield Biosciences Inc.",
+        "Lorringate Properties LLC"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "mutual termination rights",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "aggregate limit",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_007_doc_10",
+      "deal_id": "deal_007",
+      "doc_type": "supply",
+      "format": "docx",
+      "file_path": "deal_007/deal_007_doc_10_supply.docx",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Tavishfield Biosciences Inc.",
+        "Ulvarholt Industries Inc."
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "severability"
+      ],
+      "provisions_missing": [
+        "waiver"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "one-sided limitation",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no termination right",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "liability_cap",
+      "majority_value": "$500,000",
+      "conflicting_value": "fees paid in the preceding 12 months",
+      "doc_ids": [
+        "deal_007_doc_06"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+  "deal_id": "deal_003",
+  "deal_name": "Project Zephrenfield",
+  "buyer": "Garnetmere Technologies Inc.",
+  "target": "Ilvanecrest Capital Partners LP",
+  "counterparties": [
+    "Dunmarmere Capital Partners LP",
+    "Haldenholt Logistics Ltd.",
+    "Jorvikwick Logistics Ltd."
+  ],
+  "governing_law": "Illinois",
+  "liability_cap": "fees paid in the preceding 12 months",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_003_doc_01",
+      "deal_id": "deal_003",
+      "doc_type": "supply",
+      "format": "docx",
+      "file_path": "deal_003/deal_003_doc_01_supply.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Garnetmere Technologies Inc.",
+        "Ilvanecrest Capital Partners LP"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "limitation_of_liability",
+        "representations_warranties",
+        "notice",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "force_majeure",
+        "indemnification"
+      ],
+      "risk_signals": [],
+      "target_pages": 6,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_003_doc_02",
+      "deal_id": "deal_003",
+      "doc_type": "nda",
+      "format": "docx",
+      "file_path": "deal_003/deal_003_doc_02_nda.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetmere Technologies Inc.",
+        "Jorvikwick Logistics Ltd."
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "worldwide",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "sole expense",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_003_doc_03",
+      "deal_id": "deal_003",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_003/deal_003_doc_03_lease.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetmere Technologies Inc.",
+        "Ilvanecrest Capital Partners LP"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "limitation_of_liability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no termination right",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_003_doc_04",
+      "deal_id": "deal_003",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_003/deal_003_doc_04_loan.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Garnetmere Technologies Inc.",
+        "Haldenholt Logistics Ltd."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability"
+      ],
+      "provisions_missing": [
+        "force_majeure",
+        "waiver"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "sole expense",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_003_doc_05",
+      "deal_id": "deal_003",
+      "doc_type": "merger",
+      "format": "pdf",
+      "file_path": "deal_003/deal_003_doc_05_merger.pdf",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Garnetmere Technologies Inc.",
+        "Ilvanecrest Capital Partners LP"
+      ],
+      "governing_law": null,
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "change_of_control",
+        "non_compete",
+        "notice",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "entire_agreement",
+        "governing_law"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "low_risk",
+          "signal": "reasonable conditions",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "limited duration",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_003_doc_06",
+      "deal_id": "deal_003",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_003/deal_003_doc_06_employment.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ilvanecrest Capital Partners LP",
+        "Elska Ilvanefield"
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "reasonable",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_003_doc_07",
+      "deal_id": "deal_003",
+      "doc_type": "license",
+      "format": "txt",
+      "file_path": "deal_003/deal_003_doc_07_license.txt",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetmere Technologies Inc.",
+        "Ilvanecrest Capital Partners LP"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "non_assignment",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "limitation_of_liability",
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_003_doc_08",
+      "deal_id": "deal_003",
+      "doc_type": "supply",
+      "format": "pdf",
+      "file_path": "deal_003/deal_003_doc_08_supply.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetmere Technologies Inc.",
+        "Jorvikwick Logistics Ltd."
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "governing_law",
+        "limitation_of_liability",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "force_majeure",
+        "indemnification",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "aggregate limit",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "no materiality qualifier",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_003_doc_09",
+      "deal_id": "deal_003",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_003/deal_003_doc_09_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetmere Technologies Inc.",
+        "Ilvanecrest Capital Partners LP"
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "indemnification"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "standard carve-outs",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_003_doc_10",
+      "deal_id": "deal_003",
+      "doc_type": "lease",
+      "format": "txt",
+      "file_path": "deal_003/deal_003_doc_10_lease.txt",
+      "difficulty": "stress",
+      "difficulty_note": "Long document with irregular numbering, schedules, and tables.",
+      "parties": [
+        "Garnetmere Technologies Inc.",
+        "Haldenholt Logistics Ltd."
+      ],
+      "governing_law": "Illinois",
+      "liability_cap": "fees paid in the preceding 12 months",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "force_majeure",
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "industry standard",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 30,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "governing_law",
+      "majority_value": "Illinois",
+      "conflicting_value": "Delaware",
+      "doc_ids": [
+        "deal_003_doc_04",
+        "deal_003_doc_06"
+      ]
+    },
+    {
+      "type": "liability_cap",
+      "majority_value": "fees paid in the preceding 12 months",
+      "conflicting_value": "$1,000,000",
+      "doc_ids": [
+        "deal_003_doc_08"
+      ]
+    }
+  ]
+}
