@@ -237,7 +237,7 @@ OpenSearch Serverless bills by the hour even when idle, and the Bedrock console'
 | Safeguard | Where | What it does |
 |-----------|-------|--------------|
 | Explicit storage type | `infra/stacks/knowledge_base_stack.py` | The Knowledge Base is declared with `StorageConfiguration.Type = S3_VECTORS` and a vector bucket and index created in the same stack |
-| Synth-time guard | `infra/stacks/guards.py` | A CDK aspect on the whole app fails `cdk synth` / `cdk deploy` if any Knowledge Base uses another storage type, or if any OpenSearch resource appears in any stack |
+| Synth-time guard | `infra/stacks/guards.py` | `infra/app.py` calls `enforce_s3_vectors_only(app)` before synthesis; it raises, so no template is written, if any Knowledge Base uses another storage type or any OpenSearch resource appears in any stack |
 | Tests in CI | `tests/test_infra/` | Assert the synthesized template uses `S3_VECTORS`, contains no OpenSearch resource, and that the guard rejects an OpenSearch-backed Knowledge Base |
 
 The application code only queries the Knowledge Base and starts ingestion jobs. It never creates one, so it cannot create one with a different vector store.

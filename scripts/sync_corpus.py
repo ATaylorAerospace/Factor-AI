@@ -74,6 +74,7 @@ def main() -> int:
     parser.add_argument("--region", default=settings.aws_region)
     parser.add_argument("--no-ingest", action="store_true", help="Upload only")
     parser.add_argument("--wait", action="store_true", help="Wait for ingestion to finish")
+    parser.add_argument("--timeout", type=int, default=1800, help="Max seconds to wait")
     args = parser.parse_args()
 
     if not args.source_dir.is_dir():
@@ -92,7 +93,11 @@ def main() -> int:
     job = kb.start_ingestion()
     logger.info("Ingestion job %s started (%s)", job["job_id"], job["status"])
 
+    deadline = time.monotonic() + args.timeout
     while args.wait and job["status"] not in TERMINAL_STATUSES:
+        if time.monotonic() > deadline:
+            logger.error("Timed out waiting for ingestion job %s", job["job_id"])
+            return 1
         time.sleep(10)
         job = kb.get_ingestion_status(job["job_id"])
         logger.info("Ingestion %s: %s", job["status"], job.get("statistics", {}))

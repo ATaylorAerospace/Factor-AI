@@ -4,8 +4,8 @@ Pipeline: S3 corpus prefix -> Bedrock Knowledge Base (default parser, Titan
 Text Embeddings V2) -> Amazon S3 Vectors index.
 
 The vector store is S3 Vectors, stated explicitly. No OpenSearch resource is
-created here, and ``NoOpenSearchGuard`` (see guards.py) fails synthesis if one
-is ever added anywhere in the app.
+created here, and ``enforce_s3_vectors_only`` (see guards.py) raises before
+synthesis if one is ever added anywhere in the app.
 """
 
 from constructs import Construct
@@ -91,16 +91,22 @@ class KnowledgeBaseStack(cdk.Stack):
                             actions=["bedrock:InvokeModel"],
                             resources=[embedding_model_arn],
                         ),
+                        # Matches the policy AWS documents for S3 data sources:
+                        # ListBucket on the bucket (no prefix condition, which
+                        # Bedrock's listing calls are not documented to satisfy),
+                        # restricted to this account. Reads stay limited to the
+                        # corpus prefix, the only prefix the data source includes.
                         iam.PolicyStatement(
-                            sid="ListCorpus",
+                            sid="ListCorpusBucket",
                             actions=["s3:ListBucket"],
                             resources=[documents_bucket.bucket_arn],
-                            conditions={"StringLike": {"s3:prefix": [f"{CORPUS_PREFIX}*"]}},
+                            conditions={"StringEquals": {"aws:ResourceAccount": self.account}},
                         ),
                         iam.PolicyStatement(
                             sid="ReadCorpus",
                             actions=["s3:GetObject"],
                             resources=[documents_bucket.arn_for_objects(f"{CORPUS_PREFIX}*")],
+                            conditions={"StringEquals": {"aws:ResourceAccount": self.account}},
                         ),
                         iam.PolicyStatement(
                             sid="S3VectorsReadWrite",
