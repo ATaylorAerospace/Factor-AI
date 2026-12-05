@@ -145,9 +145,9 @@ factor/
 │       ├── api/             # API client
 │       └── types/           # TypeScript types
 ├── tests/                   # pytest test suite
-├── scripts/                 # Seed KB, generate samples, deploy, benchmark
+├── scripts/                 # Seed KB, corpus specs + sync, samples, deploy, benchmark
 ├── policies/                # Cedar policy files
-├── data/                    # Provision definitions, risk rubric, samples
+├── data/                    # Provision definitions, risk rubric, samples, corpus specs
 ├── infra/                   # AWS CDK stacks
 ├── docker-compose.yml       # Self-hosted Arize Phoenix (telemetry)
 └── docker/                  # API + Frontend Dockerfiles, docker-compose
@@ -237,7 +237,7 @@ OpenSearch Serverless bills by the hour even when idle, and the Bedrock console'
 | Safeguard | Where | What it does |
 |-----------|-------|--------------|
 | Explicit storage type | `infra/stacks/knowledge_base_stack.py` | The Knowledge Base is declared with `StorageConfiguration.Type = S3_VECTORS` and a vector bucket and index created in the same stack |
-| Synth-time guard | `infra/stacks/guards.py` | A CDK aspect on the whole app fails `cdk synth` / `cdk deploy` if any Knowledge Base uses another storage type, or if any OpenSearch resource appears in any stack |
+| Synth-time guard | `infra/stacks/guards.py` | `infra/app.py` calls `enforce_s3_vectors_only(app)` before synthesis; it raises, so no template is written, if any Knowledge Base uses another storage type or any OpenSearch resource appears in any stack |
 | Tests in CI | `tests/test_infra/` | Assert the synthesized template uses `S3_VECTORS`, contains no OpenSearch resource, and that the guard rejects an OpenSearch-backed Knowledge Base |
 
 The application code only queries the Knowledge Base and starts ingestion jobs. It never creates one, so it cannot create one with a different vector store.
@@ -266,6 +266,21 @@ Titan Text Embeddings V2 must be available to the account in the deployment Regi
 | `FACTOR_CORPUS_PREFIX` | `corpus/` | S3 prefix the Knowledge Base ingests from |
 
 The synthetic legal reference dataset (Taylor658/synthetic-legal) still uses local ChromaDB; only the contract corpus goes through the Knowledge Base.
+
+### The corpus: 200 synthetic contracts in 20 deal rooms
+
+The corpus this path serves is specified in [`data/corpus/`](data/corpus/README.md). Each document has a spec stating its type, parties, governing law, liability cap, present and deliberately missing provisions, and planted risk signals, so the specs are also the answer key for measuring detection, gap analysis, scoring, and cross-document comparison.
+
+| Dimension | Mix |
+|-----------|-----|
+| Deal rooms | 20 × 10 documents |
+| Document types | NDA, lease, loan, merger, employment, license, supply |
+| Formats | 100 PDF · 70 DOCX · 30 TXT |
+| Difficulty | 120 clean · 50 paraphrased · 20 decoy · 10 stress |
+| Embedded images | 10 documents (5%), PDF and DOCX only |
+| Cross-document conflicts | 16 deal rooms with planted conflicts · 4 consistent controls |
+
+**Status:** the specs for all 200 documents are generated and committed (`python scripts/generate_corpus_specs.py`, seed 42). The contract text itself has not been written yet; it is written from the specs, rendered to `data/corpus/documents/` (git-ignored), and loaded with `scripts/sync_corpus.py`.
 
 ---
 

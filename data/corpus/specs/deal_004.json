@@ -1,0 +1,536 @@
+{
+  "deal_id": "deal_004",
+  "deal_name": "Project Wexmoorvale",
+  "buyer": "Dunmarwick Systems Corp.",
+  "target": "Wexmoorfield Capital Partners LP",
+  "counterparties": [
+    "Ravenelwick Properties LLC",
+    "Corvelmere Industries Inc.",
+    "Ostrelstone Logistics Ltd."
+  ],
+  "governing_law": "England and Wales",
+  "liability_cap": "$5,000,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_004_doc_01",
+      "deal_id": "deal_004",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_004/deal_004_doc_01_loan.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Dunmarwick Systems Corp.",
+        "Wexmoorfield Capital Partners LP"
+      ],
+      "governing_law": "England and Wales",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "no materiality qualifier",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "broad indemnification",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "veto right",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "image": {
+        "kind": "repayment_chart",
+        "description": "Repayment schedule chart as an exhibit",
+        "is_synthetic": true
+      },
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_004_doc_02",
+      "deal_id": "deal_004",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_004/deal_004_doc_02_merger.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Dunmarwick Systems Corp.",
+        "Ostrelstone Logistics Ltd."
+      ],
+      "governing_law": "California",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "no cap",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "overly broad scope",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "reasonable term",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no termination right",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_004_doc_03",
+      "deal_id": "deal_004",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_004/deal_004_doc_03_employment.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoorfield Capital Partners LP",
+        "Elska Pelhamwick"
+      ],
+      "governing_law": "England and Wales",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "governing_law",
+        "severability",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "worldwide",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "overly broad definition",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_004_doc_04",
+      "deal_id": "deal_004",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_004/deal_004_doc_04_license.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Dunmarwick Systems Corp.",
+        "Corvelmere Industries Inc."
+      ],
+      "governing_law": null,
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "confidentiality",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "governing_law",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "overly broad definition",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_004_doc_05",
+      "deal_id": "deal_004",
+      "doc_type": "supply",
+      "format": "pdf",
+      "file_path": "deal_004/deal_004_doc_05_supply.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Dunmarwick Systems Corp.",
+        "Wexmoorfield Capital Partners LP"
+      ],
+      "governing_law": "England and Wales",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "severability",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "industry standard",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_004_doc_06",
+      "deal_id": "deal_004",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_004/deal_004_doc_06_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Dunmarwick Systems Corp.",
+        "Ravenelwick Properties LLC"
+      ],
+      "governing_law": "California",
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [
+        "confidentiality"
+      ],
+      "risk_signals": [],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_004_doc_07",
+      "deal_id": "deal_004",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_004/deal_004_doc_07_lease.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Dunmarwick Systems Corp.",
+        "Wexmoorfield Capital Partners LP"
+      ],
+      "governing_law": "England and Wales",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "representations_warranties",
+        "waiver"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "short notice",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_004_doc_08",
+      "deal_id": "deal_004",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_004/deal_004_doc_08_loan.pdf",
+      "difficulty": "stress",
+      "difficulty_note": "Long document with irregular numbering, schedules, and tables.",
+      "parties": [
+        "Dunmarwick Systems Corp.",
+        "Ostrelstone Logistics Ltd."
+      ],
+      "governing_law": "England and Wales",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "low_risk",
+          "signal": "survives change of control",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "short notice",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 23,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_004_doc_09",
+      "deal_id": "deal_004",
+      "doc_type": "merger",
+      "format": "pdf",
+      "file_path": "deal_004/deal_004_doc_09_merger.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Dunmarwick Systems Corp.",
+        "Wexmoorfield Capital Partners LP"
+      ],
+      "governing_law": "England and Wales",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "representations_warranties",
+        "limitation_of_liability",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "veto right",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_004_doc_10",
+      "deal_id": "deal_004",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_004/deal_004_doc_10_employment.pdf",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Wexmoorfield Capital Partners LP",
+        "Corwin Tavishgate"
+      ],
+      "governing_law": "England and Wales",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "governing_law",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "reasonable geographic scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "image": {
+        "kind": "org_chart",
+        "description": "Reporting-line organization chart as an exhibit",
+        "is_synthetic": true
+      },
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "governing_law",
+      "majority_value": "England and Wales",
+      "conflicting_value": "California",
+      "doc_ids": [
+        "deal_004_doc_02",
+        "deal_004_doc_06"
+      ]
+    },
+    {
+      "type": "liability_cap",
+      "majority_value": "$5,000,000",
+      "conflicting_value": "$1,000,000",
+      "doc_ids": [
+        "deal_004_doc_02"
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ from stacks.auth_stack import AuthStack
 from stacks.agentcore_stack import AgentCoreStack
 from stacks.observability_stack import ObservabilityStack
 from stacks.knowledge_base_stack import KnowledgeBaseStack
-from stacks.guards import NoOpenSearchGuard
+from stacks.guards import enforce_s3_vectors_only
 
 app = cdk.App()
 
@@ -34,8 +34,9 @@ observability = ObservabilityStack(
     agentcore_stack=agentcore,
 )
 
-# The only vector store this app may deploy is S3 Vectors; any OpenSearch
-# resource or non-S3-Vectors Knowledge Base fails synthesis.
-cdk.Aspects.of(app).add(NoOpenSearchGuard())
+# The only vector store this app may deploy is S3 Vectors. This raises, before
+# any template is written, on an OpenSearch resource or a Knowledge Base with
+# another storage type.
+enforce_s3_vectors_only(app)
 
 app.synth()

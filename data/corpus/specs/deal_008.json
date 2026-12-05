@@ -1,0 +1,558 @@
+{
+  "deal_id": "deal_008",
+  "deal_name": "Project Corvelholt",
+  "buyer": "Haldenstone Biosciences Inc.",
+  "target": "Eskelwick Biosciences Inc.",
+  "counterparties": [
+    "Ravenelholt Logistics Ltd.",
+    "Zephrenvale Technologies Inc.",
+    "Ulvarfield Logistics Ltd."
+  ],
+  "governing_law": "New York",
+  "liability_cap": "$5,000,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_008_doc_01",
+      "deal_id": "deal_008",
+      "doc_type": "nda",
+      "format": "docx",
+      "file_path": "deal_008/deal_008_doc_01_nda.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Haldenstone Biosciences Inc.",
+        "Eskelwick Biosciences Inc."
+      ],
+      "governing_law": null,
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "governing_law"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "broad indemnification",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_008_doc_02",
+      "deal_id": "deal_008",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_008/deal_008_doc_02_lease.pdf",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Haldenstone Biosciences Inc.",
+        "Ulvarfield Logistics Ltd."
+      ],
+      "governing_law": "New York",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "industry standard",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_008_doc_03",
+      "deal_id": "deal_008",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_008/deal_008_doc_03_loan.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Haldenstone Biosciences Inc.",
+        "Eskelwick Biosciences Inc."
+      ],
+      "governing_law": "Singapore",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "notice",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "change_of_control",
+        "entire_agreement"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "broad indemnification",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "consequential damages included",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no termination right",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_008_doc_04",
+      "deal_id": "deal_008",
+      "doc_type": "merger",
+      "format": "pdf",
+      "file_path": "deal_008/deal_008_doc_04_merger.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Haldenstone Biosciences Inc.",
+        "Zephrenvale Technologies Inc."
+      ],
+      "governing_law": "New York",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "low_risk",
+          "signal": "notice only",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "specific industry",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_008_doc_05",
+      "deal_id": "deal_008",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_008/deal_008_doc_05_employment.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Eskelwick Biosciences Inc.",
+        "Davor Lorrinridge"
+      ],
+      "governing_law": "New York",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "narrowly defined",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_008_doc_06",
+      "deal_id": "deal_008",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_008/deal_008_doc_06_license.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Haldenstone Biosciences Inc.",
+        "Ravenelholt Logistics Ltd."
+      ],
+      "governing_law": "Singapore",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "governing_law",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "limitation_of_liability",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "limited survival period",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_008_doc_07",
+      "deal_id": "deal_008",
+      "doc_type": "supply",
+      "format": "pdf",
+      "file_path": "deal_008/deal_008_doc_07_supply.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Haldenstone Biosciences Inc.",
+        "Eskelwick Biosciences Inc."
+      ],
+      "governing_law": "New York",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "representations_warranties",
+        "notice",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "force_majeure",
+        "limitation_of_liability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "materiality threshold",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_008_doc_08",
+      "deal_id": "deal_008",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_008/deal_008_doc_08_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Haldenstone Biosciences Inc.",
+        "Ulvarfield Logistics Ltd."
+      ],
+      "governing_law": "New York",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "indemnification"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "reasonable term",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "limited duration",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_008_doc_09",
+      "deal_id": "deal_008",
+      "doc_type": "lease",
+      "format": "docx",
+      "file_path": "deal_008/deal_008_doc_09_lease.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Haldenstone Biosciences Inc.",
+        "Eskelwick Biosciences Inc."
+      ],
+      "governing_law": "New York",
+      "liability_cap": "$5,000,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "punitive damages",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "broad definition",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_008_doc_10",
+      "deal_id": "deal_008",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_008/deal_008_doc_10_loan.pdf",
+      "difficulty": "stress",
+      "difficulty_note": "Long document with irregular numbering, schedules, and tables.",
+      "parties": [
+        "Haldenstone Biosciences Inc.",
+        "Zephrenvale Technologies Inc."
+      ],
+      "governing_law": "New York",
+      "liability_cap": "two times annual fees",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 23,
+      "image": null,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "governing_law",
+      "majority_value": "New York",
+      "conflicting_value": "Singapore",
+      "doc_ids": [
+        "deal_008_doc_03",
+        "deal_008_doc_06"
+      ]
+    },
+    {
+      "type": "liability_cap",
+      "majority_value": "$5,000,000",
+      "conflicting_value": "two times annual fees",
+      "doc_ids": [
+        "deal_008_doc_10"
+      ]
+    }
+  ]
+}

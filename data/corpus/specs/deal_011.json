@@ -1,0 +1,556 @@
+{
+  "deal_id": "deal_011",
+  "deal_name": "Project Quillonridge",
+  "buyer": "Ostrelcrest Holdings LLC",
+  "target": "Ravenelvale Capital Partners LP",
+  "counterparties": [
+    "Yarrowwick Properties LLC",
+    "Ilvanewick Systems Corp.",
+    "Sorrelstone Holdings LLC"
+  ],
+  "governing_law": "Washington",
+  "liability_cap": "$500,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_011_doc_01",
+      "deal_id": "deal_011",
+      "doc_type": "loan",
+      "format": "docx",
+      "file_path": "deal_011/deal_011_doc_01_loan.docx",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Ostrelcrest Holdings LLC",
+        "Ravenelvale Capital Partners LP"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "indemnification",
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "veto right",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_011_doc_02",
+      "deal_id": "deal_011",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_011/deal_011_doc_02_merger.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ostrelcrest Holdings LLC",
+        "Sorrelstone Holdings LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "entire_agreement",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "limitation_of_liability",
+        "notice",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "knowledge qualifier absent",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "sole expense",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "reasonable venue",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "veto right",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "overly broad scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_011_doc_03",
+      "deal_id": "deal_011",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_011/deal_011_doc_03_employment.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ravenelvale Capital Partners LP",
+        "Maren Haldenmere"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "worldwide",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_011_doc_04",
+      "deal_id": "deal_011",
+      "doc_type": "license",
+      "format": "docx",
+      "file_path": "deal_011/deal_011_doc_04_license.docx",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Ostrelcrest Holdings LLC",
+        "Ilvanewick Systems Corp."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "reasonable",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "knowledge qualified",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_011_doc_05",
+      "deal_id": "deal_011",
+      "doc_type": "supply",
+      "format": "docx",
+      "file_path": "deal_011/deal_011_doc_05_supply.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ostrelcrest Holdings LLC",
+        "Ravenelvale Capital Partners LP"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "short notice",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "broad scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_011_doc_06",
+      "deal_id": "deal_011",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_011/deal_011_doc_06_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Ostrelcrest Holdings LLC",
+        "Yarrowwick Properties LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "no carve-outs",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "mutual termination rights",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "gross negligence excluded",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_011_doc_07",
+      "deal_id": "deal_011",
+      "doc_type": "lease",
+      "format": "txt",
+      "file_path": "deal_011/deal_011_doc_07_lease.txt",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ostrelcrest Holdings LLC",
+        "Ravenelvale Capital Partners LP"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$2,500,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "knowledge qualified",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_011_doc_08",
+      "deal_id": "deal_011",
+      "doc_type": "loan",
+      "format": "docx",
+      "file_path": "deal_011/deal_011_doc_08_loan.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ostrelcrest Holdings LLC",
+        "Sorrelstone Holdings LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_011_doc_09",
+      "deal_id": "deal_011",
+      "doc_type": "merger",
+      "format": "pdf",
+      "file_path": "deal_011/deal_011_doc_09_merger.pdf",
+      "difficulty": "stress",
+      "difficulty_note": "Long document with irregular numbering, schedules, and tables.",
+      "parties": [
+        "Ostrelcrest Holdings LLC",
+        "Ravenelvale Capital Partners LP"
+      ],
+      "governing_law": null,
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "change_of_control",
+        "governing_law",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "no cap",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "no carve-outs",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 28,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_011_doc_10",
+      "deal_id": "deal_011",
+      "doc_type": "employment",
+      "format": "docx",
+      "file_path": "deal_011/deal_011_doc_10_employment.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Ravenelvale Capital Partners LP",
+        "Corwin Keswinmere"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "non_compete",
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "gross negligence excluded",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "liability_cap",
+      "majority_value": "$500,000",
+      "conflicting_value": "$2,500,000",
+      "doc_ids": [
+        "deal_011_doc_07"
+      ]
+    }
+  ]
+}

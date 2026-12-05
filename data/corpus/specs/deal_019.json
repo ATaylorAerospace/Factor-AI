@@ -1,0 +1,506 @@
+{
+  "deal_id": "deal_019",
+  "deal_name": "Project Ulvargate",
+  "buyer": "Garnetfield Systems Corp.",
+  "target": "Brackcrest Properties LLC",
+  "counterparties": [
+    "Vanterreholt Logistics Ltd.",
+    "Yarrowwick Technologies Inc.",
+    "Jorvikgate Properties LLC"
+  ],
+  "governing_law": "Washington",
+  "liability_cap": "$1,000,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_019_doc_01",
+      "deal_id": "deal_019",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_019/deal_019_doc_01_license.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetfield Systems Corp.",
+        "Brackcrest Properties LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "limitation_of_liability",
+        "representations_warranties",
+        "entire_agreement",
+        "severability"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "non_assignment",
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "overly broad definition",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_019_doc_02",
+      "deal_id": "deal_019",
+      "doc_type": "supply",
+      "format": "pdf",
+      "file_path": "deal_019/deal_019_doc_02_supply.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetfield Systems Corp.",
+        "Jorvikgate Properties LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "representations_warranties",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "narrow definition",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_019_doc_03",
+      "deal_id": "deal_019",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_019/deal_019_doc_03_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetfield Systems Corp.",
+        "Brackcrest Properties LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_019_doc_04",
+      "deal_id": "deal_019",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_019/deal_019_doc_04_lease.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetfield Systems Corp.",
+        "Yarrowwick Technologies Inc."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "indemnification"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no wind-down",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_019_doc_05",
+      "deal_id": "deal_019",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_019/deal_019_doc_05_loan.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetfield Systems Corp.",
+        "Brackcrest Properties LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "limitation_of_liability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_019_doc_06",
+      "deal_id": "deal_019",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_019/deal_019_doc_06_merger.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetfield Systems Corp.",
+        "Vanterreholt Logistics Ltd."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "overly broad scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_019_doc_07",
+      "deal_id": "deal_019",
+      "doc_type": "employment",
+      "format": "docx",
+      "file_path": "deal_019/deal_019_doc_07_employment.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Brackcrest Properties LLC",
+        "Maren Jorvikgate"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "non_compete"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "overly broad definition",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "reasonable",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_019_doc_08",
+      "deal_id": "deal_019",
+      "doc_type": "license",
+      "format": "docx",
+      "file_path": "deal_019/deal_019_doc_08_license.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Garnetfield Systems Corp.",
+        "Jorvikgate Properties LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "two times annual fees",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "indemnification"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "foreign jurisdiction",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "consequential damages included",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "industry standard",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_019_doc_09",
+      "deal_id": "deal_019",
+      "doc_type": "supply",
+      "format": "pdf",
+      "file_path": "deal_019/deal_019_doc_09_supply.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Garnetfield Systems Corp.",
+        "Brackcrest Properties LLC"
+      ],
+      "governing_law": "Washington",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_019_doc_10",
+      "deal_id": "deal_019",
+      "doc_type": "nda",
+      "format": "docx",
+      "file_path": "deal_019/deal_019_doc_10_nda.docx",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Garnetfield Systems Corp.",
+        "Yarrowwick Technologies Inc."
+      ],
+      "governing_law": "Washington",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "standard carve-outs",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "capped",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "liability_cap",
+      "majority_value": "$1,000,000",
+      "conflicting_value": "two times annual fees",
+      "doc_ids": [
+        "deal_019_doc_08"
+      ]
+    }
+  ]
+}

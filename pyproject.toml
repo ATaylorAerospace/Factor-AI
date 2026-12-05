@@ -64,7 +64,9 @@ dev = [
     "ruff>=0.6.0",
 ]
 infra = [
-    "aws-cdk-lib>=2.170.0",
+    # 2.278.0 is the version this was built and tested with; the stack needs
+    # the aws_s3vectors module and S3 Vectors Knowledge Base storage.
+    "aws-cdk-lib>=2.278.0",
     "constructs>=10.0.0",
 ]
 

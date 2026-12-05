@@ -1,0 +1,519 @@
+{
+  "deal_id": "deal_002",
+  "deal_name": "Project Marlowfield",
+  "buyer": "Wexmoormere Industries Inc.",
+  "target": "Norvaneridge Biosciences Inc.",
+  "counterparties": [
+    "Ravenelvale Properties LLC",
+    "Brackmere Properties LLC",
+    "Marlowcrest Holdings LLC"
+  ],
+  "governing_law": "Singapore",
+  "liability_cap": "$1,000,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_002_doc_01",
+      "deal_id": "deal_002",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_002/deal_002_doc_01_merger.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Wexmoormere Industries Inc.",
+        "Norvaneridge Biosciences Inc."
+      ],
+      "governing_law": null,
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "change_of_control",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "governing_law",
+        "non_compete"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "industry standard",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "consequential damages included",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no pandemic",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_002_doc_02",
+      "deal_id": "deal_002",
+      "doc_type": "employment",
+      "format": "docx",
+      "file_path": "deal_002/deal_002_doc_02_employment.docx",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Norvaneridge Biosciences Inc.",
+        "Maren Corvelridge"
+      ],
+      "governing_law": null,
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "confidentiality",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "governing_law",
+        "indemnification",
+        "termination"
+      ],
+      "risk_signals": [],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_002_doc_03",
+      "deal_id": "deal_002",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_002/deal_002_doc_03_license.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Wexmoormere Industries Inc.",
+        "Norvaneridge Biosciences Inc."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_002_doc_04",
+      "deal_id": "deal_002",
+      "doc_type": "supply",
+      "format": "pdf",
+      "file_path": "deal_002/deal_002_doc_04_supply.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoormere Industries Inc.",
+        "Brackmere Properties LLC"
+      ],
+      "governing_law": "Singapore",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "unlimited",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no termination right",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_002_doc_05",
+      "deal_id": "deal_002",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_002/deal_002_doc_05_nda.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Wexmoormere Industries Inc.",
+        "Norvaneridge Biosciences Inc."
+      ],
+      "governing_law": "Texas",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "worldwide",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_002_doc_06",
+      "deal_id": "deal_002",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_002/deal_002_doc_06_lease.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Wexmoormere Industries Inc.",
+        "Ravenelvale Properties LLC"
+      ],
+      "governing_law": "Singapore",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "force_majeure",
+        "notice",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "limitation_of_liability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "home jurisdiction",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "broad indemnification",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "broad definition",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_002_doc_07",
+      "deal_id": "deal_002",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_002/deal_002_doc_07_loan.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoormere Industries Inc.",
+        "Norvaneridge Biosciences Inc."
+      ],
+      "governing_law": "Singapore",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "no materiality qualifier",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "gross negligence excluded",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "aggregate limit",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "reasonable venue",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "low_risk",
+          "signal": "survives change of control",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_002_doc_08",
+      "deal_id": "deal_002",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_002/deal_002_doc_08_merger.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Wexmoormere Industries Inc.",
+        "Marlowcrest Holdings LLC"
+      ],
+      "governing_law": "Singapore",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "representations_warranties",
+        "limitation_of_liability",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "no carve-outs",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_002_doc_09",
+      "deal_id": "deal_002",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_002/deal_002_doc_09_employment.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Norvaneridge Biosciences Inc.",
+        "Corwin Corvelmere"
+      ],
+      "governing_law": null,
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "governing_law",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "perpetual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "public information excluded",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_002_doc_10",
+      "deal_id": "deal_002",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_002/deal_002_doc_10_license.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoormere Industries Inc.",
+        "Brackmere Properties LLC"
+      ],
+      "governing_law": "Singapore",
+      "liability_cap": "$1,000,000",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "broad indemnification",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "broad scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "governing_law",
+      "majority_value": "Singapore",
+      "conflicting_value": "Texas",
+      "doc_ids": [
+        "deal_002_doc_03",
+        "deal_002_doc_05"
+      ]
+    }
+  ]
+}

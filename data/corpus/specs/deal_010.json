@@ -1,0 +1,497 @@
+{
+  "deal_id": "deal_010",
+  "deal_name": "Project Jorvikmere",
+  "buyer": "Wexmoorvale Biosciences Inc.",
+  "target": "Pelhamholt Capital Partners LP",
+  "counterparties": [
+    "Jorvikstone Properties LLC",
+    "Marlowholt Logistics Ltd.",
+    "Jorvikwick Capital Partners LP"
+  ],
+  "governing_law": "New York",
+  "liability_cap": "$500,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_010_doc_01",
+      "deal_id": "deal_010",
+      "doc_type": "supply",
+      "format": "docx",
+      "file_path": "deal_010/deal_010_doc_01_supply.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoorvale Biosciences Inc.",
+        "Pelhamholt Capital Partners LP"
+      ],
+      "governing_law": "New York",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "representations_warranties",
+        "notice",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "force_majeure",
+        "limitation_of_liability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_010_doc_02",
+      "deal_id": "deal_010",
+      "doc_type": "nda",
+      "format": "docx",
+      "file_path": "deal_010/deal_010_doc_02_nda.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoorvale Biosciences Inc.",
+        "Jorvikwick Capital Partners LP"
+      ],
+      "governing_law": "New York",
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [
+        "confidentiality"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "perpetual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "sole expense",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_010_doc_03",
+      "deal_id": "deal_010",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_010/deal_010_doc_03_lease.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Wexmoorvale Biosciences Inc.",
+        "Pelhamholt Capital Partners LP"
+      ],
+      "governing_law": "New York",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "entire_agreement"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "no pandemic",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "limited survival period",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_010_doc_04",
+      "deal_id": "deal_010",
+      "doc_type": "loan",
+      "format": "txt",
+      "file_path": "deal_010/deal_010_doc_04_loan.txt",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoorvale Biosciences Inc.",
+        "Marlowholt Logistics Ltd."
+      ],
+      "governing_law": "New York",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "mandatory arbitration abroad",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "low_risk",
+          "signal": "survives change of control",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_010_doc_05",
+      "deal_id": "deal_010",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_010/deal_010_doc_05_merger.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Wexmoorvale Biosciences Inc.",
+        "Pelhamholt Capital Partners LP"
+      ],
+      "governing_law": "New York",
+      "liability_cap": null,
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "limitation_of_liability",
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "includes pandemic",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_010_doc_06",
+      "deal_id": "deal_010",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_010/deal_010_doc_06_employment.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Pelhamholt Capital Partners LP",
+        "Davor Corvelridge"
+      ],
+      "governing_law": "New York",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "governing_law",
+        "severability"
+      ],
+      "provisions_missing": [
+        "entire_agreement",
+        "indemnification",
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "immediate",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "overly broad definition",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_010_doc_07",
+      "deal_id": "deal_010",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_010/deal_010_doc_07_license.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoorvale Biosciences Inc.",
+        "Pelhamholt Capital Partners LP"
+      ],
+      "governing_law": "New York",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "notice"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "no cap",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "image": {
+        "kind": "trademark_specimen",
+        "description": "Specimen of the licensed mark as an exhibit",
+        "is_synthetic": true
+      },
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_010_doc_08",
+      "deal_id": "deal_010",
+      "doc_type": "supply",
+      "format": "docx",
+      "file_path": "deal_010/deal_010_doc_08_supply.docx",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Wexmoorvale Biosciences Inc.",
+        "Jorvikwick Capital Partners LP"
+      ],
+      "governing_law": null,
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "indemnification",
+        "limitation_of_liability",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "severability"
+      ],
+      "provisions_missing": [
+        "force_majeure",
+        "governing_law",
+        "waiver"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "punitive damages",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "industry standard",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_010_doc_09",
+      "deal_id": "deal_010",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_010/deal_010_doc_09_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoorvale Biosciences Inc.",
+        "Pelhamholt Capital Partners LP"
+      ],
+      "governing_law": "New York",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "high_risk",
+          "signal": "overly broad scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_010_doc_10",
+      "deal_id": "deal_010",
+      "doc_type": "lease",
+      "format": "docx",
+      "file_path": "deal_010/deal_010_doc_10_lease.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Wexmoorvale Biosciences Inc.",
+        "Marlowholt Logistics Ltd."
+      ],
+      "governing_law": "New York",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "sole expense",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "one-sided limitation",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": []
+}

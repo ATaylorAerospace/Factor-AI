@@ -14,9 +14,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "infra"))
 
 from aws_cdk import aws_bedrock as bedrock  # noqa: E402
 from aws_cdk import aws_opensearchserverless as aoss  # noqa: E402
-from aws_cdk.assertions import Annotations, Match, Template  # noqa: E402
+from aws_cdk.assertions import Match, Template  # noqa: E402
 
-from stacks.guards import NoOpenSearchGuard  # noqa: E402
+from stacks.guards import VectorStoreGuardError, enforce_s3_vectors_only  # noqa: E402
 from stacks.knowledge_base_stack import KnowledgeBaseStack  # noqa: E402
 from stacks.storage_stack import StorageStack  # noqa: E402
 
@@ -28,7 +28,7 @@ def synthesized():
     app = cdk.App()
     storage = StorageStack(app, "TestStorage", env=ENV)
     kb_stack = KnowledgeBaseStack(app, "TestKnowledgeBase", env=ENV, storage_stack=storage)
-    cdk.Aspects.of(app).add(NoOpenSearchGuard())
+    enforce_s3_vectors_only(app)
     return kb_stack, Template.from_stack(kb_stack)
 
 
@@ -101,13 +101,30 @@ def test_data_source_is_corpus_prefix_with_default_parser(synthesized):
         assert "ParsingConfiguration" not in ingestion
 
 
-def test_guard_passes_for_s3_vectors(synthesized):
-    kb_stack, _ = synthesized
-    assert Annotations.from_stack(kb_stack).find_error("*", Match.any_value()) == []
+def test_service_role_follows_documented_s3_policy(synthesized):
+    _, template = synthesized
+    statements = []
+    for role in template.find_resources("AWS::IAM::Role").values():
+        for policy in role["Properties"].get("Policies", []):
+            statements.extend(policy["PolicyDocument"]["Statement"])
+    by_sid = {s["Sid"]: s for s in statements}
+
+    list_statement = by_sid["ListCorpusBucket"]
+    assert list_statement["Action"] == "s3:ListBucket"
+    assert "aws:ResourceAccount" in list_statement["Condition"]["StringEquals"]
+    assert "StringLike" not in list_statement["Condition"]
+    assert "corpus/*" in json.dumps(by_sid["ReadCorpus"]["Resource"])
+    assert "s3vectors:QueryVectors" in by_sid["S3VectorsReadWrite"]["Action"]
 
 
-def test_guard_rejects_opensearch_knowledge_base():
-    app = cdk.App()
+def test_full_app_passes_guard_and_synthesizes():
+    """The real app entry point runs the guard and synthesizes without raising."""
+    import runpy
+
+    runpy.run_path(str(Path(__file__).resolve().parents[2] / "infra" / "app.py"))
+
+
+def _bad_knowledge_base_stack(app):
     stack = cdk.Stack(app, "Bad", env=ENV)
     bedrock.CfnKnowledgeBase(
         stack, "Kb",
@@ -125,15 +142,19 @@ def test_guard_rejects_opensearch_knowledge_base():
             type="OPENSEARCH_SERVERLESS",
         ),
     )
-    cdk.Aspects.of(app).add(NoOpenSearchGuard())
-    errors = Annotations.from_stack(stack).find_error("*", Match.string_like_regexp("S3_VECTORS"))
-    assert errors
+    return stack
+
+
+def test_guard_rejects_opensearch_knowledge_base():
+    app = cdk.App()
+    _bad_knowledge_base_stack(app)
+    with pytest.raises(VectorStoreGuardError, match="S3_VECTORS"):
+        enforce_s3_vectors_only(app)
 
 
 def test_guard_rejects_opensearch_resources():
     app = cdk.App()
     stack = cdk.Stack(app, "Bad2", env=ENV)
     aoss.CfnCollection(stack, "Collection", name="nope", type="VECTORSEARCH")
-    cdk.Aspects.of(app).add(NoOpenSearchGuard())
-    errors = Annotations.from_stack(stack).find_error("*", Match.string_like_regexp("not allowed"))
-    assert errors
+    with pytest.raises(VectorStoreGuardError, match="not allowed"):
+        enforce_s3_vectors_only(app)

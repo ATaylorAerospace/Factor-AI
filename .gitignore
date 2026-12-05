@@ -54,3 +54,6 @@ Thumbs.db
 
 cdk.out/
 .cdk.staging/
+
+# Rendered corpus documents live in S3, not in git
+data/corpus/documents/

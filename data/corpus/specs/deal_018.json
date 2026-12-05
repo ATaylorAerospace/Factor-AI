@@ -1,0 +1,531 @@
+{
+  "deal_id": "deal_018",
+  "deal_name": "Project Wexmoorstone",
+  "buyer": "Corvelholt Properties LLC",
+  "target": "Zephrencrest Systems Corp.",
+  "counterparties": [
+    "Quillonridge Technologies Inc.",
+    "Wexmoorwick Logistics Ltd.",
+    "Dunmarvale Logistics Ltd."
+  ],
+  "governing_law": "California",
+  "liability_cap": "$250,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_018_doc_01",
+      "deal_id": "deal_018",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_018/deal_018_doc_01_loan.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Corvelholt Properties LLC",
+        "Zephrencrest Systems Corp."
+      ],
+      "governing_law": "California",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "no cap",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "low_risk",
+          "signal": "survives change of control",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "broad definition",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_018_doc_02",
+      "deal_id": "deal_018",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_018/deal_018_doc_02_merger.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Corvelholt Properties LLC",
+        "Dunmarvale Logistics Ltd."
+      ],
+      "governing_law": "California",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "representations_warranties",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability"
+      ],
+      "provisions_missing": [
+        "force_majeure",
+        "indemnification",
+        "non_compete"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "mutual cap",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "mutual termination rights",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "reasonable venue",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "veto right",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "no carve-outs",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_018_doc_03",
+      "deal_id": "deal_018",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_018/deal_018_doc_03_employment.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Zephrencrest Systems Corp.",
+        "Davor Wexmoormere"
+      ],
+      "governing_law": "California",
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "confidentiality",
+        "governing_law",
+        "severability",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "indemnification",
+        "notice",
+        "termination"
+      ],
+      "risk_signals": [],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_018_doc_04",
+      "deal_id": "deal_018",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_018/deal_018_doc_04_license.pdf",
+      "difficulty": "stress",
+      "difficulty_note": "Long document with irregular numbering, schedules, and tables.",
+      "parties": [
+        "Corvelholt Properties LLC",
+        "Wexmoorwick Logistics Ltd."
+      ],
+      "governing_law": "California",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "confidentiality",
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "representations_warranties",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "mutual termination rights",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "gross negligence excluded",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 30,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_018_doc_05",
+      "deal_id": "deal_018",
+      "doc_type": "supply",
+      "format": "pdf",
+      "file_path": "deal_018/deal_018_doc_05_supply.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Corvelholt Properties LLC",
+        "Zephrencrest Systems Corp."
+      ],
+      "governing_law": "California",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "high_risk",
+          "signal": "inconvenient forum",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "mutual",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "consequential damages included",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "narrow definition",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_018_doc_06",
+      "deal_id": "deal_018",
+      "doc_type": "nda",
+      "format": "txt",
+      "file_path": "deal_018/deal_018_doc_06_nda.txt",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Corvelholt Properties LLC",
+        "Quillonridge Technologies Inc."
+      ],
+      "governing_law": "Massachusetts",
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [
+        "confidentiality"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "low_risk",
+          "signal": "wind-down provisions",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_018_doc_07",
+      "deal_id": "deal_018",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_018/deal_018_doc_07_lease.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Corvelholt Properties LLC",
+        "Zephrencrest Systems Corp."
+      ],
+      "governing_law": "Massachusetts",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "force_majeure",
+          "polarity": "high_risk",
+          "signal": "short notice",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 6,
+      "image": {
+        "kind": "floor_plan",
+        "description": "Floor plan of the leased premises as an exhibit",
+        "is_synthetic": true
+      },
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_018_doc_08",
+      "deal_id": "deal_018",
+      "doc_type": "loan",
+      "format": "docx",
+      "file_path": "deal_018/deal_018_doc_08_loan.docx",
+      "difficulty": "stress",
+      "difficulty_note": "Long document with irregular numbering, schedules, and tables.",
+      "parties": [
+        "Corvelholt Properties LLC",
+        "Dunmarvale Logistics Ltd."
+      ],
+      "governing_law": null,
+      "liability_cap": "two times annual fees",
+      "provisions_present": [
+        "limitation_of_liability",
+        "termination",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "governing_law",
+        "indemnification",
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "change_of_control",
+          "polarity": "low_risk",
+          "signal": "notice only",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "force_majeure",
+          "polarity": "low_risk",
+          "signal": "reasonable notice",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 30,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_018_doc_09",
+      "deal_id": "deal_018",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_018/deal_018_doc_09_merger.docx",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Corvelholt Properties LLC",
+        "Zephrencrest Systems Corp."
+      ],
+      "governing_law": "California",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "force_majeure"
+      ],
+      "provisions_missing": [
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "insurance backed",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "one-sided limitation",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_018_doc_10",
+      "deal_id": "deal_018",
+      "doc_type": "employment",
+      "format": "pdf",
+      "file_path": "deal_018/deal_018_doc_10_employment.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Zephrencrest Systems Corp.",
+        "Maren Quillonholt"
+      ],
+      "governing_law": null,
+      "liability_cap": null,
+      "provisions_present": [
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "severability",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "governing_law",
+        "notice",
+        "termination"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "narrowly defined",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 4,
+      "image": {
+        "kind": "org_chart",
+        "description": "Reporting-line organization chart as an exhibit",
+        "is_synthetic": true
+      },
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "governing_law",
+      "majority_value": "California",
+      "conflicting_value": "Massachusetts",
+      "doc_ids": [
+        "deal_018_doc_06",
+        "deal_018_doc_07"
+      ]
+    },
+    {
+      "type": "liability_cap",
+      "majority_value": "$250,000",
+      "conflicting_value": "two times annual fees",
+      "doc_ids": [
+        "deal_018_doc_08"
+      ]
+    }
+  ]
+}

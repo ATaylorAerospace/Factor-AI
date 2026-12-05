@@ -1,0 +1,512 @@
+{
+  "deal_id": "deal_017",
+  "deal_name": "Project Yarrowholt",
+  "buyer": "Sorrelwick Biosciences Inc.",
+  "target": "Sorrelcrest Logistics Ltd.",
+  "counterparties": [
+    "Sorrelmere Technologies Inc.",
+    "Ravenelgate Logistics Ltd.",
+    "Pelhamwick Industries Inc."
+  ],
+  "governing_law": "Delaware",
+  "liability_cap": "$250,000",
+  "is_synthetic": true,
+  "documents": [
+    {
+      "doc_id": "deal_017_doc_01",
+      "deal_id": "deal_017",
+      "doc_type": "supply",
+      "format": "txt",
+      "file_path": "deal_017/deal_017_doc_01_supply.txt",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Sorrelwick Biosciences Inc.",
+        "Sorrelcrest Logistics Ltd."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "representations_warranties",
+        "notice",
+        "entire_agreement",
+        "waiver"
+      ],
+      "provisions_missing": [
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "low_risk",
+          "signal": "reasonable",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "direct damages only",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 9,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_017_doc_02",
+      "deal_id": "deal_017",
+      "doc_type": "nda",
+      "format": "docx",
+      "file_path": "deal_017/deal_017_doc_02_nda.docx",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Sorrelwick Biosciences Inc.",
+        "Pelhamwick Industries Inc."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "indemnification"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "standard carve-outs",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "reasonable geographic scope",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_017_doc_03",
+      "deal_id": "deal_017",
+      "doc_type": "lease",
+      "format": "pdf",
+      "file_path": "deal_017/deal_017_doc_03_lease.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Sorrelwick Biosciences Inc.",
+        "Sorrelcrest Logistics Ltd."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "force_majeure",
+        "entire_agreement",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "notice",
+        "severability"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "governing_law",
+          "polarity": "low_risk",
+          "signal": "neutral forum",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "broad indemnification",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "consequential damages included",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "industry standard",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_017_doc_04",
+      "deal_id": "deal_017",
+      "doc_type": "loan",
+      "format": "pdf",
+      "file_path": "deal_017/deal_017_doc_04_loan.pdf",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Sorrelwick Biosciences Inc.",
+        "Ravenelgate Logistics Ltd."
+      ],
+      "governing_law": "Massachusetts",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "low_risk",
+          "signal": "knowledge qualified",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "no assignment",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 6,
+      "image": {
+        "kind": "repayment_chart",
+        "description": "Repayment schedule chart as an exhibit",
+        "is_synthetic": true
+      },
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_017_doc_05",
+      "deal_id": "deal_017",
+      "doc_type": "merger",
+      "format": "docx",
+      "file_path": "deal_017/deal_017_doc_05_merger.docx",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Sorrelwick Biosciences Inc.",
+        "Sorrelcrest Logistics Ltd."
+      ],
+      "governing_law": "Massachusetts",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "representations_warranties",
+        "indemnification",
+        "limitation_of_liability",
+        "termination",
+        "governing_law",
+        "change_of_control",
+        "non_compete",
+        "confidentiality",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "force_majeure"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "representations_warranties",
+          "polarity": "high_risk",
+          "signal": "unlimited survival",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "low_risk",
+          "signal": "reasonable cap amount",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "change_of_control",
+          "polarity": "high_risk",
+          "signal": "veto right",
+          "phrasing": "verbatim"
+        },
+        {
+          "provision_type": "non_compete",
+          "polarity": "low_risk",
+          "signal": "limited duration",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_017_doc_06",
+      "deal_id": "deal_017",
+      "doc_type": "employment",
+      "format": "txt",
+      "file_path": "deal_017/deal_017_doc_06_employment.txt",
+      "difficulty": "decoy",
+      "difficulty_note": "Contains trigger words outside their own clause (e.g. 'termination' mentioned inside the notice clause) to measure false positives.",
+      "parties": [
+        "Sorrelcrest Logistics Ltd.",
+        "Davor Ilvanestone"
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": null,
+      "provisions_present": [
+        "termination",
+        "non_compete",
+        "confidentiality",
+        "indemnification",
+        "governing_law",
+        "severability",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "unlimited",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 8,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_017_doc_07",
+      "deal_id": "deal_017",
+      "doc_type": "license",
+      "format": "pdf",
+      "file_path": "deal_017/deal_017_doc_07_license.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Sorrelwick Biosciences Inc.",
+        "Sorrelcrest Logistics Ltd."
+      ],
+      "governing_law": null,
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "termination",
+        "indemnification",
+        "limitation_of_liability",
+        "non_assignment",
+        "entire_agreement",
+        "severability",
+        "notice"
+      ],
+      "provisions_missing": [
+        "confidentiality",
+        "governing_law",
+        "representations_warranties"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "no cure period",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 5,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_017_doc_08",
+      "deal_id": "deal_017",
+      "doc_type": "supply",
+      "format": "pdf",
+      "file_path": "deal_017/deal_017_doc_08_supply.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Sorrelwick Biosciences Inc.",
+        "Pelhamwick Industries Inc."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": "$250,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "representations_warranties",
+        "notice",
+        "entire_agreement"
+      ],
+      "provisions_missing": [
+        "force_majeure",
+        "severability",
+        "waiver"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "limitation_of_liability",
+          "polarity": "high_risk",
+          "signal": "unlimited liability",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 7,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_017_doc_09",
+      "deal_id": "deal_017",
+      "doc_type": "nda",
+      "format": "pdf",
+      "file_path": "deal_017/deal_017_doc_09_nda.pdf",
+      "difficulty": "clean",
+      "difficulty_note": "Standard drafting. Planted risk signals appear verbatim.",
+      "parties": [
+        "Sorrelwick Biosciences Inc.",
+        "Sorrelcrest Logistics Ltd."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": null,
+      "provisions_present": [
+        "confidentiality",
+        "non_compete",
+        "non_assignment",
+        "termination",
+        "governing_law",
+        "entire_agreement",
+        "severability",
+        "notice",
+        "indemnification"
+      ],
+      "provisions_missing": [],
+      "risk_signals": [
+        {
+          "provision_type": "confidentiality",
+          "polarity": "low_risk",
+          "signal": "public information excluded",
+          "phrasing": "verbatim"
+        }
+      ],
+      "target_pages": 4,
+      "image": null,
+      "is_synthetic": true
+    },
+    {
+      "doc_id": "deal_017_doc_10",
+      "deal_id": "deal_017",
+      "doc_type": "lease",
+      "format": "txt",
+      "file_path": "deal_017/deal_017_doc_10_lease.txt",
+      "difficulty": "paraphrased",
+      "difficulty_note": "Planted risk signals are reworded (e.g. 'without limit' for 'unlimited'), so keyword matching alone should miss some of them.",
+      "parties": [
+        "Sorrelwick Biosciences Inc.",
+        "Ravenelgate Logistics Ltd."
+      ],
+      "governing_law": "Delaware",
+      "liability_cap": "$500,000",
+      "provisions_present": [
+        "termination",
+        "governing_law",
+        "indemnification",
+        "limitation_of_liability",
+        "notice",
+        "entire_agreement",
+        "severability",
+        "waiver",
+        "representations_warranties"
+      ],
+      "provisions_missing": [
+        "force_majeure"
+      ],
+      "risk_signals": [
+        {
+          "provision_type": "termination",
+          "polarity": "high_risk",
+          "signal": "for convenience one-sided",
+          "phrasing": "paraphrased"
+        },
+        {
+          "provision_type": "indemnification",
+          "polarity": "high_risk",
+          "signal": "one-sided",
+          "phrasing": "paraphrased"
+        }
+      ],
+      "target_pages": 6,
+      "image": null,
+      "is_synthetic": true
+    }
+  ],
+  "planted_inconsistencies": [
+    {
+      "type": "governing_law",
+      "majority_value": "Delaware",
+      "conflicting_value": "Massachusetts",
+      "doc_ids": [
+        "deal_017_doc_04",
+        "deal_017_doc_05"
+      ]
+    },
+    {
+      "type": "liability_cap",
+      "majority_value": "$250,000",
+      "conflicting_value": "$500,000",
+      "doc_ids": [
+        "deal_017_doc_10"
+      ]
+    }
+  ]
+}
