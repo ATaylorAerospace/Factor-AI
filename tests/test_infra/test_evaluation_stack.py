@@ -14,7 +14,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "infra"))
 
 from aws_cdk.assertions import Match, Template  # noqa: E402
 
-from stacks.evaluation_stack import AUDIT_LOG_GROUP, EvaluationStack  # noqa: E402
+from stacks.evaluation_stack import (  # noqa: E402
+    AUDIT_LOG_GROUP,
+    MONITOR_FUNCTION_NAME,
+    EvaluationStack,
+    start_schedule_for,
+)
 from stacks.guards import enforce_s3_vectors_only  # noqa: E402
 from stacks.knowledge_base_stack import KnowledgeBaseStack  # noqa: E402
 from stacks.storage_stack import StorageStack  # noqa: E402
@@ -24,32 +29,59 @@ from factor.evaluation import hallucination_monitor as hm  # noqa: E402
 ENV = cdk.Environment(account="123456789012", region="us-west-2")
 
 
-@pytest.fixture(scope="module")
-def template():
+def _synth(schedule_name=None):
     app = cdk.App()
     storage = StorageStack(app, "TestStorage", env=ENV)
     kb = KnowledgeBaseStack(app, "TestKnowledgeBase", env=ENV, storage_stack=storage)
     stack = EvaluationStack(
         app, "TestEvaluation", env=ENV, storage_stack=storage, knowledge_base_stack=kb,
         alert_emails=["reviewer@example.com"],
+        start_schedule=start_schedule_for(schedule_name),
     )
     enforce_s3_vectors_only(app)
     return Template.from_stack(stack)
+
+
+@pytest.fixture(scope="module")
+def template():
+    """The default deployment: evaluation jobs run on demand."""
+    return _synth()
+
+
+def _schedules(template):
+    return {
+        r["Targets"][0]["Input"]: r["ScheduleExpression"]
+        for r in _rules(template) if "ScheduleExpression" in r
+    }
 
 
 def _rules(template):
     return [r["Properties"] for r in template.find_resources("AWS::Events::Rule").values()]
 
 
-def test_eventbridge_schedules_start_and_collect(template):
-    inputs = {
-        r["Targets"][0]["Input"]: r["ScheduleExpression"]
-        for r in _rules(template) if "ScheduleExpression" in r
-    }
-    assert inputs == {
-        '{"action":"start"}': "cron(0 6 * * ? *)",
+def test_default_is_on_demand_with_no_start_schedule(template):
+    """Nothing starts a paid evaluation job unless a person does."""
+    assert _schedules(template) == {'{"action":"collect"}': "rate(30 minutes)"}
+    template.has_resource_properties(
+        "AWS::Lambda::Function", {"FunctionName": MONITOR_FUNCTION_NAME}
+    )
+
+
+@pytest.mark.parametrize("name, expression", [
+    ("daily", "cron(0 6 * * ? *)"),
+    ("weekly", "cron(0 6 ? * MON *)"),
+    ("monthly", "cron(0 6 1 * ? *)"),
+])
+def test_a_start_schedule_can_be_opted_into(name, expression):
+    assert _schedules(_synth(name)) == {
+        '{"action":"start"}': expression,
         '{"action":"collect"}': "rate(30 minutes)",
     }
+
+
+def test_unknown_schedule_name_is_rejected():
+    with pytest.raises(ValueError, match="evaluation_schedule"):
+        start_schedule_for("hourly")
 
 
 def test_every_monitoring_event_is_written_to_the_audit_log(template):

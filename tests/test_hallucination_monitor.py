@@ -481,3 +481,38 @@ def test_golden_set_skips_ambiguous_agreements_and_probes_missing_clauses():
     assert answers[1].startswith("No.")
     # Two leases between the same parties cannot be told apart by the question.
     assert builder.build_prompts([doc, dict(doc)]) == []
+
+
+# ------------------------------------------------------------------ on demand
+
+def _load_runner():
+    spec = importlib.util.spec_from_file_location(
+        "run_evaluation", REPO_ROOT / "scripts" / "run_evaluation.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_on_demand_script_invokes_the_monitor_function():
+    runner = _load_runner()
+    client = MagicMock()
+    client.invoke.return_value = {"Payload": io.BytesIO(b'{"started": true, "job_name": "j"}')}
+
+    result = runner.invoke("start", runner.DEFAULT_FUNCTION_NAME, "us-west-2", client=client)
+
+    assert result == {"started": True, "job_name": "j"}
+    sent = client.invoke.call_args.kwargs
+    assert sent["FunctionName"] == "factor-hallucination-monitor"
+    assert json.loads(sent["Payload"]) == {"action": "start"}
+
+
+def test_on_demand_script_surfaces_function_errors():
+    runner = _load_runner()
+    client = MagicMock()
+    client.invoke.return_value = {
+        "FunctionError": "Unhandled",
+        "Payload": io.BytesIO(b'{"errorMessage": "missing settings"}'),
+    }
+    with pytest.raises(RuntimeError, match="missing settings"):
+        runner.invoke("start", "f", None, client=client)

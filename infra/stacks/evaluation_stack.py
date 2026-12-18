@@ -2,7 +2,8 @@
 
 Pipeline:
 
-    EventBridge schedule (daily)  -> Lambda {"action": "start"}
+    On demand (scripts/run_evaluation.py), or an optional EventBridge
+    schedule                      -> Lambda {"action": "start"}
         -> Bedrock RAG evaluation job: RetrieveAndGenerate on the contract
            Knowledge Base for every golden-set prompt, scored by a judge model
            (Builtin.Faithfulness and related metrics), results written to S3
@@ -48,6 +49,27 @@ EVENT_DETECTED = "Hallucination Or Drift Detected"
 EVENT_JOB_FAILED = "Evaluation Job Failed"
 AUDIT_LOG_GROUP = "/aws/events/factor/hallucination-monitoring"
 JOB_PREFIX = "factor-hallucination"
+MONITOR_FUNCTION_NAME = "factor-hallucination-monitor"
+
+# Named start schedules. None (the default) creates no schedule: evaluation
+# jobs are the only part of this stack with a real cost, so they run only
+# when someone starts one.
+START_SCHEDULES = {
+    "on-demand": None,
+    "daily": events.Schedule.cron(minute="0", hour="6"),
+    "weekly": events.Schedule.cron(minute="0", hour="6", week_day="MON"),
+    "monthly": events.Schedule.cron(minute="0", hour="6", day="1"),
+}
+
+
+def start_schedule_for(name: str | None) -> events.Schedule | None:
+    """Resolve a schedule name from ``cdk deploy -c evaluation_schedule=…``."""
+    key = (name or "on-demand").strip().lower()
+    if key not in START_SCHEDULES:
+        raise ValueError(
+            f"Unknown evaluation_schedule {name!r}; choose one of {sorted(START_SCHEDULES)}"
+        )
+    return START_SCHEDULES[key]
 METRIC_NAMESPACE = "Factor/Evaluation"
 
 # Model that answers the golden-set questions (the model under test) and the
@@ -164,6 +186,8 @@ class EvaluationStack(cdk.Stack):
         )
         self.monitor_function = lambda_.Function(
             self, "HallucinationMonitor",
+            # A fixed name, so the on-demand script can invoke it without a lookup.
+            function_name=MONITOR_FUNCTION_NAME,
             description="Starts Bedrock evaluation jobs and publishes hallucination metrics",
             runtime=lambda_.Runtime.PYTHON_3_13,
             handler="hallucination_monitor.lambda_handler",
@@ -267,18 +291,23 @@ class EvaluationStack(cdk.Stack):
         )
 
         # --- EventBridge schedules ---
-        self.start_rule = events.Rule(
-            self, "StartEvaluationSchedule",
-            description="Start the daily Bedrock hallucination evaluation job",
-            schedule=start_schedule or events.Schedule.cron(minute="0", hour="6"),
-            targets=[
-                targets.LambdaFunction(
-                    self.monitor_function,
-                    event=events.RuleTargetInput.from_object({"action": "start"}),
-                    retry_attempts=2,
-                ),
-            ],
-        )
+        # Starting a job is on demand unless a schedule was asked for.
+        self.start_rule = None
+        if start_schedule is not None:
+            self.start_rule = events.Rule(
+                self, "StartEvaluationSchedule",
+                description="Start a Bedrock hallucination evaluation job on a schedule",
+                schedule=start_schedule,
+                targets=[
+                    targets.LambdaFunction(
+                        self.monitor_function,
+                        event=events.RuleTargetInput.from_object({"action": "start"}),
+                        retry_attempts=2,
+                    ),
+                ],
+            )
+        # Collection always runs: it is what logs findings and alerts
+        # reviewers, and when no job has finished it makes one list call.
         self.collect_rule = events.Rule(
             self, "CollectResultsSchedule",
             description="Collect finished evaluation jobs and publish hallucination metrics",

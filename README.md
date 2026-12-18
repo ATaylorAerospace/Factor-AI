@@ -104,7 +104,7 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 - 🗂️ **Per-Document Attribution** - Every risk score and gap names its source file, clause type, and a text excerpt, in the dashboard and in exports
 - 🧯 **Resilient Batches** - Corrupt, password-protected, or scanned (image-only) files are reported as *not analyzed* while the rest of the batch completes
 - 📚 **RAG Knowledge Search** - Synthetic legal knowledge base (Taylor658/synthetic-legal)
-- 🩺 **Hallucination & Drift Monitoring** - An EventBridge schedule runs a Bedrock evaluation job against the contract Knowledge Base every day; hallucinated answers are logged for review and reviewers are alerted when the drift policy is breached
+- 🩺 **Hallucination & Drift Monitoring** - Bedrock evaluation jobs check the contract Knowledge Base on demand (or on an optional EventBridge schedule); hallucinated answers are logged for review and reviewers are alerted when the drift policy is breached
 - 🗄️ **Managed Contract Corpus** - Contracts in S3 indexed by a Bedrock Knowledge Base on Amazon S3 Vectors (no OpenSearch)
 - 📋 **Structured Reports** - Executive summary, risk assessment, gap analysis, comparison results
 - 📥 **Export** - One-click download of Excel (with disclaimer tab) and HTML (with disclaimers on every page)
@@ -288,12 +288,13 @@ The corpus this path serves is specified in [`data/corpus/`](data/corpus/README.
 
 ## 🩺 Hallucination & Drift Monitoring
 
-A legal assistant has to stay accurate after it ships. Factor checks itself on a schedule with **Amazon Bedrock evaluation jobs started by Amazon EventBridge**, with no manual step: every day Bedrock asks the contract Knowledge Base a fixed set of questions with known answers, a judge model scores each answer, and anything that looks like a hallucination or a slide in quality is logged and sent to a reviewer.
+A legal assistant has to stay accurate after it ships. Factor checks itself with **Amazon Bedrock evaluation jobs**, with **Amazon EventBridge** handling the collection, logging, and alerting. Jobs run **on demand by default**, so they cost nothing until you start one, and can be put on a schedule when you want continuous coverage. In each run Bedrock asks the contract Knowledge Base a fixed set of questions with known answers, a judge model scores each answer, and anything that looks like a hallucination or a slide in quality is logged and sent to a reviewer.
 
 ### How it works
 
 ```
-EventBridge schedule (daily 06:00 UTC) ──► Lambda  {"action": "start"}
+python scripts/run_evaluation.py        ──► Lambda  {"action": "start"}
+  (or an optional EventBridge schedule)
                                              └─► Bedrock RAG evaluation job
                                                    • RetrieveAndGenerate on the Knowledge Base for each golden-set question
                                                    • judge model scores Faithfulness, Correctness, Completeness, citations
@@ -311,6 +312,22 @@ EventBridge rule: detections + failures  ──► SNS topic ──► reviewers
 ```
 
 > ℹ️ Bedrock does not publish an EventBridge event when an evaluation job finishes (it does for model-customization and batch-inference jobs), so a second schedule collects finished jobs instead of a state-change rule.
+
+### On demand or scheduled
+
+| Mode | How to choose it | Cost |
+|------|------------------|------|
+| 🖐️ **On demand** (default) | `cdk deploy FactorEvaluation`, then `python scripts/run_evaluation.py` whenever you want a check | Only the runs you start |
+| 🗓️ Monthly | `cdk deploy FactorEvaluation -c evaluation_schedule=monthly` | 1 run a month (1st, 06:00 UTC) |
+| 🗓️ Weekly | `-c evaluation_schedule=weekly` | 1 run a week (Monday, 06:00 UTC) |
+| 🗓️ Daily | `-c evaluation_schedule=daily` | 1 run a day (06:00 UTC) |
+
+A run costs one generator call plus several judge calls for each of the 120 golden-set questions. Everything else stays in place in every mode: the collector still runs every 30 minutes (a single list call when there is nothing to collect), so findings are logged and reviewers alerted automatically after an on-demand run too. Good moments for an on-demand run are after a model or prompt change, after re-ingesting the corpus, and before a release.
+
+```bash
+python scripts/run_evaluation.py             # start a run now
+python scripts/run_evaluation.py --collect   # process a finished run immediately instead of waiting
+```
 
 ### What counts as a hallucination, and what counts as drift
 
@@ -333,7 +350,7 @@ Each run gets a verdict, stored with the policy that produced it:
 | 🚨 `breach` | Hallucination rate, faithfulness floor, or drift limit violated | Logged, findings written, reviewers notified |
 | ❌ job failed | The Bedrock job failed or was stopped | Logged, reviewers notified |
 
-Drift is measured against earlier runs, so it can only be judged from the second completed run onward.
+Drift is measured against earlier runs, so it can only be judged from the second completed run onward. The baseline is the previous seven runs however far apart they were, so with on-demand runs it reflects your last seven checks.
 
 ### Where the logs go
 
@@ -358,7 +375,7 @@ python scripts/build_eval_dataset.py --upload
 
 The golden set (`data/evaluation/golden_set.jsonl`, 120 questions) is generated from the corpus specs, which are the answer key: governing law, liability caps, and clauses that were deliberately left out, where the only grounded answer is "it is not there". The generator and judge models are parameters of the stack (`generator_model`, `evaluator_model`); both must be enabled in the account, and the judge must be a model Bedrock supports as an evaluator.
 
-> ⚠️ **Prerequisite:** the evaluation queries the contract Knowledge Base, so it produces meaningful scores only after the corpus documents have been written and ingested (see the corpus status above). Each run also costs one generator call plus judge calls per question.
+> ⚠️ **Prerequisite:** the evaluation queries the contract Knowledge Base, so it produces meaningful scores only after the corpus documents have been written and ingested (see the corpus status above). Run it once the corpus is loaded.
 
 ### When an alert arrives
 
@@ -366,7 +383,7 @@ The golden set (`data/evaluation/golden_set.jsonl`, 120 questions) is generated 
 2. **Unsupported claims with good retrieval** point at the generator: check for a model or prompt change since the last clean run.
 3. **Wrong or missing passages** point at retrieval: check that the last Knowledge Base ingestion succeeded (`scripts/sync_corpus.py --wait`) and that the corpus has not changed underneath the golden set.
 4. **A golden answer that is itself out of date** means the corpus changed on purpose: regenerate and re-upload the golden set.
-5. After a fix, invoke the monitor function with `{"action": "start"}` to re-run without waiting for the next schedule.
+5. After a fix, run `python scripts/run_evaluation.py` to confirm it.
 
 ---
 

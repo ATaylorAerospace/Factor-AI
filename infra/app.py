@@ -8,7 +8,7 @@ from stacks.auth_stack import AuthStack
 from stacks.agentcore_stack import AgentCoreStack
 from stacks.observability_stack import ObservabilityStack
 from stacks.knowledge_base_stack import KnowledgeBaseStack
-from stacks.evaluation_stack import EvaluationStack
+from stacks.evaluation_stack import EvaluationStack, start_schedule_for
 from stacks.guards import enforce_s3_vectors_only
 
 app = cdk.App()
@@ -35,13 +35,16 @@ observability = ObservabilityStack(
     agentcore_stack=agentcore,
 )
 
-# Scheduled hallucination monitoring: EventBridge starts a Bedrock evaluation
-# job against the Knowledge Base every day; detections are logged and reviewers alerted.
+# Hallucination monitoring with Bedrock evaluation jobs. Jobs run on demand
+# (python scripts/run_evaluation.py) unless a schedule is chosen at deploy time:
+#   cdk deploy FactorEvaluation -c evaluation_schedule=daily|weekly|monthly
+# Detections are logged and reviewers alerted either way.
 evaluation = EvaluationStack(
     app, "FactorEvaluation",
     env=env,
     storage_stack=storage,
     knowledge_base_stack=knowledge_base,
+    start_schedule=start_schedule_for(app.node.try_get_context("evaluation_schedule")),
     # Reviewers to notify: cdk deploy -c alert_emails=a@example.com,b@example.com
     alert_emails=[
         e.strip() for e in (app.node.try_get_context("alert_emails") or "").split(",") if e.strip()

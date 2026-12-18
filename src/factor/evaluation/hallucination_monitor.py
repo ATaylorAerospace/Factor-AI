@@ -1,14 +1,15 @@
 """Continuous hallucination monitoring with Amazon Bedrock evaluation jobs.
 
-An Amazon EventBridge schedule invokes :func:`lambda_handler` twice:
+:func:`lambda_handler` takes two actions:
 
-* ``{"action": "start"}``   — submits a Bedrock *RAG evaluation* job. Bedrock
+* ``{"action": "start"}``   — sent on demand by ``scripts/run_evaluation.py``,
+  or by an optional EventBridge schedule. Submits a Bedrock *RAG evaluation* job. Bedrock
   runs every prompt of the golden dataset through ``RetrieveAndGenerate`` on
   the contract Knowledge Base and has a judge model score each answer with
   the built-in ``Builtin.Faithfulness`` metric (is every claim supported by
   the retrieved passages?) alongside correctness, completeness and citation
   metrics.
-* ``{"action": "collect"}`` — reads the results of finished jobs from S3 and
+* ``{"action": "collect"}`` — sent by an EventBridge schedule. Reads the results of finished jobs from S3 and
   judges them against the drift policy. Bedrock does not emit EventBridge
   events for evaluation jobs, so completion is picked up by this second
   schedule rather than by a state-change rule.
