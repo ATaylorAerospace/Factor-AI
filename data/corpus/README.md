@@ -1,26 +1,29 @@
 # Synthetic Contract Corpus
 
-A corpus of **200 synthetic contracts in 20 deal rooms**, built to exercise and measure Factor end to end.
+Tooling for building a corpus of **200 synthetic contracts in 20 deal rooms**, to exercise and measure Factor end to end.
 
 > ⚠️ Everything here is synthetic. Parties, people, and deals are invented. None of these are real agreements, and none of this is legal advice.
 
-## Status
+## Status and availability
 
 | Stage | State |
 |-------|-------|
-| Specs for all 200 documents (`specs/`, `manifest.jsonl`) | ✅ Generated and committed |
-| Contract text written from the specs | ⏳ Not yet written |
-| Rendering to PDF / DOCX / TXT | ⏳ Not yet built |
-| Upload to S3 and Knowledge Base ingestion | ⏳ Waiting on the documents (`scripts/sync_corpus.py` is ready) |
+| Tooling: spec generator, golden-set builder, corpus sync | ✅ In this repository |
+| Specs and manifest (the answer key) | 🔒 Maintained privately, **not distributed** |
+| Contract documents (text, PDF / DOCX / TXT) | 🔒 Built — maintained privately, **not distributed** |
+
+> 📌 **No corpus is published here: not the contract documents, and not the specs or question sets that act as their answer key. None of it is available on request.** This repository publishes the method only. To run Factor against a corpus, **use your own documents**: generate your own specs and documents with the tooling below, or point `scripts/sync_corpus.py` at a folder of contracts you are entitled to use.
 
 ## How it is built
 
-1. **Specs first.** `scripts/generate_corpus_specs.py` produces a deterministic spec for every document (seed 42). A spec states what the contract must contain, so it doubles as the answer key.
+1. **Specs first.** `scripts/generate_corpus_specs.py` produces a spec for every document. Each run picks a new seed and prints it, so your corpus is your own; pass `--seed` to reproduce an earlier run. A spec states what the contract must contain, so it doubles as the answer key and is written to a git-ignored folder.
 2. **Contract text from specs.** Each contract is written by Claude from its spec, with varied drafting styles, then checked back against the spec. The text is written by a model rather than templates on purpose: Factor's detection and scoring are keyword based, and templates that reuse those keywords would make every test pass trivially.
-3. **Render.** Documents are saved as PDF, DOCX, or TXT under `documents/<deal_id>/`, at the `file_path` given in the spec. That folder is git-ignored; the documents live in S3, not in this repository.
-4. **Load.** `python scripts/sync_corpus.py data/corpus/documents --wait` uploads them to the `corpus/` prefix and runs Knowledge Base ingestion (Amazon S3 Vectors store).
+3. **Render.** Documents are saved as PDF, DOCX, or TXT under `documents/<deal_id>/`, at the `file_path` given in the spec. That folder is git-ignored, so documents you build are never committed.
+4. **Load.** `python scripts/sync_corpus.py data/corpus/documents --wait` uploads your documents to your own bucket's `corpus/` prefix and runs Knowledge Base ingestion (Amazon S3 Vectors store).
 
-## What is in the corpus
+These steps describe how a corpus is produced so that you can build your own.
+
+## What a generated corpus contains
 
 | Dimension | Mix |
 |-----------|-----|
@@ -40,7 +43,9 @@ Difficulty levels:
 - **decoy** — trigger words appear outside their own clause, to measure false positives.
 - **stress** — long documents (20 to 30 pages) with irregular numbering, schedules, and tables.
 
-## Files
+## Files the generator writes
+
+Both are git-ignored, along with `documents/` and `data/evaluation/`.
 
 - `specs/deal_NNN.json` — one deal room: parties, base governing law and liability cap, planted inconsistencies, and ten document specs.
 - `manifest.jsonl` — one line per document, for quick filtering.
@@ -49,10 +54,12 @@ Each document spec has: `doc_id`, `deal_id`, `doc_type`, `format`, `file_path`, 
 
 `image` is `null` for 190 documents. For the other 10 it gives the kind of image and a description. Every image is generated for the corpus and must not be a real logo, seal, signature, photograph, or plan. Plain-text documents never have one. The Knowledge Base default parser indexes text only, so these documents show what is lost when a contract carries content in an image.
 
-## Regenerating
+## Generating your own
 
 ```bash
-python scripts/generate_corpus_specs.py            # default seed 42, writes data/corpus/
+python scripts/generate_corpus_specs.py              # new seed each run, printed at the end
+python scripts/generate_corpus_specs.py --seed 12345 # reproduce an earlier run exactly
+python scripts/build_eval_dataset.py                 # golden question set from your specs
 ```
 
-`tests/test_corpus_specs.py` fails if the committed specs differ from what the generator produces, so edit the generator and regenerate rather than editing spec files by hand.
+`tests/test_corpus_specs.py` checks the properties every generated corpus must have (exact mixes, checklist coverage, planted conflicts) and that no specs, manifest, documents, or golden set are ever committed.

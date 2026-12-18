@@ -278,7 +278,7 @@ The synthetic legal reference dataset (Taylor658/synthetic-legal) still uses loc
 
 ### The corpus: 200 synthetic contracts in 20 deal rooms
 
-The corpus this path serves is specified in [`data/corpus/`](data/corpus/README.md). Each document has a spec stating its type, parties, governing law, liability cap, present and deliberately missing provisions, and planted risk signals, so the specs are also the answer key for measuring detection, gap analysis, scoring, and cross-document comparison.
+The tooling for the corpus this path serves is described in [`data/corpus/`](data/corpus/README.md). Each document has a spec stating its type, parties, governing law, liability cap, present and deliberately missing provisions, and planted risk signals, so the specs are also the answer key for measuring detection, gap analysis, scoring, and cross-document comparison.
 
 | Dimension | Mix |
 |-----------|-----|
@@ -289,7 +289,9 @@ The corpus this path serves is specified in [`data/corpus/`](data/corpus/README.
 | Embedded images | 10 documents (5%), PDF and DOCX only |
 | Cross-document conflicts | 16 deal rooms with planted conflicts · 4 consistent controls |
 
-**Status:** the specs for all 200 documents are generated and committed (`python scripts/generate_corpus_specs.py`, seed 42). The contract text itself has not been written yet; it is written from the specs, rendered to `data/corpus/documents/` (git-ignored), and loaded with `scripts/sync_corpus.py`.
+**Status:** the corpus has been built, and this repository publishes the tooling for it, not the corpus.
+
+> 📌 **No corpus is distributed.** The contract documents, and the specs and question sets that act as their answer key, are maintained privately. They are not part of this repository and are not available on request. To use this path, **bring your own documents**: generate your own specs and build documents from them as described in [`data/corpus/`](data/corpus/README.md) (every run of the generator produces a different corpus), or load any folder of contracts you are entitled to use with `scripts/sync_corpus.py`.
 
 ---
 
@@ -375,14 +377,15 @@ Drift is measured against earlier runs, so it can only be judged from the second
 # 1. Deploy with the reviewers who should be alerted (each confirms the SNS email subscription)
 cd infra && cdk deploy FactorEvaluation -c alert_emails=reviewer@example.com
 
-# 2. Upload the golden question set
+# 2. Build the golden question set from your own specs and upload it
 export FACTOR_S3_BUCKET=<BucketName>
+python scripts/generate_corpus_specs.py      # skip if you already have specs for your corpus
 python scripts/build_eval_dataset.py --upload
 ```
 
-The golden set (`data/evaluation/golden_set.jsonl`, 120 questions) is generated from the corpus specs, which are the answer key: governing law, liability caps, and clauses that were deliberately left out, where the only grounded answer is "it is not there". The generator and judge models are parameters of the stack (`generator_model`, `evaluator_model`); both must be enabled in the account, and the judge must be a model Bedrock supports as an evaluator.
+The golden set (120 questions by default) is generated from your corpus specs, which are the answer key: governing law, liability caps, and clauses that were deliberately left out, where the only grounded answer is "it is not there". The generator and judge models are parameters of the stack (`generator_model`, `evaluator_model`); both must be enabled in the account, and the judge must be a model Bedrock supports as an evaluator.
 
-> ⚠️ **Prerequisite:** the evaluation queries the contract Knowledge Base, so it produces meaningful scores only after the corpus documents have been written and ingested (see the corpus status above). Run it once the corpus is loaded.
+> ⚠️ **Prerequisite:** the evaluation queries the contract Knowledge Base, so it produces meaningful scores only after you have loaded and ingested your own documents (see the corpus section above). No golden set is published here: it is an answer key, so it is written to a git-ignored folder. If your documents were not built from generated specs, write a golden set for them by hand in the same format. Run it once the corpus is loaded.
 
 ### When an alert arrives
 
@@ -563,7 +566,7 @@ Tests cover:
 - ✅ Citation regex: party names never swallow the preceding sentence; linear-time on long capitalised prose
 - ✅ All outputs label synthetic content
 
-> 🧮 **248 tests** run in CI on Python 3.11 and 3.12.
+> 🧮 **250 tests** run in CI on Python 3.11 and 3.12.
 
 ---
 
@@ -646,7 +649,7 @@ A follow-up code review swept the whole backend. Every item below is covered by 
 
 ### 🧭 Round 3 — Guardrail, Accuracy & Monitoring
 
-Later review passes ran the analysis tools on awkward inputs instead of only reading the code, which surfaced wrong results in the reports themselves. The suite now stands at **248** tests.
+Later review passes ran the analysis tools on awkward inputs instead of only reading the code, which surfaced wrong results in the reports themselves. The suite now stands at **250** tests.
 
 #### 🐛 Bugs fixed
 
@@ -669,6 +672,7 @@ Later review passes ran the analysis tools on awkward inputs instead of only rea
 | 32 | 🩺 **Hallucination & drift monitoring** | Bedrock evaluation jobs against the contract Knowledge Base, an explicit drift policy, a findings log, and EventBridge-routed audit logging and reviewer alerts. Runs on demand by default; daily, weekly, or monthly by option |
 | 33 | 🐳 **Docker builds** | `.dockerignore` files keep `.git`, uploads, reports, local env files, and host `node_modules` out of the images |
 | 34 | 🔐 **IAM** | The agent role drops `AmazonBedrockFullAccess` for the model-invocation actions it needs |
+| 35 | 🔒 **No published answer key** | Corpus specs, manifest, and golden question set are no longer in the repository and are git-ignored; the spec generator picks a new seed on every run |
 
 ---
 

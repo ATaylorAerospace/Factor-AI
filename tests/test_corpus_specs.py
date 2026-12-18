@@ -24,10 +24,14 @@ def _load_generator():
 
 gen = _load_generator()
 
+# Any fixed seed: the properties below must hold for every corpus the
+# generator can produce. No generated corpus is committed to this repository.
+TEST_SEED = 20260101
+
 
 @pytest.fixture(scope="module")
 def deals():
-    return gen.generate_corpus(gen.DEFAULT_SEED)
+    return gen.generate_corpus(TEST_SEED)
 
 
 @pytest.fixture(scope="module")
@@ -113,11 +117,42 @@ def test_everything_is_marked_synthetic(deals, documents):
     assert all(doc["is_synthetic"] for doc in documents)
 
 
-def test_committed_specs_match_the_generator(deals):
-    """data/corpus must be exactly what the generator produces for the default seed."""
-    specs_dir = REPO_ROOT / "data" / "corpus" / "specs"
+def test_written_specs_round_trip(deals, tmp_path):
+    """write_corpus stores exactly what was generated, plus a one-line-per-document manifest."""
+    assert gen.write_corpus(deals, tmp_path) == 200
     for deal in deals:
-        committed = json.loads((specs_dir / f"{deal['deal_id']}.json").read_text())
-        assert committed == deal
-    manifest = (REPO_ROOT / "data" / "corpus" / "manifest.jsonl").read_text().splitlines()
+        written = json.loads((tmp_path / "specs" / f"{deal['deal_id']}.json").read_text())
+        assert written == deal
+    manifest = (tmp_path / "manifest.jsonl").read_text().splitlines()
     assert len(manifest) == 200
+
+
+def test_no_answer_key_is_committed():
+    """Specs, manifest, and golden set are answer keys and stay out of this repository."""
+    import subprocess
+
+    tracked = subprocess.run(
+        ["git", "ls-files", "data/corpus/specs", "data/corpus/manifest.jsonl",
+         "data/corpus/documents", "data/evaluation"],
+        cwd=REPO_ROOT, capture_output=True, text=True, check=False,
+    )
+    if tracked.returncode != 0:
+        pytest.skip("not a git checkout")
+    assert tracked.stdout.strip() == ""
+
+
+def test_cli_picks_a_fresh_seed_unless_one_is_given(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["generate_corpus_specs.py", "--out", str(tmp_path / "a")])
+    assert gen.main() == 0
+    first = capsys.readouterr().out
+    monkeypatch.setattr("sys.argv", ["generate_corpus_specs.py", "--out", str(tmp_path / "b")])
+    assert gen.main() == 0
+    assert "Seed:" in first
+    spec = "specs/deal_001.json"
+    assert (tmp_path / "a" / spec).read_text() != (tmp_path / "b" / spec).read_text()
+
+    monkeypatch.setattr(
+        "sys.argv", ["generate_corpus_specs.py", "--seed", "7", "--out", str(tmp_path / "c")]
+    )
+    assert gen.main() == 0
+    assert json.loads((tmp_path / "c" / spec).read_text()) == gen.generate_corpus(7)[0]

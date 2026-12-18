@@ -8,13 +8,19 @@ spec is also the answer key for measuring Factor's detection, gap analysis,
 risk scoring, and cross-document comparison.
 
 The corpus is 20 deal rooms of 10 documents. Output is deterministic for a
-given seed, so the committed specs can always be regenerated.
+given seed. With no ``--seed`` a new one is chosen and printed, so every run
+produces a different corpus unless you ask for a particular one; keep the
+printed seed if you need to regenerate the same specs later.
+
+The specs are an answer key. They are written to ``data/corpus/``, which is
+git-ignored: keep your specs and the documents built from them out of public
+repositories.
 
 WARNING: everything here is synthetic. Party names, people, and deals are
 invented and must not be replaced with real ones.
 
 Usage:
-    python scripts/generate_corpus_specs.py [--seed 42] [--out data/corpus]
+    python scripts/generate_corpus_specs.py [--seed N] [--out data/corpus]
 """
 
 from __future__ import annotations
@@ -22,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import secrets
 import sys
 from pathlib import Path
 
@@ -30,7 +37,6 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from factor.tools.gaps import STANDARD_CHECKLISTS  # noqa: E402
 
-DEFAULT_SEED = 42
 DEAL_COUNT = 20
 DOCS_PER_DEAL = 10
 TOTAL_DOCS = DEAL_COUNT * DOCS_PER_DEAL
@@ -230,7 +236,7 @@ def _assign_images(deals: list[dict], seed: int) -> None:
         }
 
 
-def generate_corpus(seed: int = DEFAULT_SEED) -> list[dict]:
+def generate_corpus(seed: int) -> list[dict]:
     """Return the full corpus as a list of deal-room specs."""
     rng = random.Random(seed)
     rubric = _load_rubric()
@@ -294,12 +300,17 @@ def write_corpus(deals: list[dict], out_dir: Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate synthetic contract corpus specs")
-    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument(
+        "--seed", type=int, default=None,
+        help="Seed to reproduce an earlier run; omitted, a new one is chosen and printed",
+    )
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "data" / "corpus")
     args = parser.parse_args()
 
-    count = write_corpus(generate_corpus(args.seed), args.out)
+    seed = args.seed if args.seed is not None else secrets.randbelow(2**31)
+    count = write_corpus(generate_corpus(seed), args.out)
     print(f"Wrote specs for {count} documents in {DEAL_COUNT} deal rooms to {args.out}")
+    print(f"Seed: {seed} (pass --seed {seed} to regenerate exactly these specs)")
     return 0
 
 
