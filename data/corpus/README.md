@@ -4,21 +4,23 @@ A corpus of **200 synthetic contracts in 20 deal rooms**, built to exercise and 
 
 > ⚠️ Everything here is synthetic. Parties, people, and deals are invented. None of these are real agreements, and none of this is legal advice.
 
-## Status
+## Status and availability
 
 | Stage | State |
 |-------|-------|
-| Specs for all 200 documents (`specs/`, `manifest.jsonl`) | ✅ Generated and committed |
-| Contract text written from the specs | ⏳ Not yet written |
-| Rendering to PDF / DOCX / TXT | ⏳ Not yet built |
-| Upload to S3 and Knowledge Base ingestion | ⏳ Waiting on the documents (`scripts/sync_corpus.py` is ready) |
+| Specs for all 200 documents (`specs/`, `manifest.jsonl`) | ✅ Generated and committed here |
+| Contract documents (text, PDF / DOCX / TXT) | ✅ Built — maintained privately, **not distributed** |
+
+> 📌 **The contract documents are not part of this repository and are not available on request.** This repository publishes the method and the specs only. To run Factor against a corpus, **use your own documents**: generate a set with the tooling below, or point `scripts/sync_corpus.py` at a folder of contracts you are entitled to use.
 
 ## How it is built
 
 1. **Specs first.** `scripts/generate_corpus_specs.py` produces a deterministic spec for every document (seed 42). A spec states what the contract must contain, so it doubles as the answer key.
 2. **Contract text from specs.** Each contract is written by Claude from its spec, with varied drafting styles, then checked back against the spec. The text is written by a model rather than templates on purpose: Factor's detection and scoring are keyword based, and templates that reuse those keywords would make every test pass trivially.
-3. **Render.** Documents are saved as PDF, DOCX, or TXT under `documents/<deal_id>/`, at the `file_path` given in the spec. That folder is git-ignored; the documents live in S3, not in this repository.
-4. **Load.** `python scripts/sync_corpus.py data/corpus/documents --wait` uploads them to the `corpus/` prefix and runs Knowledge Base ingestion (Amazon S3 Vectors store).
+3. **Render.** Documents are saved as PDF, DOCX, or TXT under `documents/<deal_id>/`, at the `file_path` given in the spec. That folder is git-ignored, so documents you build are never committed.
+4. **Load.** `python scripts/sync_corpus.py data/corpus/documents --wait` uploads your documents to your own bucket's `corpus/` prefix and runs Knowledge Base ingestion (Amazon S3 Vectors store).
+
+These steps describe how a corpus is produced so that you can build your own; the documents produced from the committed specs are not published.
 
 ## What is in the corpus
 

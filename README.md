@@ -289,7 +289,9 @@ The corpus this path serves is specified in [`data/corpus/`](data/corpus/README.
 | Embedded images | 10 documents (5%), PDF and DOCX only |
 | Cross-document conflicts | 16 deal rooms with planted conflicts · 4 consistent controls |
 
-**Status:** the specs for all 200 documents are generated and committed (`python scripts/generate_corpus_specs.py`, seed 42). The contract text itself has not been written yet; it is written from the specs, rendered to `data/corpus/documents/` (git-ignored), and loaded with `scripts/sync_corpus.py`.
+**Status:** the specs for all 200 documents are generated and committed (`python scripts/generate_corpus_specs.py`, seed 42), and the contract documents have been built from them.
+
+> 📌 **The contract documents are not distributed.** They are maintained privately, are not part of this repository, and are not available on request. To use this path, **bring your own documents**: build a set from specs as described in [`data/corpus/`](data/corpus/README.md), or load any folder of contracts you are entitled to use with `scripts/sync_corpus.py`.
 
 ---
 
@@ -382,7 +384,7 @@ python scripts/build_eval_dataset.py --upload
 
 The golden set (`data/evaluation/golden_set.jsonl`, 120 questions) is generated from the corpus specs, which are the answer key: governing law, liability caps, and clauses that were deliberately left out, where the only grounded answer is "it is not there". The generator and judge models are parameters of the stack (`generator_model`, `evaluator_model`); both must be enabled in the account, and the judge must be a model Bedrock supports as an evaluator.
 
-> ⚠️ **Prerequisite:** the evaluation queries the contract Knowledge Base, so it produces meaningful scores only after the corpus documents have been written and ingested (see the corpus status above). Run it once the corpus is loaded.
+> ⚠️ **Prerequisite:** the evaluation queries the contract Knowledge Base, so it produces meaningful scores only after you have loaded and ingested your own documents (see the corpus section above). The committed golden set matches the committed specs; for a different corpus, write a golden set for your own documents in the same format. Run it once the corpus is loaded.
 
 ### When an alert arrives
 
