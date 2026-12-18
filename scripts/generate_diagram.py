@@ -1,8 +1,15 @@
 """Generate the Factor-AI architecture diagram.
 
-Recreates the original look-and-feel (white background, solid-fill rounded
-boxes with drop shadows, "~ " title prefixes, color emojis and italic
-sublabels) and adds the Financial-Guardrail & Telemetry Harness tier.
+Three tiers, top to bottom: the Strands agents, the Financial-Guardrail &
+Telemetry Harness every model call passes through, and the managed AWS
+services (Bedrock Knowledge Base on S3 Vectors, plus hallucination and drift
+monitoring with Bedrock evaluation jobs and EventBridge).
+
+Keeps the original look (white background, solid-fill rounded boxes with drop
+shadows, "~ " title prefixes, color emojis and italic sublabels).
+
+Usage:
+    python scripts/generate_diagram.py    # rewrites docs/legal.png
 
 Emojis are composited with Pillow because matplotlib cannot render the
 color-bitmap NotoColorEmoji font directly.
@@ -110,104 +117,137 @@ def header(ax, cx, y, label, color=BLACK):
 
 
 # ── build figure ──────────────────────────────────────────────────────
-fig, ax = plt.subplots(figsize=(10.6, 13.6))
+# Every arrow below starts on one box (or container header) and ends on
+# another; none may end in empty space.
+FIG_W, FIG_H = 10.6, 16.3
+fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
 fig.patch.set_facecolor(WHITE)
+fig.subplots_adjust(left=0, right=1, bottom=0, top=1)  # no outer margin
 ax.set_facecolor(WHITE)
-ax.set_xlim(0, 10.6)
-ax.set_ylim(0, 13.6)
+ax.set_xlim(0, FIG_W)
+ax.set_ylim(0, FIG_H)
 ax.axis("off")
+CX = FIG_W / 2
 
 # title
-ax.text(5.3, 13.2, "FACTOR-AI", ha="center", va="center",
+ax.text(CX, 15.9, "FACTOR-AI", ha="center", va="center",
         fontsize=24, fontweight="bold", color=BLACK)
-ax.text(5.3, 12.78, "Agentic AI Legal Due Diligence Platform",
+ax.text(CX, 15.48, "Agentic AI Legal Due Diligence Platform",
         ha="center", va="center", fontsize=12.5, color=GREY_TEXT)
 
 # user / client
-draw_box(ax, 4.0, 12.0, 2.6, 0.55, "User / Client",
+draw_box(ax, 3.7, 14.7, 3.2, 0.55, "User / Dashboard",
          fill=WHITE, text_color=BLACK, title_size=11.5,
          prefix="", emoji="👤", radius=0.05)
-arrow(ax, 5.3, 12.0, 5.3, 11.55)
+arrow(ax, CX, 14.7, CX, 14.27)
 
-# ── orchestration container ──────────────────────────────────────────
-dashed_container(ax, 0.35, 6.95, 9.9, 4.55)
-header(ax, 5.3, 11.35, "MULTI-AGENT CONTRACT ORCHESTRATION", ORANGE)
+# four equal columns shared by every tier
+COL_W, COL_GAP = 2.0, 0.5
+COL_X = [0.55 + i * (COL_W + COL_GAP) for i in range(4)]
+COL_CX = [x + COL_W / 2 for x in COL_X]
+ROW_W = COL_X[3] + COL_W - COL_X[0]
 
-# supervisor
-draw_box(ax, 1.9, 9.95, 6.8, 1.0,
-         "Supervisor Agent (Strands SDK)",
-         "Classifies document type, extracts\nentities, and routes tasks.",
-         fill=ORANGE, text_color=WHITE, title_size=12, emoji="🔐")
-arrow(ax, 5.3, 11.12, 5.3, 10.95, ORANGE)
+# ── tier 1: agents ───────────────────────────────────────────────────
+dashed_container(ax, 0.3, 9.85, 10.0, 4.4)
+header(ax, CX, 14.08, "MULTI-AGENT CONTRACT ANALYSIS", ORANGE)
 
-# three sub-agents
-ay, ah, aw = 7.2, 1.25, 2.7
-rx, cx_, kx = 0.7, 3.9, 7.1
-draw_box(ax, rx, ay, aw, ah, "Risk Analysis\nAgent",
-         "Identifies liabilities and\nnon-standard clauses.",
-         fill=GREEN, text_color=WHITE, title_size=11, emoji="🛡️")
-draw_box(ax, cx_, ay, aw, ah, "Cross-Reference\nAgent",
-         "Detects inconsistencies and\nmissing provisions.",
-         fill=AMBER, text_color=BLACK, title_size=11, emoji="🔍")
-draw_box(ax, kx, ay, aw, ah, "Legal Knowledge\nBase (Semantic)",
-         "Vector store of standard\nclauses and definitions.",
-         fill=PURPLE, text_color=WHITE, title_size=11, emoji="📚")
+coord_y = 12.65
+draw_box(ax, 1.9, coord_y, 6.8, 1.0,
+         "Coordinator Agent (Strands SDK)",
+         "Plans the batch, delegates to the specialist\nagents, and assembles the report.",
+         fill=ORANGE, text_color=WHITE, title_size=12, emoji="🎯")
+arrow(ax, CX, 13.85, CX, coord_y + 1.0, ORANGE)
 
-for tx in (rx + aw / 2, cx_ + aw / 2, kx + aw / 2):
-    elbow(ax, 5.3, 9.95, tx, ay + ah, ORANGE)
+ay, ah = 10.1, 1.3
+agents = [
+    ("Ingestion\nAgent", "Parses PDF, DOCX, TXT\nand chunks provisions.", GREEN, WHITE, "📄"),
+    ("Analysis\nAgent", "Detects, scores risk,\nfinds gaps, compares.", AMBER, BLACK, "🔍"),
+    ("Knowledge\nAgent", "Searches the corpus,\ndomains, citations.", PURPLE, WHITE, "📚"),
+    ("Reporting\nAgent", "Builds the risk report;\nExcel and HTML export.", TEAL, WHITE, "📊"),
+]
+for x0, (title, sub, fill, text_color, emoji) in zip(COL_X, agents):
+    draw_box(ax, x0, ay, COL_W, ah, title, sub, fill=fill, text_color=text_color,
+             title_size=10.5, sub_size=7.2, emoji=emoji)
+for tx in COL_CX:
+    elbow(ax, CX, coord_y, tx, ay + ah, ORANGE)
 
-# ── harness container ────────────────────────────────────────────────
-dashed_container(ax, 0.35, 2.9, 9.9, 3.75)
-header(ax, 5.3, 6.5, "FINANCIAL-GUARDRAIL & TELEMETRY HARNESS", INDIGO)
+# agents -> harness: every model call goes through the guardrail
+arrow(ax, CX, 9.85, CX, 9.42, INDIGO)
+ax.text(CX + 0.15, 9.64, "every model call", ha="left", va="center",
+        fontsize=7.6, fontstyle="italic", color=INDIGO)
 
-hy, hh, hw, hgap = 4.85, 1.25, 2.15, 0.27
-hx = [0.6, 0.6 + (hw + hgap), 0.6 + 2 * (hw + hgap), 0.6 + 3 * (hw + hgap)]
-draw_box(ax, hx[0], hy, hw, hh, "Circuit\nBreaker",
-         "Hard-halts agents on\nbudget or loop breach.",
-         fill=CRIMSON, text_color=WHITE, title_size=10.5, emoji="🛑")
-draw_box(ax, hx[1], hy, hw, hh, "Budget\nTracker",
-         "Per-session token cost\n($3 / $15 per 1M).",
-         fill=TEAL, text_color=WHITE, title_size=10.5, emoji="💰")
-draw_box(ax, hx[2], hy, hw, hh, "Loop\nDetector",
-         "Sliding-window catch of\nrepetitive reasoning.",
-         fill=TEAL, text_color=WHITE, title_size=10.5, emoji="🔁")
-draw_box(ax, hx[3], hy, hw, hh, "Arize Phoenix\n(OpenTelemetry)",
-         "Trace UI + per-step\ntoken audit via OTLP.",
-         fill=INDIGO, text_color=WHITE, title_size=10.5, emoji="📡")
+# ── tier 2: guardrail harness ────────────────────────────────────────
+dashed_container(ax, 0.3, 5.75, 10.0, 3.65)
+header(ax, CX, 9.23, "FINANCIAL-GUARDRAIL & TELEMETRY HARNESS", INDIGO)
 
-for x0 in hx:
-    arrow(ax, x0 + hw / 2, 6.28, x0 + hw / 2, hy + hh, INDIGO)
+hy, hh = 7.35, 1.3
+harness = [
+    ("Budget\nTracker", "Per-session token cost\n(\\$3 / \\$15 per 1M).", TEAL, "💰"),
+    ("Circuit\nBreaker", "Hard-halts on budget\nor loop breach.", CRIMSON, "🛑"),
+    ("Loop\nDetector", "Sliding-window catch of\nrepeated reasoning.", TEAL, "🔁"),
+    ("Arize\nPhoenix", "Trace UI and per-step\ntoken audit (OTLP).", INDIGO, "📡"),
+]
+for x0, (title, sub, fill, emoji) in zip(COL_X, harness):
+    draw_box(ax, x0, hy, COL_W, hh, title, sub, fill=fill, text_color=WHITE,
+             title_size=10.5, sub_size=7.2, emoji=emoji)
 
-# guarded model bar
-gy = 3.35
-draw_box(ax, 2.2, gy, 6.2, 0.6,
-         "GuardedBedrockModel — checks breaker before every call",
-         fill=TEAL, text_color=WHITE, title_size=9.8, prefix="",
+mid = hy + hh / 2
+# budget and loop state feed the breaker
+arrow(ax, COL_X[0] + COL_W, mid, COL_X[1], mid, INDIGO)
+arrow(ax, COL_X[2], mid, COL_X[1] + COL_W, mid, INDIGO)
+
+# guarded model bar spans all four columns, so every vertical arrow lands on it
+gy, gh = 6.1, 0.6
+draw_box(ax, COL_X[0], gy, ROW_W, gh,
+         "GuardedBedrockModel — checks the breaker before every call",
+         fill=TEAL, text_color=WHITE, title_size=10, prefix="",
          emoji="🔒", radius=0.05)
-for x0 in hx:
-    arrow(ax, x0 + hw / 2, hy, x0 + hw / 2, gy + 0.6, INDIGO)
+# the breaker gates the call; token-usage spans flow up to Phoenix
+arrow(ax, COL_CX[1], hy, COL_CX[1], gy + gh, INDIGO)
+arrow(ax, COL_CX[3], gy + gh, COL_CX[3], hy, INDIGO)
+ax.text(COL_CX[1] + 0.12, (hy + gy + gh) / 2, "allow / halt", ha="left", va="center",
+        fontsize=7.4, fontstyle="italic", color=INDIGO)
+ax.text(COL_CX[3] + 0.12, (hy + gy + gh) / 2, "token spans", ha="left", va="center",
+        fontsize=7.4, fontstyle="italic", color=INDIGO)
 
-# ── AWS Bedrock ───────────────────────────────────────────────────────
-by = 2.05
-draw_box(ax, 2.9, by, 4.8, 0.7, "AWS Bedrock",
+# ── Amazon Bedrock ───────────────────────────────────────────────────
+by, bh = 4.55, 0.7
+draw_box(ax, 2.9, by, 4.8, bh, "Amazon Bedrock",
          fill=ORANGE, text_color=WHITE, title_size=14, prefix="",
          emoji="☁️", radius=0.05)
-arrow(ax, 5.3, gy, 5.3, by + 0.7, ORANGE)
+arrow(ax, CX, gy, CX, by + bh, ORANGE)
+arrow(ax, CX, by, CX, 4.17, ORANGE)
 
-# ── bottom services ──────────────────────────────────────────────────
-sy, sh, sw = 0.45, 0.78, 2.7
-sx = [0.7, 3.9, 7.1]
-draw_box(ax, sx[0], sy, sw, sh, "Contract\nSummarizer",
-         fill=WHITE, text_color=BLACK, title_size=10, prefix="",
-         emoji="📝", radius=0.05)
-draw_box(ax, sx[1], sy, sw, sh, "Document\nParser",
-         fill=WHITE, text_color=BLACK, title_size=10, prefix="",
-         emoji="📄", radius=0.05)
-draw_box(ax, sx[2], sy, sw, sh, "Titan Embed\nText",
-         fill=WHITE, text_color=BLACK, title_size=10, prefix="",
-         emoji="🧬", radius=0.05)
-for x0 in sx:
-    elbow(ax, 5.3, by, x0 + sw / 2, sy + sh, ORANGE)
+# ── tier 3: managed corpus + hallucination monitoring ────────────────
+dashed_container(ax, 0.3, 0.35, 10.0, 3.8)
+header(ax, CX, 3.98, "CONTRACT CORPUS & HALLUCINATION MONITORING", GREEN)
+
+my, mh = 2.0, 1.3
+monitoring = [
+    ("Knowledge\nBase", "Contracts in S3, indexed\non Amazon S3 Vectors.", PURPLE, WHITE, "🗄️"),
+    ("Evaluation\nJobs", "Judge model scores each\nanswer's faithfulness.", ORANGE, WHITE, "🩺"),
+    ("Amazon\nEventBridge", "Collects results and\nroutes every event.", INDIGO, WHITE, "⏱️"),
+    ("Audit Log\n+ Alerts", "CloudWatch Logs; SNS\nemails reviewers.", CRIMSON, WHITE, "🔔"),
+]
+for x0, (title, sub, fill, text_color, emoji) in zip(COL_X, monitoring):
+    draw_box(ax, x0, my, COL_W, mh, title, sub, fill=fill, text_color=text_color,
+             title_size=10.5, sub_size=7.2, emoji=emoji)
+
+mmid = my + mh / 2
+# evaluation jobs query the knowledge base; results flow on to review
+arrow(ax, COL_X[1], mmid, COL_X[0] + COL_W, mmid, GREEN)
+arrow(ax, COL_X[1] + COL_W, mmid, COL_X[2], mmid, GREEN)
+arrow(ax, COL_X[2] + COL_W, mmid, COL_X[3], mmid, GREEN)
+
+# drift policy bar: where "hallucination" and "drift" are defined
+py_, ph = 0.75, 0.6
+draw_box(ax, COL_X[0], py_, ROW_W, ph,
+         "Drift policy — hallucination rate, faithfulness floor, drop vs. baseline",
+         fill=WHITE, text_color=BLACK, title_size=9.4, prefix="",
+         emoji="📏", radius=0.05)
+arrow(ax, COL_CX[2], py_ + ph, COL_CX[2], my, GREEN)
+ax.text(COL_CX[2] + 0.12, (my + py_ + ph) / 2, "applied to every run", ha="left",
+        va="center", fontsize=7.4, fontstyle="italic", color="#1F6B2D")
 
 # ── render + composite emojis with Pillow ────────────────────────────
 fig.canvas.draw()
