@@ -72,10 +72,17 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 │  └───────────────────────────────────────────────────┘  │
 │                                                         │
 │  ┌───────────────────────────────────────────────────┐  │
+│  │  CONTRACT CORPUS & HALLUCINATION MONITORING        │  │
+│  │  Bedrock Knowledge Base on Amazon S3 Vectors       │  │
+│  │  Bedrock Evaluation Jobs → drift policy            │  │
+│  │  EventBridge → CloudWatch audit log │ SNS alerts   │  │
+│  └───────────────────────────────────────────────────┘  │
+│                                                         │
+│  ┌───────────────────────────────────────────────────┐  │
 │  │  Bedrock AgentCore Runtime │ Memory │ Gateway      │  │
 │  │  Policy │ Observability │ Identity                 │  │
 │  │  Amazon Bedrock (Foundation Models)                │  │
-│  │  S3 │ DynamoDB │ CloudWatch │ Cognito              │  │
+│  │  S3 │ DynamoDB │ CloudWatch │ Cognito │ Lambda     │  │
 │  └───────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────┘
 ```
@@ -452,6 +459,8 @@ pytest tests/ -v --cov=src/factor
 | 🔢 **Embeddings** | sentence-transformers | Vector embeddings |
 | 📚 **Vector Store (reference data)** | ChromaDB (local) | Synthetic legal dataset indexing |
 | 🗄️ **Contract Corpus RAG** | Bedrock Knowledge Base + Amazon S3 Vectors + Titan Text Embeddings V2 | Managed ingestion, embedding, retrieval |
+| 🩺 **Hallucination & Drift Monitoring** | Bedrock Evaluation Jobs + Amazon EventBridge + AWS Lambda | Judge-scored faithfulness checks, on demand or scheduled |
+| 🔔 **Audit & Alerts** | CloudWatch Logs + CloudWatch Metrics + Amazon SNS | Findings log, metrics, reviewer notifications |
 | ☁️ **Storage** | Amazon S3 | Document storage |
 | 🗄️ **Metadata** | Amazon DynamoDB | Session + results |
 | 📄 **Doc Parsing** | PyMuPDF + python-docx + pdfplumber | Text extraction |
@@ -479,7 +488,7 @@ pytest tests/ -v --cov=src/factor
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | `POST` | `/api/v1/analyze` | Upload documents (PDF, DOCX, TXT) + stream agentic analysis |
-| `GET` | `/api/v1/sessions/{id}` | Session status (`processing` · `completed` · `halted` · `failed`) + results |
+| `GET` | `/api/v1/sessions/{id}` | Session status (`processing` · `completed` · `halted` · `failed` · `cancelled`) + results |
 | `DELETE` | `/api/v1/sessions/{id}` | Delete a session, its report, and exported files |
 | `GET` | `/api/v1/sessions/{id}/trace` | Agent reasoning trace |
 | `GET` | `/api/v1/reports/{session_id}` | Structured report |
@@ -554,7 +563,7 @@ Tests cover:
 - ✅ Citation regex: party names never swallow the preceding sentence; linear-time on long capitalised prose
 - ✅ All outputs label synthetic content
 
-> 🧮 **142 tests** run in CI on Python 3.11 and 3.12.
+> 🧮 **248 tests** run in CI on Python 3.11 and 3.12.
 
 ---
 
@@ -634,6 +643,32 @@ A follow-up code review swept the whole backend. Every item below is covered by 
 - Removed the Coordinator's pass-through `_infer_doc_type` wrapper and the guardrail's no-op `try/except … raise`
 - `search_synthetic_knowledge` now delegates to `vectorstore.query` instead of re-implementing hit construction
 - `init_phoenix_tracing` keeps the guardrail processor across repeat calls instead of returning `None`
+
+### 🧭 Round 3 — Guardrail, Accuracy & Monitoring
+
+Later review passes ran the analysis tools on awkward inputs instead of only reading the code, which surfaced wrong results in the reports themselves. The suite now stands at **248** tests.
+
+#### 🐛 Bugs fixed
+
+| # | Area | Before | After |
+|---|------|--------|-------|
+| 23 | 💰 **Guardrail bypass** | Strands 1.x calls `model.stream()` and `structured_output()`, which the guarded model did not intercept, so a tripped session kept spending tokens | Every model entry point checks the circuit breaker |
+| 24 | 📊 **Risk scoring** | "No cure period" also earned the mitigating "cure period"; "uncapped" counted as "capped" | Each phrase counts once; signals no longer match inside longer words |
+| 25 | ⚠️ **Gap analysis** | A clause headed `ENTIRE AGREEMENT; SEVERABILITY` was credited as one provision and the other reported missing | Every provision named in a heading counts |
+| 26 | 🔄 **Liability caps** | An *unlimited* liability clause read as capped because its heading says "limitation" | Unlimited and uncapped clauses are uncapped; a cap with a carve-out is still a cap |
+| 27 | 🌎 **Governing law** | Only 12 jurisdictions were known (Ohio vs Nevada went unflagged) and West Virginia read as Virginia | All US states plus common foreign jurisdictions, whole-word and longest-first; identical law-and-venue pairs are not flagged |
+| 28 | 📥 **Export** | Concurrent downloads could read a half-written file; HTML cells showed Python lists such as `['a', 'b']` | Files are written then swapped in atomically; lists are joined and booleans read Yes/No |
+| 29 | 🔌 **Disconnects** | A client leaving mid-analysis left the session `processing` until it expired | The session is marked `cancelled` |
+| 30 | 🖥️ **Dashboard** | Rejected uploads vanished silently; progress could not reach 100% when files were skipped; the report page repeated the disclaimer and export buttons | Rejections are listed with a reason; progress excludes skipped files; no duplicates |
+| 31 | 🏁 **Start command** | `uvicorn src.factor.app:app` failed with `ModuleNotFoundError` | `uvicorn factor.app:app --app-dir src` |
+
+#### ✨ Added
+
+| # | Area | What |
+|---|------|------|
+| 32 | 🩺 **Hallucination & drift monitoring** | Bedrock evaluation jobs against the contract Knowledge Base, an explicit drift policy, a findings log, and EventBridge-routed audit logging and reviewer alerts. Runs on demand by default; daily, weekly, or monthly by option |
+| 33 | 🐳 **Docker builds** | `.dockerignore` files keep `.git`, uploads, reports, local env files, and host `node_modules` out of the images |
+| 34 | 🔐 **IAM** | The agent role drops `AmazonBedrockFullAccess` for the model-invocation actions it needs |
 
 ---
 
