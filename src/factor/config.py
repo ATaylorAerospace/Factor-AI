@@ -29,6 +29,12 @@ class Settings(BaseSettings):
     bedrock_kb_data_source_id: str = ""
     factor_corpus_prefix: str = "corpus/"
 
+    # Hallucination monitoring (scheduled Bedrock evaluation jobs; see the
+    # FactorEvaluation CDK stack). The API only reads the stored summaries.
+    factor_eval_dataset_key: str = "evaluation/datasets/golden_set.jsonl"
+    factor_eval_summaries_prefix: str = "evaluation/summaries/"
+    factor_eval_findings_prefix: str = "evaluation/findings/"
+
     # Application
     factor_env: Literal["development", "staging", "production"] = "development"
     factor_knowledge_path: str = "./data/chroma"

@@ -488,6 +488,57 @@ async def guardrail_overview():
     }
 
 
+def _hallucination_monitor():
+    from factor.evaluation.hallucination_monitor import HallucinationMonitor, MonitorConfig
+
+    return HallucinationMonitor(MonitorConfig(
+        bucket=settings.factor_s3_bucket,
+        region=settings.aws_region,
+        summaries_prefix=settings.factor_eval_summaries_prefix,
+        findings_prefix=settings.factor_eval_findings_prefix,
+    ))
+
+
+def _read_monitoring(read):
+    """Run an S3 read of monitoring results, mapping AWS failures to a 503."""
+    try:
+        return read()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:  # noqa: BLE001 - no credentials, no bucket, or no access
+        logger.warning("Hallucination monitoring results unavailable: %s", exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Hallucination monitoring results are unavailable. "
+                   "Deploy the FactorEvaluation stack and check AWS credentials.",
+        ) from exc
+
+
+# Plain ``def`` endpoints: the S3 calls run in FastAPI's threadpool. The
+# evaluation itself runs on AWS (EventBridge schedule -> Bedrock evaluation
+# job); these only read what the collector stored.
+@app.get("/api/v1/evaluation/hallucination")
+def hallucination_status():
+    """Latest hallucination/drift evaluation: scores, verdict, violations, and the policy applied."""
+    summary = _read_monitoring(lambda: _hallucination_monitor().latest_summary())
+    if summary is None:
+        raise HTTPException(status_code=404, detail="No evaluation run has completed yet")
+    summary["disclaimer"] = DISCLAIMER
+    return summary
+
+
+@app.get("/api/v1/evaluation/hallucination/findings")
+def hallucination_findings(job_name: str | None = Query(None, max_length=63)):
+    """Hallucinated answers flagged for review, from the latest run or a named one."""
+    findings = _read_monitoring(lambda: _hallucination_monitor().findings(job_name))
+    return {
+        "job_name": job_name,
+        "count": len(findings),
+        "findings": findings,
+        "disclaimer": DISCLAIMER,
+    }
+
+
 @app.get("/api/v1/knowledge/search")
 def search_knowledge(
     q: str = Query(..., min_length=1),

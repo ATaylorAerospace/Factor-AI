@@ -104,6 +104,7 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 - 🗂️ **Per-Document Attribution** - Every risk score and gap names its source file, clause type, and a text excerpt, in the dashboard and in exports
 - 🧯 **Resilient Batches** - Corrupt, password-protected, or scanned (image-only) files are reported as *not analyzed* while the rest of the batch completes
 - 📚 **RAG Knowledge Search** - Synthetic legal knowledge base (Taylor658/synthetic-legal)
+- 🩺 **Hallucination & Drift Monitoring** - An EventBridge schedule runs a Bedrock evaluation job against the contract Knowledge Base every day; hallucinated answers are logged for review and reviewers are alerted when the drift policy is breached
 - 🗄️ **Managed Contract Corpus** - Contracts in S3 indexed by a Bedrock Knowledge Base on Amazon S3 Vectors (no OpenSearch)
 - 📋 **Structured Reports** - Executive summary, risk assessment, gap analysis, comparison results
 - 📥 **Export** - One-click download of Excel (with disclaimer tab) and HTML (with disclaimers on every page)
@@ -133,6 +134,7 @@ factor/
 │   ├── knowledge/           # ChromaDB vector store + dataset loader
 │   ├── models/              # Pydantic data models
 │   ├── aws/                 # Bedrock, Knowledge Base, AgentCore, S3, Cognito
+│   ├── evaluation/          # Scheduled hallucination & drift monitor (Bedrock evaluation jobs)
 │   ├── reporting/           # HTML report templates
 │   ├── db/                  # Session store (thread-safe)
 │   ├── app.py               # FastAPI + SSE streaming
@@ -284,6 +286,90 @@ The corpus this path serves is specified in [`data/corpus/`](data/corpus/README.
 
 ---
 
+## 🩺 Hallucination & Drift Monitoring
+
+A legal assistant has to stay accurate after it ships. Factor checks itself on a schedule with **Amazon Bedrock evaluation jobs started by Amazon EventBridge**, with no manual step: every day Bedrock asks the contract Knowledge Base a fixed set of questions with known answers, a judge model scores each answer, and anything that looks like a hallucination or a slide in quality is logged and sent to a reviewer.
+
+### How it works
+
+```
+EventBridge schedule (daily 06:00 UTC) ──► Lambda  {"action": "start"}
+                                             └─► Bedrock RAG evaluation job
+                                                   • RetrieveAndGenerate on the Knowledge Base for each golden-set question
+                                                   • judge model scores Faithfulness, Correctness, Completeness, citations
+                                                   • results written to s3://<bucket>/evaluation/results/
+
+EventBridge schedule (every 30 min)    ──► Lambda  {"action": "collect"}
+                                             ├─► applies the drift policy to each finished job
+                                             ├─► hallucinated answers ─► s3://<bucket>/evaluation/findings/<job>.jsonl
+                                             ├─► run summary          ─► s3://<bucket>/evaluation/summaries/
+                                             ├─► CloudWatch metrics   (namespace Factor/Evaluation)
+                                             └─► event on the EventBridge bus (source factor.evaluation)
+
+EventBridge rule: every event            ──► CloudWatch Logs  /aws/events/factor/hallucination-monitoring  (audit log, 1 year)
+EventBridge rule: detections + failures  ──► SNS topic ──► reviewers (email)
+```
+
+> ℹ️ Bedrock does not publish an EventBridge event when an evaluation job finishes (it does for model-customization and batch-inference jobs), so a second schedule collects finished jobs instead of a state-change rule.
+
+### What counts as a hallucination, and what counts as drift
+
+Bedrock only returns scores. The definition of drift lives in one place, the **drift policy** in `src/factor/evaluation/hallucination_monitor.py`, and its values are set as parameters of the `FactorEvaluation` stack:
+
+| Policy setting | Default | Meaning |
+|----------------|---------|---------|
+| `faithfulness_threshold` | `0.75` | An answer scoring below this on Bedrock's `Builtin.Faithfulness` (0–1) is a **hallucination** |
+| `max_hallucination_rate` | `0.05` | A run **breaches** when more than 5% of its answers are hallucinations |
+| `min_faithfulness` | `0.85` | A run **breaches** when its mean faithfulness is below this floor |
+| `drift_metrics` | Faithfulness, Correctness | Metrics compared against their baseline |
+| `max_metric_drop` | `0.05` | A metric has **drifted** when it falls more than this below the mean of the previous 7 completed runs |
+
+Each run gets a verdict, stored with the policy that produced it:
+
+| Verdict | When | What happens |
+|---------|------|--------------|
+| ✅ `pass` | No hallucinated answers, no violations | Logged to the audit log only |
+| 🔎 `review` | Some hallucinated answers, but within every limit | Logged, findings written, reviewers notified |
+| 🚨 `breach` | Hallucination rate, faithfulness floor, or drift limit violated | Logged, findings written, reviewers notified |
+| ❌ job failed | The Bedrock job failed or was stopped | Logged, reviewers notified |
+
+Drift is measured against earlier runs, so it can only be judged from the second completed run onward.
+
+### Where the logs go
+
+| Record | Location | Contents |
+|--------|----------|----------|
+| Findings | `s3://<bucket>/evaluation/findings/<job>.jsonl` | One line per hallucinated answer: question, generated answer, reference answer, scores, and the judge's explanation |
+| Run summary | `s3://<bucket>/evaluation/summaries/<job>.json` and `latest.json` | Scores, baseline, drift, violations, verdict, policy |
+| Audit log | CloudWatch Logs `/aws/events/factor/hallucination-monitoring` | Every monitoring event, written by EventBridge |
+| Metrics | CloudWatch namespace `Factor/Evaluation` | `HallucinationRate`, `Faithfulness`, `Correctness`, `FaithfulnessDrift`, `CorrectnessDrift`, `PolicyViolations`, `EvaluationJobFailures` |
+| API | `GET /api/v1/evaluation/hallucination` and `/findings` | The latest summary and its findings |
+
+### Deploy
+
+```bash
+# 1. Deploy with the reviewers who should be alerted (each confirms the SNS email subscription)
+cd infra && cdk deploy FactorEvaluation -c alert_emails=reviewer@example.com
+
+# 2. Upload the golden question set
+export FACTOR_S3_BUCKET=<BucketName>
+python scripts/build_eval_dataset.py --upload
+```
+
+The golden set (`data/evaluation/golden_set.jsonl`, 120 questions) is generated from the corpus specs, which are the answer key: governing law, liability caps, and clauses that were deliberately left out, where the only grounded answer is "it is not there". The generator and judge models are parameters of the stack (`generator_model`, `evaluator_model`); both must be enabled in the account, and the judge must be a model Bedrock supports as an evaluator.
+
+> ⚠️ **Prerequisite:** the evaluation queries the contract Knowledge Base, so it produces meaningful scores only after the corpus documents have been written and ingested (see the corpus status above). Each run also costs one generator call plus judge calls per question.
+
+### When an alert arrives
+
+1. Open the findings file named in the alert, or call `GET /api/v1/evaluation/hallucination/findings`, and read the flagged answers with the judge's explanations.
+2. **Unsupported claims with good retrieval** point at the generator: check for a model or prompt change since the last clean run.
+3. **Wrong or missing passages** point at retrieval: check that the last Knowledge Base ingestion succeeded (`scripts/sync_corpus.py --wait`) and that the corpus has not changed underneath the golden set.
+4. **A golden answer that is itself out of date** means the corpus changed on purpose: regenerate and re-upload the golden set.
+5. After a fix, invoke the monitor function with `{"action": "start"}` to re-run without waiting for the next schedule.
+
+---
+
 ## 🏁 Getting Started
 
 ### Prerequisites
@@ -383,6 +469,8 @@ pytest tests/ -v --cov=src/factor
 | `GET` | `/api/v1/reports/{session_id}/export?format=excel\|html` | Download Excel/HTML as a file attachment |
 | `GET` | `/api/v1/sessions/{id}/budget` | Real-time guardrail budget + token status |
 | `GET` | `/api/v1/guardrail/status` | Guardrail config + all active sessions |
+| `GET` | `/api/v1/evaluation/hallucination` | Latest hallucination/drift evaluation: scores, verdict, violations, and the policy applied |
+| `GET` | `/api/v1/evaluation/hallucination/findings` | Hallucinated answers flagged for review (latest run, or `?job_name=`) |
 | `GET` | `/api/v1/knowledge/search` | Search synthetic KB |
 | `GET` | `/api/v1/knowledge/domains` | List legal domains |
 | `GET` | `/api/v1/health` | Health check |
@@ -442,6 +530,7 @@ Tests cover:
 - ✅ Batch pipeline regressions: 250-clause batches, same-name uploads, unreadable and scanned files, unexpected-error events, file download, and session deletion
 - ✅ Chunking of all-caps, `Section N.`, and `ARTICLE` headings; whole-word contract-type detection
 - ✅ Session expiry and eviction
+- ✅ Hallucination monitor: the Bedrock job request validated against boto3's API model, drift policy verdicts, findings log, EventBridge events, idempotent collection, and the EventBridge/SNS/IAM resources in the synthesized stack
 - ✅ CORS settings: wildcard allowed in development, dropped in production, credentials never paired with `*`
 - ✅ HTML export is byte-for-byte UTF-8; parsers return per-page detail only when asked
 - ✅ Guardrail span processor feeds the breaker without performing any export

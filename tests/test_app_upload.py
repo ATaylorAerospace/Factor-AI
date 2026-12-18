@@ -268,3 +268,31 @@ def test_client_disconnect_marks_session_cancelled(tmp_path, monkeypatch):
     session = app_module.session_store.get_session(session_id)
     assert session["status"] == "cancelled"
     assert not (tmp_path / "uploads" / session_id).exists()
+
+
+def test_hallucination_endpoints_serve_stored_results(monkeypatch):
+    from factor import app as app_module
+
+    monitor = MagicMock()
+    monitor.latest_summary.return_value = {"job_name": "factor-hallucination-1", "verdict": "breach"}
+    monitor.findings.return_value = [{"prompt": "q", "faithfulness": 0.2}]
+    monkeypatch.setattr(app_module, "_hallucination_monitor", lambda: monitor)
+    client = TestClient(app)
+
+    status = client.get("/api/v1/evaluation/hallucination")
+    assert status.status_code == 200
+    assert status.json()["verdict"] == "breach"
+
+    findings = client.get("/api/v1/evaluation/hallucination/findings")
+    assert findings.json()["count"] == 1
+
+    monitor.latest_summary.return_value = None
+    assert client.get("/api/v1/evaluation/hallucination").status_code == 404
+
+    monitor.findings.side_effect = ValueError("bad job name")
+    assert client.get(
+        "/api/v1/evaluation/hallucination/findings", params={"job_name": "x"}
+    ).status_code == 400
+
+    monitor.latest_summary.side_effect = RuntimeError("no credentials")
+    assert client.get("/api/v1/evaluation/hallucination").status_code == 503
