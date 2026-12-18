@@ -57,3 +57,7 @@ cdk.out/
 
 # Rendered corpus documents live in S3, not in git
 data/corpus/documents/
+# Answer keys: specs, manifest, and golden question set are never committed.
+data/corpus/specs/
+data/corpus/manifest.jsonl
+data/evaluation/

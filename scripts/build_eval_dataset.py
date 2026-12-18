@@ -9,7 +9,8 @@ probe, because the grounded answer is "it is not there".
 
 Output is the JSON Lines format Bedrock RAG evaluation jobs read, one
 ``conversationTurns`` object per line. It is deterministic for a given spec
-set, so the committed file can always be regenerated.
+set. Like the specs it is an answer key, so it is written to a git-ignored
+folder; generate the specs first with ``scripts/generate_corpus_specs.py``.
 
 Usage:
     python scripts/build_eval_dataset.py [--max-prompts 120] [--upload]
@@ -132,7 +133,11 @@ def main() -> int:
 
     prompts = sample_evenly(build_prompts(load_documents(args.specs_dir)), args.max_prompts)
     if not prompts:
-        print(f"No prompts could be built from {args.specs_dir}", file=sys.stderr)
+        print(
+            f"No prompts could be built from {args.specs_dir}. "
+            "Generate specs first: python scripts/generate_corpus_specs.py",
+            file=sys.stderr,
+        )
         return 1
     write_dataset(prompts, args.out)
     print(f"Wrote {len(prompts)} prompts to {args.out}")

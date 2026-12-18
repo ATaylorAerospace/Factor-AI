@@ -449,19 +449,27 @@ def _load_builder():
     return module
 
 
-def test_golden_set_matches_the_corpus_specs_and_bedrock_format():
+def test_golden_set_is_built_from_specs_in_the_bedrock_format(tmp_path):
+    """Build a golden set from freshly generated specs; none is committed to the repository."""
+    spec = importlib.util.spec_from_file_location(
+        "generate_corpus_specs", REPO_ROOT / "scripts" / "generate_corpus_specs.py"
+    )
+    generator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(generator)
+    generator.write_corpus(generator.generate_corpus(20260101), tmp_path)
+
     builder = _load_builder()
-    expected = builder.sample_evenly(
-        builder.build_prompts(builder.load_documents(builder.DEFAULT_SPECS_DIR)),
+    prompts = builder.sample_evenly(
+        builder.build_prompts(builder.load_documents(tmp_path / "specs")),
         builder.DEFAULT_MAX_PROMPTS,
     )
-    committed = [
-        json.loads(line)
-        for line in builder.DEFAULT_OUTPUT.read_text(encoding="utf-8").splitlines()
-    ]
-    assert committed == expected, "regenerate with: python scripts/build_eval_dataset.py"
-    assert 0 < len(committed) <= builder.BEDROCK_MAX_PROMPTS
-    for line in committed:
+    output = tmp_path / "golden_set.jsonl"
+    builder.write_dataset(prompts, output)
+
+    written = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
+    assert written == prompts
+    assert 0 < len(written) <= builder.DEFAULT_MAX_PROMPTS <= builder.BEDROCK_MAX_PROMPTS
+    for line in written:
         (turn,) = line["conversationTurns"]
         assert turn["prompt"]["content"][0]["text"]
         assert turn["referenceResponses"][0]["content"][0]["text"]
