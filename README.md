@@ -83,7 +83,8 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 │                                                         │
 │  ┌───────────────────────────────────────────────────┐  │
 │  │  CONTRACT CORPUS & HALLUCINATION MONITORING        │  │
-│  │  Bedrock Knowledge Base on Amazon S3 Vectors       │  │
+│  │  Bedrock Knowledge Bases: S3 Vectors (default)     │  │
+│  │  and Aurora pgvector (hierarchical, images)        │  │
 │  │  Bedrock Evaluation Jobs → drift policy            │  │
 │  │  EventBridge → CloudWatch audit log │ SNS alerts   │  │
 │  └───────────────────────────────────────────────────┘  │
@@ -121,7 +122,7 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 - 📚 **RAG Knowledge Search** - Synthetic legal knowledge base (Taylor658/synthetic-legal)
 - 🩺 **Hallucination & Drift Monitoring** - Bedrock evaluation jobs check the contract Knowledge Base on demand (or on an optional EventBridge schedule); hallucinated answers are logged for review and reviewers are alerted when the drift policy is breached
 - ⚡ **Hosted on Bedrock AgentCore** - The Coordinator runs on AgentCore Runtime with session Memory, Gateway tools over MCP, and a Cedar policy engine on every tool call
-- 🗄️ **Managed Contract Corpus** - Contracts in S3 indexed by a Bedrock Knowledge Base on Amazon S3 Vectors (no OpenSearch)
+- 🗄️ **Managed Contract Corpus** - Contracts in S3 indexed by Bedrock Knowledge Bases: Amazon S3 Vectors today, with an Aurora PostgreSQL (pgvector) knowledge base beside it that adds hierarchical chunking and searchable image content (no OpenSearch)
 - 📋 **Structured Reports** - Executive summary, risk assessment, gap analysis, comparison results
 - 📥 **Export** - One-click download of Excel (with disclaimer tab) and HTML (with disclaimers on every page)
 - ⚡ **SSE Streaming** - Real-time, per-document progress via Server-Sent Events; parsing and scoring run off the event loop so the server stays responsive
@@ -301,7 +302,7 @@ Run the agent locally, without deploying, with `python -m factor.runtime.app` (s
 
 ---
 
-## 🗄️ Managed Bedrock Path: Contract Corpus on S3 Vectors
+## 🗄️ Managed Bedrock Path: Contract Corpus Knowledge Bases
 
 The contract corpus is served through the managed Bedrock path. Documents live in S3, a Bedrock Knowledge Base parses and embeds them, and agents retrieve passages through a tool.
 
@@ -318,42 +319,108 @@ Amazon S3 Vectors index              cosine · float32
 search_contract_corpus tool          Knowledge Agent
 ```
 
-### The vector store is S3 Vectors, and cannot become OpenSearch
+### The vector store is S3 Vectors or Aurora, and cannot become OpenSearch
 
 OpenSearch Serverless bills by the hour even when idle, and the Bedrock console's quick-create flow selects it. This repo never uses the console flow, and three things keep it that way:
 
 | Safeguard | Where | What it does |
 |-----------|-------|--------------|
-| Explicit storage type | `infra/stacks/knowledge_base_stack.py` | The Knowledge Base is declared with `StorageConfiguration.Type = S3_VECTORS` and a vector bucket and index created in the same stack |
-| Synth-time guard | `infra/stacks/guards.py` | `infra/app.py` calls `enforce_s3_vectors_only(app)` before synthesis; it raises, so no template is written, if any Knowledge Base uses another storage type or any OpenSearch resource appears in any stack |
-| Tests in CI | `tests/test_infra/` | Assert the synthesized template uses `S3_VECTORS`, contains no OpenSearch resource, and that the guard rejects an OpenSearch-backed Knowledge Base |
+| Explicit storage type | `infra/stacks/knowledge_base_stack.py` | Each Knowledge Base declares its storage type: `S3_VECTORS` with a vector bucket and index, or `RDS` with the Aurora cluster |
+| Synth-time guard | `infra/stacks/guards.py` | `infra/app.py` calls `enforce_allowed_vector_stores(app)` before synthesis; it raises, so no template is written, if any Knowledge Base uses a storage type other than S3 Vectors or Aurora, or any OpenSearch resource appears in any stack |
+| Tests in CI | `tests/test_infra/`, `tests/test_aurora_knowledge_base.py` | Assert the synthesized templates use only `S3_VECTORS` and `RDS`, contain no OpenSearch resource, and that the guard rejects an OpenSearch-backed Knowledge Base |
 
 The application code only queries the Knowledge Base and starts ingestion jobs. It never creates one, so it cannot create one with a different vector store.
 
 ### Deploy and load the corpus
 
 ```bash
-# 1. Provision the bucket, vector index, and Knowledge Base
-cd infra && cdk deploy FactorStorage FactorKnowledgeBase
+# 1. Provision the bucket, the Aurora cluster, and both Knowledge Bases
+cd infra && cdk deploy FactorStorage FactorAurora FactorKnowledgeBase
 
 # 2. Copy the stack outputs into the environment
 export FACTOR_S3_BUCKET=<BucketName>
-export BEDROCK_KNOWLEDGE_BASE_ID=<KnowledgeBaseId>
-export BEDROCK_KB_DATA_SOURCE_ID=<DataSourceId>
+export BEDROCK_KNOWLEDGE_BASE_ID=<ActiveKnowledgeBaseId>
+export BEDROCK_KB_DATA_SOURCE_ID=<ActiveDataSourceId>
 
 # 3. Upload the corpus and run ingestion
 python scripts/sync_corpus.py path/to/corpus --wait
 ```
 
-Titan Text Embeddings V2 must be available to the account in the deployment Region. Ingestion uses the Knowledge Base default parser, so there are no Bedrock Data Automation or model-parsing charges; costs are embedding tokens plus S3 Vectors storage and queries.
+Titan Text Embeddings V2 must be available to the account in the deployment Region. The S3 Vectors knowledge base uses the default text parser, so it has no parsing charge; the Aurora one uses a model to parse every document, which is charged per token (see below).
 
 | Env Var | Default | Description |
 |---------|---------|-------------|
-| `BEDROCK_KNOWLEDGE_BASE_ID` | *(empty)* | Knowledge Base ID from the `FactorKnowledgeBase` stack |
+| `BEDROCK_KNOWLEDGE_BASE_ID` | *(empty)* | Knowledge Base ID from the `FactorKnowledgeBase` stack (`ActiveKnowledgeBaseId`, or a specific one) |
 | `BEDROCK_KB_DATA_SOURCE_ID` | *(empty)* | Data source ID, needed to start ingestion jobs |
+| `BEDROCK_KB_NUMBER_OF_RESULTS` | `15` | Results requested per query. With hierarchical chunking, fewer can come back |
+| `BEDROCK_KB_SEARCH_TYPE` | *(empty)* | `HYBRID` or `SEMANTIC`; empty lets Bedrock choose. Hybrid needs the Aurora knowledge base |
+| `BEDROCK_KB_RETRY_BUDGET_SECONDS` | `75` | How long a call keeps retrying while a paused Aurora cluster resumes |
 | `FACTOR_CORPUS_PREFIX` | `corpus/` | S3 prefix the Knowledge Base ingests from |
 
 The synthetic legal reference dataset (Taylor658/synthetic-legal) still uses local ChromaDB; only the contract corpus goes through the Knowledge Base.
+
+### Aurora knowledge base: hierarchical chunks and searchable images
+
+A second knowledge base sits beside the S3 Vectors one, over the same documents. A knowledge base's storage and a data source's chunking cannot be changed after creation, so this is a new one, not a modification.
+
+```
+Ingestion   S3 corpus → Knowledge Bases (model parser, hierarchical chunks, Titan embeddings) → Aurora
+            images extracted by the parser → multimodal storage bucket
+Query       application → Knowledge Bases (Retrieve) → Aurora → parent chunks with S3 source references
+```
+
+| Part | Detail |
+|------|--------|
+| Vector store | Aurora PostgreSQL 16 Serverless v2 with pgvector, reached only through the RDS Data API. Isolated subnets, no public access, no NAT gateway, encrypted storage |
+| Scaling | 0 to 4 ACU; pauses after 300 seconds idle, so an idle database bills storage only |
+| Chunking | Hierarchical: 1,500-token parents, 300-token children, 60-token overlap. Search matches children and returns their parents |
+| Parser | A foundation model reads each page, including charts and diagrams. Bedrock Data Automation can be selected instead |
+| Images | Extracted images go to a separate multimodal bucket; results carry their locations in `image_uris` |
+| Credentials | The admin password is managed by Secrets Manager; `bedrock_user` has its own generated secret. Neither is in the repository or the logs |
+| Database setup | An idempotent migration (`infra/lambda/kb_schema`) creates the extension, schema, role, table and indexes before the knowledge base is created |
+
+Every value is a setting in the `context` block of `infra/cdk.json`, overridable with `cdk deploy -c name=value`:
+
+| Setting | Default | Meaning |
+|---------|---------|---------|
+| `active_knowledge_base` | `s3vectors` | Which knowledge base the agents and evaluation jobs use: `s3vectors` or `aurora` |
+| `kb_parsing_strategy` | `BEDROCK_FOUNDATION_MODEL` | Or `BEDROCK_DATA_AUTOMATION` |
+| `kb_parsing_model_id` | `us.anthropic.claude-sonnet-5-5` | Model that parses pages; must be one AWS supports for parsing in the Region |
+| `kb_parent_chunk_tokens` / `kb_child_chunk_tokens` / `kb_chunk_overlap_tokens` | `1500` / `300` / `60` | Fixed once the data source is created |
+| `kb_embedding_model_id` / `kb_embedding_dimension` / `kb_embedding_data_type` | `amazon.titan-embed-text-v2:0` / `1024` / `FLOAT32` | The table's vector size is created from the same setting |
+| `kb_number_of_results` | `15` | Results the Gateway tool and evaluation jobs request |
+| `kb_search_type` | *(empty)* | `HYBRID` to turn on hybrid search for the Gateway tool |
+| `kb_retry_budget_seconds` / `kb_tool_timeout_seconds` | `75` / `90` | Retry budget for a paused database, and the tool Lambda timeout above it |
+| `kb_metadata_filtering` | `false` | `true` applies the pgvector iterative-scan settings for filtered queries |
+| `aurora_min_capacity_acu` / `aurora_max_capacity_acu` / `aurora_auto_pause_seconds` | `0` / `4` / `300` | Serverless v2 scaling and auto-pause |
+| `aurora_engine_version` | `16.11` | Must be 16.3 or later, with pgvector 0.8.0 or later |
+| `aurora_database_name` / `aurora_table_name` | `factor_kb` / `bedrock_integration.bedrock_kb` | |
+| `aurora_deletion_protection` | `false` | Set `true` for production |
+
+**A paused database.** The first query after a pause can fail while the cluster resumes. `Retrieve` and `StartIngestionJob` are retried with exponential backoff and jitter for up to 75 seconds, in the application and in the Gateway tool. Evaluation jobs call `RetrieveAndGenerate` inside Bedrock, where a retry cannot be added, so the monitor wakes the knowledge base with a retried `Retrieve` before it starts a job. Nothing in the application holds a database connection or polls it, because that would stop it from pausing.
+
+**Load, verify, switch over, roll back.**
+
+```bash
+# Load the Aurora knowledge base (it ingests separately from the S3 Vectors one)
+export BEDROCK_KNOWLEDGE_BASE_ID=<AuroraKnowledgeBaseId>
+export BEDROCK_KB_DATA_SOURCE_ID=<AuroraDataSourceId>
+python scripts/sync_corpus.py path/to/corpus --wait
+
+# Check it: row count and vector size, a text answer, an image-only answer,
+# extracted images, parent-sized chunks, auto-pause, and the first query after a pause
+python scripts/verify_knowledge_base.py \
+  --text-query "<a question answered in document text>"   --text-source <part of that file name> \
+  --image-query "<a question answered only in an image>"  --image-source <part of that file name>
+
+# Switch the agents and evaluation jobs over, or back
+cd infra && cdk deploy --all -c active_knowledge_base=aurora
+cd infra && cdk deploy --all -c active_knowledge_base=s3vectors
+```
+
+The image check matters: if the parser fails on a file, Bedrock falls back to text-only parsing, so ingestion can succeed while the image content is missing.
+
+**Status.** The stacks synthesize and are covered by tests, and the parts of the migration that do not need pgvector were run against PostgreSQL 16. Nothing has been deployed, so ingestion, image search and auto-pause are unverified until `verify_knowledge_base.py` is run against a real account. The S3 Vectors knowledge base, its vector store and its permissions all remain in place.
 
 ### The corpus: 200 synthetic contracts in 20 deal rooms
 
@@ -540,7 +607,7 @@ pytest tests/ -v --cov=src/factor
 | 🔐 **Identity** | IAM (SigV4) for Runtime and Gateway · Cognito for API users | Authentication |
 | 🔢 **Embeddings** | sentence-transformers | Vector embeddings |
 | 📚 **Vector Store (reference data)** | ChromaDB (local) | Synthetic legal dataset indexing |
-| 🗄️ **Contract Corpus RAG** | Bedrock Knowledge Base + Amazon S3 Vectors + Titan Text Embeddings V2 | Managed ingestion, embedding, retrieval |
+| 🗄️ **Contract Corpus RAG** | Bedrock Knowledge Bases + Titan Text Embeddings V2, on Amazon S3 Vectors (default) or Aurora PostgreSQL Serverless v2 with pgvector | Managed ingestion, embedding, retrieval |
 | 🩺 **Hallucination & Drift Monitoring** | Bedrock Evaluation Jobs + Amazon EventBridge + AWS Lambda | Judge-scored faithfulness checks, on demand or scheduled |
 | 🔔 **Audit & Alerts** | CloudWatch Logs + CloudWatch Metrics + Amazon SNS | Findings log, metrics, reviewer notifications |
 | ☁️ **Storage** | Amazon S3 | Document storage |
@@ -647,9 +714,10 @@ Tests cover:
 - ✅ Citation regex: party names never swallow the preceding sentence; linear-time on long capitalised prose
 - ✅ AgentCore: the Runtime entrypoint over its real `/ping` and `/invocations` contract, a run with a real Strands agent on a scripted model, Memory events, SigV4-signed Gateway access, the Lambda tools, and every AgentCore resource in the synthesized stack
 - ✅ No classic Bedrock Agents: the code never calls `InvokeAgent` and the stack has no `AWS::Bedrock::Agent`
+- ✅ Aurora knowledge base: cluster, scaling, auto-pause, private networking and scoped permissions in the synthesized stacks; hierarchical chunking and the multimodal parser; the migration SQL; retries with backoff and jitter for a paused database; fewer results than requested; image references; and the one-setting switch between knowledge bases
 - ✅ All outputs label synthetic content
 
-> 🧮 **300 tests** run in CI on Python 3.11 and 3.12.
+> 🧮 **341 tests** run in CI on Python 3.11 and 3.12.
 
 ---
 

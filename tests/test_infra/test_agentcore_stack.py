@@ -18,7 +18,9 @@ from aws_cdk.assertions import Match, Template  # noqa: E402
 
 from stacks import agentcore_stack  # noqa: E402
 from stacks.agentcore_stack import AgentCoreStack, load_cedar_statements  # noqa: E402
+from stacks.aurora_stack import AuroraStack  # noqa: E402
 from stacks.knowledge_base_stack import KnowledgeBaseStack  # noqa: E402
+from stacks.settings import KnowledgeBaseSettings  # noqa: E402
 from stacks.storage_stack import StorageStack  # noqa: E402
 
 ENV = cdk.Environment(account="123456789012", region="us-west-2")
@@ -28,7 +30,12 @@ CEDAR_FILE = REPO_ROOT / "policies" / "gateway_tools.cedar"
 def _synth(**kwargs):
     app = cdk.App()
     storage = StorageStack(app, "TestStorage", env=ENV)
-    kb = KnowledgeBaseStack(app, "TestKnowledgeBase", env=ENV, storage_stack=storage)
+    kb_settings = KnowledgeBaseSettings.from_context(app.node)
+    aurora = AuroraStack(app, "TestAurora", env=ENV, settings=kb_settings)
+    kb = KnowledgeBaseStack(
+        app, "TestKnowledgeBase", env=ENV, storage_stack=storage,
+        aurora_stack=aurora, settings=kb_settings,
+    )
     stack = AgentCoreStack(
         app, "TestAgentCore", env=ENV, storage_stack=storage, knowledge_base_stack=kb, **kwargs,
     )

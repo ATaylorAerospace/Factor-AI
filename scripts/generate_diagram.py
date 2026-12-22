@@ -3,7 +3,7 @@
 Four tiers, top to bottom: Amazon Bedrock AgentCore (the Runtime that hosts
 the Coordinator, with Memory, Gateway and the Cedar policy engine), the Strands
 agents, the Financial-Guardrail & Telemetry Harness every model call passes
-through, and the managed AWS services (Bedrock Knowledge Base on S3 Vectors,
+through, and the managed AWS services (Bedrock Knowledge Bases on S3 Vectors and Aurora pgvector,
 plus hallucination and drift monitoring with Bedrock evaluation jobs and
 EventBridge).
 
@@ -261,7 +261,7 @@ header(ax, CX, 3.98, "CONTRACT CORPUS & HALLUCINATION MONITORING", GREEN)
 
 my, mh = 2.0, 1.3
 monitoring = [
-    ("Knowledge\nBase", "Contracts in S3, indexed\non Amazon S3 Vectors.", PURPLE, WHITE, "🗄️"),
+    ("Knowledge\nBases", "S3 Vectors, or Aurora\npgvector with images.", PURPLE, WHITE, "🗄️"),
     ("Evaluation\nJobs", "Judge model scores each\nanswer's faithfulness.", ORANGE, WHITE, "🩺"),
     ("Amazon\nEventBridge", "Collects results and\nroutes every event.", INDIGO, WHITE, "⏱️"),
     ("Audit Log\n+ Alerts", "CloudWatch Logs; SNS\nemails reviewers.", CRIMSON, WHITE, "🔔"),

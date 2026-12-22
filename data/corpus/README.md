@@ -19,7 +19,7 @@ Tooling for building a corpus of **200 synthetic contracts in 20 deal rooms**, t
 1. **Specs first.** `scripts/generate_corpus_specs.py` produces a spec for every document. Each run picks a new seed and prints it, so your corpus is your own; pass `--seed` to reproduce an earlier run. A spec states what the contract must contain, so it doubles as the answer key and is written to a git-ignored folder.
 2. **Contract text from specs.** Each contract is written by Claude from its spec, with varied drafting styles, then checked back against the spec. The text is written by a model rather than templates on purpose: Factor's detection and scoring are keyword based, and templates that reuse those keywords would make every test pass trivially.
 3. **Render.** Documents are saved as PDF, DOCX, or TXT under `documents/<deal_id>/`, at the `file_path` given in the spec. That folder is git-ignored, so documents you build are never committed.
-4. **Load.** `python scripts/sync_corpus.py data/corpus/documents --wait` uploads your documents to your own bucket's `corpus/` prefix and runs Knowledge Base ingestion (Amazon S3 Vectors store).
+4. **Load.** `python scripts/sync_corpus.py data/corpus/documents --wait` uploads your documents to your own bucket's `corpus/` prefix and runs Knowledge Base ingestion for whichever knowledge base the environment points at (S3 Vectors or Aurora).
 
 These steps describe how a corpus is produced so that you can build your own.
 

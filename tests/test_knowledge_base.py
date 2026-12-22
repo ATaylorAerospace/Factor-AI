@@ -39,8 +39,10 @@ def test_retrieve_maps_results():
 
     assert hits == [{
         "content": "Liability is capped at fees paid.",
+        "content_type": "TEXT",
         "score": 0.82,
         "source_uri": "s3://bucket/corpus/deal_001/msa.pdf",
+        "image_uris": [],
         "metadata": {"deal_id": "deal_001"},
     }]
     call = kb._runtime_client.retrieve.call_args.kwargs
@@ -102,7 +104,7 @@ def test_client_never_creates_a_knowledge_base():
     source = Path(BedrockKnowledgeBase.__module__.replace(".", "/"))
     text = (Path(__file__).resolve().parents[1] / "src" / source).with_suffix(".py").read_text()
     assert "create_knowledge_base" not in text
-    assert "opensearch" not in text.lower().replace("(for example opensearch)", "")
+    assert "opensearch" not in text.lower()
 
 
 def _load_sync_corpus():

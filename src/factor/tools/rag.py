@@ -59,20 +59,24 @@ def search_synthetic_knowledge(query: str, domain: str | None = None, top_k: int
 
 
 @tool
-def search_contract_corpus(query: str, top_k: int = 5) -> list[dict]:
+def search_contract_corpus(query: str, top_k: int | None = None) -> list[dict]:
     """Search the SYNTHETIC contract corpus through the Bedrock Knowledge Base.
 
-    Uses the managed Bedrock path: contracts in S3 are parsed, embedded with
-    Titan Text Embeddings V2, and indexed in Amazon S3 Vectors. Use this for
+    Uses the managed Bedrock path: contracts in S3 are parsed (including the
+    content of images), embedded with Titan Text Embeddings V2, and indexed in
+    the configured vector store. Use this for
     questions that span a deal room, such as "which agreements lack a cure
     period?". WARNING: every contract in the corpus is synthetically generated.
 
     Args:
         query: Natural-language search query.
-        top_k: Number of passages to return.
+        top_k: Number of passages to request; fewer may come back, because
+            passages from the same section are merged. Defaults to the
+            configured number.
 
     Returns:
-        List of passages with content, relevance score, and source document URI.
+        List of passages with content, relevance score, source document URI,
+        and the locations of any related images.
     """
     try:
         from factor.aws.knowledge_base import BedrockKnowledgeBase
@@ -92,7 +96,7 @@ def search_contract_corpus(query: str, top_k: int = 5) -> list[dict]:
     return [
         {
             **hit,
-            "source": "Bedrock Knowledge Base (S3 Vectors)",
+            "source": "Bedrock Knowledge Base",
             "is_synthetic": True,
             "disclaimer": "All contracts in this corpus are synthetically generated.",
         }

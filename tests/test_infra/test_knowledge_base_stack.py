@@ -1,4 +1,8 @@
-"""Infrastructure tests: the Knowledge Base must use S3 Vectors, never OpenSearch."""
+"""Infrastructure tests: the original S3 Vectors knowledge base, and no OpenSearch.
+
+The Aurora knowledge base that sits beside it is covered in
+tests/test_aurora_knowledge_base.py.
+"""
 
 from __future__ import annotations
 
@@ -16,8 +20,10 @@ from aws_cdk import aws_bedrock as bedrock  # noqa: E402
 from aws_cdk import aws_opensearchserverless as aoss  # noqa: E402
 from aws_cdk.assertions import Match, Template  # noqa: E402
 
-from stacks.guards import VectorStoreGuardError, enforce_s3_vectors_only  # noqa: E402
+from stacks.guards import VectorStoreGuardError, enforce_allowed_vector_stores  # noqa: E402
+from stacks.aurora_stack import AuroraStack  # noqa: E402
 from stacks.knowledge_base_stack import KnowledgeBaseStack  # noqa: E402
+from stacks.settings import KnowledgeBaseSettings  # noqa: E402
 from stacks.storage_stack import StorageStack  # noqa: E402
 
 ENV = cdk.Environment(account="123456789012", region="us-west-2")
@@ -27,14 +33,28 @@ ENV = cdk.Environment(account="123456789012", region="us-west-2")
 def synthesized():
     app = cdk.App()
     storage = StorageStack(app, "TestStorage", env=ENV)
-    kb_stack = KnowledgeBaseStack(app, "TestKnowledgeBase", env=ENV, storage_stack=storage)
-    enforce_s3_vectors_only(app)
+    kb_settings = KnowledgeBaseSettings.from_context(app.node)
+    aurora = AuroraStack(app, "TestAurora", env=ENV, settings=kb_settings)
+    kb_stack = KnowledgeBaseStack(
+        app, "TestKnowledgeBase", env=ENV, storage_stack=storage,
+        aurora_stack=aurora, settings=kb_settings,
+    )
+    enforce_allowed_vector_stores(app)
     return kb_stack, Template.from_stack(kb_stack)
+
+
+def _s3_vectors_resources(template, resource_type):
+    """Resources of the original knowledge base (the Aurora ones have Aurora in their ID)."""
+    return {
+        k: v for k, v in template.find_resources(resource_type).items() if "Aurora" not in k
+    }
 
 
 def test_knowledge_base_storage_is_s3_vectors(synthesized):
     _, template = synthesized
-    template.resource_count_is("AWS::Bedrock::KnowledgeBase", 1)
+    # The S3 Vectors knowledge base and the Aurora one, side by side.
+    template.resource_count_is("AWS::Bedrock::KnowledgeBase", 2)
+    assert len(_s3_vectors_resources(template, "AWS::Bedrock::KnowledgeBase")) == 1
     template.has_resource_properties(
         "AWS::Bedrock::KnowledgeBase",
         {
@@ -94,11 +114,13 @@ def test_data_source_is_corpus_prefix_with_default_parser(synthesized):
             },
         },
     )
-    for resource in template.find_resources("AWS::Bedrock::DataSource").values():
+    originals = _s3_vectors_resources(template, "AWS::Bedrock::DataSource")
+    assert len(originals) == 1
+    for resource in originals.values():
         ingestion = resource["Properties"].get("VectorIngestionConfiguration", {})
-        # No ParsingConfiguration means the default parser: no Bedrock Data
-        # Automation or foundation-model parsing charges.
+        # The original data source is unchanged: default parser, fixed-size chunks.
         assert "ParsingConfiguration" not in ingestion
+        assert ingestion["ChunkingConfiguration"]["ChunkingStrategy"] == "FIXED_SIZE"
 
 
 def test_service_role_follows_documented_s3_policy(synthesized):
@@ -149,7 +171,7 @@ def test_guard_rejects_opensearch_knowledge_base():
     app = cdk.App()
     _bad_knowledge_base_stack(app)
     with pytest.raises(VectorStoreGuardError, match="S3_VECTORS"):
-        enforce_s3_vectors_only(app)
+        enforce_allowed_vector_stores(app)
 
 
 def test_guard_rejects_opensearch_resources():
@@ -157,4 +179,4 @@ def test_guard_rejects_opensearch_resources():
     stack = cdk.Stack(app, "Bad2", env=ENV)
     aoss.CfnCollection(stack, "Collection", name="nope", type="VECTORSEARCH")
     with pytest.raises(VectorStoreGuardError, match="not allowed"):
-        enforce_s3_vectors_only(app)
+        enforce_allowed_vector_stores(app)

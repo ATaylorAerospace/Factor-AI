@@ -27,6 +27,8 @@ from aws_cdk import (
     aws_lambda as lambda_,
 )
 
+from stacks.settings import KnowledgeBaseSettings
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 RUNTIME_NAME = "factor_coordinator"
@@ -68,7 +70,11 @@ CORPUS_TOOLS = [
         ),
         "properties": {
             "query": ("string", "Natural-language search query."),
-            "top_k": ("integer", "Number of passages to return (1-20, default 5)."),
+            "top_k": (
+                "integer",
+                "Passages to request (1-20). Fewer may be returned, because passages "
+                "from the same section are merged.",
+            ),
         },
         "required": ["query"],
     },
@@ -119,7 +125,9 @@ class AgentCoreStack(cdk.Stack):
 
         documents_bucket = storage_stack.documents_bucket
         arn_base = f"arn:{self.partition}:bedrock-agentcore:{self.region}:{self.account}"
+        # The active knowledge base (see active_knowledge_base in cdk.json).
         knowledge_base = knowledge_base_stack.knowledge_base if knowledge_base_stack else None
+        kb_settings = KnowledgeBaseSettings.from_context(self.node)
 
         # ---------------------------------------------------------------- Memory
         self.memory = agentcore.CfnMemory(
@@ -136,7 +144,8 @@ class AgentCoreStack(cdk.Stack):
             architecture=lambda_.Architecture.ARM_64,
             handler="handler.handler",
             code=lambda_.Code.from_asset(str(REPO_ROOT / "infra" / "lambda" / "corpus_tools")),
-            timeout=cdk.Duration.seconds(30),
+            # Long enough to wait out a paused Aurora cluster (retry budget + margin).
+            timeout=cdk.Duration.seconds(kb_settings.tool_timeout_seconds),
             memory_size=256,
             environment={
                 "CORPUS_BUCKET": documents_bucket.bucket_name,
@@ -144,6 +153,9 @@ class AgentCoreStack(cdk.Stack):
                 "KNOWLEDGE_BASE_ID": (
                     knowledge_base.attr_knowledge_base_id if knowledge_base else ""
                 ),
+                "KB_NUMBER_OF_RESULTS": str(kb_settings.number_of_results),
+                "KB_SEARCH_TYPE": kb_settings.search_type,
+                "KB_RETRY_BUDGET_SECONDS": str(kb_settings.retry_budget_seconds),
             },
         )
         self.corpus_tools_function.add_to_role_policy(

@@ -20,8 +20,10 @@ from stacks.evaluation_stack import (  # noqa: E402
     EvaluationStack,
     start_schedule_for,
 )
-from stacks.guards import enforce_s3_vectors_only  # noqa: E402
+from stacks.guards import enforce_allowed_vector_stores  # noqa: E402
+from stacks.aurora_stack import AuroraStack  # noqa: E402
 from stacks.knowledge_base_stack import KnowledgeBaseStack  # noqa: E402
+from stacks.settings import KnowledgeBaseSettings  # noqa: E402
 from stacks.storage_stack import StorageStack  # noqa: E402
 
 from factor.evaluation import hallucination_monitor as hm  # noqa: E402
@@ -32,13 +34,18 @@ ENV = cdk.Environment(account="123456789012", region="us-west-2")
 def _synth(schedule_name=None):
     app = cdk.App()
     storage = StorageStack(app, "TestStorage", env=ENV)
-    kb = KnowledgeBaseStack(app, "TestKnowledgeBase", env=ENV, storage_stack=storage)
+    kb_settings = KnowledgeBaseSettings.from_context(app.node)
+    aurora = AuroraStack(app, "TestAurora", env=ENV, settings=kb_settings)
+    kb = KnowledgeBaseStack(
+        app, "TestKnowledgeBase", env=ENV, storage_stack=storage,
+        aurora_stack=aurora, settings=kb_settings,
+    )
     stack = EvaluationStack(
         app, "TestEvaluation", env=ENV, storage_stack=storage, knowledge_base_stack=kb,
         alert_emails=["reviewer@example.com"],
         start_schedule=start_schedule_for(schedule_name),
     )
-    enforce_s3_vectors_only(app)
+    enforce_allowed_vector_stores(app)
     return Template.from_stack(stack)
 
 

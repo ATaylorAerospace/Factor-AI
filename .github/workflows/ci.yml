@@ -35,7 +35,7 @@ jobs:
           pip install -r requirements.txt
           pip install pytest-cov
           # CDK is needed for the infra tests that assert the Knowledge Base
-          # uses S3 Vectors and that no OpenSearch resource is synthesized.
+          # uses S3 Vectors or Aurora and that no OpenSearch resource is synthesized.
           pip install aws-cdk-lib constructs
 
       - name: Run tests
