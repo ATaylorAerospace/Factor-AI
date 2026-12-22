@@ -26,8 +26,10 @@ agentcore = AgentCoreStack(
     app, "FactorAgentCore",
     env=env,
     storage_stack=storage,
-    auth_stack=auth,
     knowledge_base_stack=knowledge_base,
+    # Gateway tool policy is enforced by default. To only log decisions while
+    # trying a new policy: cdk deploy FactorAgentCore -c gateway_policy_mode=LOG_ONLY
+    gateway_policy_mode=app.node.try_get_context("gateway_policy_mode") or "ENFORCE",
 )
 observability = ObservabilityStack(
     app, "FactorObservability",

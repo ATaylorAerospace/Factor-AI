@@ -61,3 +61,6 @@ data/corpus/documents/
 data/corpus/specs/
 data/corpus/manifest.jsonl
 data/evaluation/
+
+# AgentCore stack outputs written by scripts/deploy_agentcore.py
+.env.agentcore

@@ -16,7 +16,9 @@ from typing import AsyncGenerator
 from fastapi import FastAPI, UploadFile, File, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
+from starlette.concurrency import iterate_in_threadpool
 
 from factor import DISCLAIMER, __version__
 from factor.config import settings
@@ -486,6 +488,59 @@ async def guardrail_overview():
         "active_sessions": guardrail.all_sessions(),
         "disclaimer": DISCLAIMER,
     }
+
+
+class AgentInvokeRequest(BaseModel):
+    """Request to the agent hosted on Bedrock AgentCore Runtime."""
+
+    prompt: str = Field("", max_length=8000)
+    deal_id: str | None = Field(None, pattern=r"^[A-Za-z0-9_-]{1,64}$")
+    session_id: str | None = Field(None, min_length=33, max_length=256)
+
+
+@app.get("/api/v1/agent/status")
+async def agent_status():
+    """Report which Bedrock AgentCore services this API is configured to use."""
+    return {
+        "runtime_configured": bool(settings.agentcore_runtime_arn),
+        "runtime_qualifier": settings.agentcore_runtime_qualifier,
+        "memory_configured": bool(settings.agentcore_memory_id),
+        "gateway_configured": bool(settings.agentcore_gateway_url),
+        "disclaimer": DISCLAIMER,
+    }
+
+
+@app.post("/api/v1/agent/invoke")
+async def invoke_agent(request: AgentInvokeRequest):
+    """Run the Coordinator agent on Bedrock AgentCore Runtime and stream its events.
+
+    Unlike ``/api/v1/analyze``, which runs the deterministic pipeline in this
+    process, this endpoint invokes the model-driven agent hosted on AgentCore
+    Runtime. Pass ``deal_id`` to analyze a deal room from the S3 corpus, and
+    ``session_id`` to continue an earlier conversation.
+    """
+    from factor.aws.agentcore import AgentCoreRuntime
+
+    runtime = AgentCoreRuntime()
+    if not runtime.is_configured:
+        raise HTTPException(
+            status_code=503,
+            detail="AgentCore Runtime is not configured (AGENTCORE_RUNTIME_ARN is empty)",
+        )
+    if not request.prompt.strip() and not request.deal_id:
+        raise HTTPException(status_code=400, detail="Provide a prompt or a deal_id")
+
+    def events():
+        try:
+            for event in runtime.stream(
+                request.prompt, session_id=request.session_id, deal_id=request.deal_id,
+            ):
+                yield _sse(str(event.get("type", "message")), event)
+        except Exception as exc:  # surface AWS errors to the client as an event
+            logger.exception("AgentCore Runtime invocation failed")
+            yield _sse("error", {"message": f"Agent invocation failed: {type(exc).__name__}"})
+
+    return EventSourceResponse(iterate_in_threadpool(events()))
 
 
 def _hallucination_monitor():

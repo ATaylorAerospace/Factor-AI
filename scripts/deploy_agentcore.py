@@ -1,136 +1,124 @@
 #!/usr/bin/env python3
-"""Deploy Factor agents to Amazon Bedrock AgentCore.
+"""Connect this checkout to the deployed Factor AgentCore resources.
 
-This script:
-1. Creates or updates the AgentCore Runtime configuration
-2. Registers agent tools with AgentCore Gateway
-3. Configures memory stores
-4. Applies Cedar policies
+The AgentCore Runtime, Memory, Gateway, and policy engine are created by CDK:
 
-Prerequisites:
-    - AWS credentials configured
-    - CDK infrastructure deployed (cd infra && cdk deploy --all)
+    cd infra && cdk deploy FactorStorage FactorKnowledgeBase FactorAgentCore
+
+This script then reads the FactorAgentCore stack outputs and:
+
+1. writes them to ``.env.agentcore`` in the form the application's settings
+   expect (append it to ``.env`` or export it), and
+2. with ``--smoke-test``, lists the Gateway's tools and invokes the agent on
+   AgentCore Runtime once, printing the streamed events.
+
+It never creates or changes AWS resources.
 
 Usage:
-    python scripts/deploy_agentcore.py [--region us-west-2] [--env production]
+    python scripts/deploy_agentcore.py [--region us-west-2] [--smoke-test]
+        [--prompt "Summarise what you can do."] [--deal-id deal_001]
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import logging
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+import boto3  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
+STACK_NAME = "FactorAgentCore"
+STORAGE_STACK_NAME = "FactorStorage"
 
-def deploy_runtime(region: str, env: str) -> dict:
-    """Deploy the agent runtime configuration."""
-    logger.info("Deploying AgentCore Runtime (region=%s, env=%s)", region, env)
-
-    runtime_config = {
-        "runtime_name": f"factor-{env}",
-        "model_id": "us.anthropic.claude-sonnet-4-20250514-v1:0",
-        "region": region,
-        "environment": env,
-        "agents": [
-            {"name": "coordinator", "description": "Orchestrates due diligence pipeline"},
-            {"name": "ingestion", "description": "Parses and chunks documents"},
-            {"name": "analysis", "description": "Detects, scores, and compares provisions"},
-            {"name": "knowledge", "description": "Searches synthetic knowledge base"},
-            {"name": "reporting", "description": "Assembles and exports reports"},
-        ],
-    }
-
-    logger.info("Runtime configuration: %s", json.dumps(runtime_config, indent=2))
-    return runtime_config
+# CloudFormation output key -> environment variable read by factor.config.
+OUTPUT_TO_ENV = {
+    "RuntimeArn": "AGENTCORE_RUNTIME_ARN",
+    "MemoryId": "AGENTCORE_MEMORY_ID",
+    "GatewayUrl": "AGENTCORE_GATEWAY_URL",
+}
 
 
-def register_tools(region: str) -> list[dict]:
-    """Register agent tools with AgentCore Gateway."""
-    logger.info("Registering tools with AgentCore Gateway")
-
-    tools = [
-        {"name": "parse_pdf", "type": "document_parsing", "module": "factor.tools.parsing"},
-        {"name": "parse_docx", "type": "document_parsing", "module": "factor.tools.parsing"},
-        {"name": "chunk_provisions", "type": "text_processing", "module": "factor.tools.chunking"},
-        {"name": "detect_provision_type", "type": "classification", "module": "factor.tools.detection"},
-        {"name": "score_risk", "type": "analysis", "module": "factor.tools.scoring"},
-        {"name": "find_gaps", "type": "analysis", "module": "factor.tools.gaps"},
-        {"name": "compare_across_documents", "type": "analysis", "module": "factor.tools.comparison"},
-        {"name": "search_synthetic_knowledge", "type": "rag", "module": "factor.tools.rag"},
-        {"name": "classify_domain", "type": "classification", "module": "factor.tools.classification"},
-        {"name": "extract_citations", "type": "extraction", "module": "factor.tools.citations"},
-        {"name": "build_risk_report", "type": "reporting", "module": "factor.tools.export"},
-        {"name": "export_excel", "type": "export", "module": "factor.tools.export"},
-        {"name": "export_html", "type": "export", "module": "factor.tools.export"},
-    ]
-
-    for tool in tools:
-        logger.info("Registered tool: %s (%s)", tool["name"], tool["type"])
-
-    return tools
+def stack_outputs(cloudformation, stack_name: str) -> dict[str, str]:
+    """Return a stack's outputs as ``{OutputKey: OutputValue}``."""
+    stacks = cloudformation.describe_stacks(StackName=stack_name)["Stacks"]
+    return {o["OutputKey"]: o["OutputValue"] for o in stacks[0].get("Outputs", [])}
 
 
-def configure_memory(region: str, env: str) -> dict:
-    """Configure AgentCore memory stores."""
-    logger.info("Configuring AgentCore Memory")
+def env_from_outputs(agentcore_outputs: dict[str, str], storage_outputs: dict[str, str]) -> dict:
+    """Map stack outputs to the environment variables the application reads."""
+    missing = [key for key in OUTPUT_TO_ENV if key not in agentcore_outputs]
+    if missing:
+        raise KeyError(f"{STACK_NAME} is missing outputs: {', '.join(missing)}")
 
-    config = {
-        "store_id": f"factor-memory-{env}",
-        "type": "session_and_long_term",
-        "session_ttl_hours": 24,
-        "encryption": "aws/kms",
-    }
-
-    logger.info("Memory configuration: %s", json.dumps(config, indent=2))
-    return config
+    env = {env_name: agentcore_outputs[key] for key, env_name in OUTPUT_TO_ENV.items()}
+    env["AGENTCORE_RUNTIME_QUALIFIER"] = "DEFAULT"
+    if "BucketName" in storage_outputs:
+        env["FACTOR_S3_BUCKET"] = storage_outputs["BucketName"]
+    return env
 
 
-def apply_policies(policies_dir: str = "policies") -> list[str]:
-    """Apply Cedar policies to AgentCore."""
-    logger.info("Applying Cedar policies from %s", policies_dir)
-
-    policy_dir = Path(policies_dir)
-    applied = []
-
-    if policy_dir.exists():
-        for policy_file in policy_dir.glob("*.cedar"):
-            logger.info("Applied policy: %s", policy_file.name)
-            applied.append(str(policy_file))
-
-    return applied
+def write_env_file(env: dict[str, str], path: Path) -> None:
+    lines = ["# Written by scripts/deploy_agentcore.py from CloudFormation outputs."]
+    lines += [f"{name}={value}" for name, value in env.items()]
+    path.write_text("\n".join(lines) + "\n")
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Deploy Factor to AgentCore")
-    parser.add_argument("--region", default="us-west-2", help="AWS region")
-    parser.add_argument("--env", default="production", choices=["development", "staging", "production"])
+def smoke_test(env: dict[str, str], region: str, prompt: str, deal_id: str | None) -> bool:
+    """List the Gateway tools, then invoke the agent once on AgentCore Runtime."""
+    from factor.aws.agentcore import AgentCoreRuntime
+    from factor.aws.gateway import AgentCoreGateway
+
+    tools = AgentCoreGateway(env["AGENTCORE_GATEWAY_URL"], region).list_tools()
+    logger.info("Gateway exposes %d tools: %s", len(tools), ", ".join(t["name"] for t in tools))
+
+    runtime = AgentCoreRuntime(env["AGENTCORE_RUNTIME_ARN"], region_name=region)
+    succeeded = False
+    for event in runtime.stream(prompt, deal_id=deal_id):
+        kind = event.get("type")
+        if kind == "text":
+            print(event.get("data", ""), end="", flush=True)
+        elif kind == "result":
+            print()
+            logger.info("Run finished; guardrail status: %s", event.get("guardrail"))
+            succeeded = True
+        else:
+            print()
+            logger.info("%s: %s", kind, {k: v for k, v in event.items() if k != "type"})
+    return succeeded
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Wire this checkout to Factor on AgentCore")
+    parser.add_argument("--region", default="us-west-2")
+    parser.add_argument("--env-file", type=Path, default=REPO_ROOT / ".env.agentcore")
+    parser.add_argument("--smoke-test", action="store_true",
+                        help="List Gateway tools and invoke the agent once")
+    parser.add_argument("--prompt", default="In two sentences, say what you can analyze.")
+    parser.add_argument("--deal-id", default=None, help="Deal room to analyze in the smoke test")
     args = parser.parse_args()
 
-    logger.info("Starting Factor AgentCore deployment")
-    logger.info("=" * 60)
+    cloudformation = boto3.client("cloudformation", region_name=args.region)
+    env = env_from_outputs(
+        stack_outputs(cloudformation, STACK_NAME),
+        stack_outputs(cloudformation, STORAGE_STACK_NAME),
+    )
+    write_env_file(env, args.env_file)
+    logger.info("Wrote %s", args.env_file)
+    for name, value in env.items():
+        logger.info("  %s=%s", name, value)
 
-    runtime = deploy_runtime(args.region, args.env)
-    tools = register_tools(args.region)
-    memory = configure_memory(args.region, args.env)
-    policies = apply_policies()
-
-    logger.info("=" * 60)
-    logger.info("Deployment summary:")
-    logger.info("  Runtime: %s", runtime["runtime_name"])
-    logger.info("  Agents: %d", len(runtime["agents"]))
-    logger.info("  Tools: %d", len(tools))
-    logger.info("  Memory: %s", memory["store_id"])
-    logger.info("  Policies: %d", len(policies))
-    logger.info("=" * 60)
-    logger.info("Deployment configuration prepared. Run 'cd infra && cdk deploy --all' to apply.")
+    if args.smoke_test and not smoke_test(env, args.region, args.prompt, args.deal_id):
+        logger.error("Smoke test did not complete")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

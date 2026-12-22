@@ -1,85 +1,90 @@
-"""Amazon Bedrock AgentCore Gateway — MCP-compatible tool endpoints."""
+"""Amazon Bedrock AgentCore Gateway — shared tools over MCP.
+
+The Gateway (created by ``infra/stacks/agentcore_stack.py``) exposes the corpus
+tools as an MCP server: a Lambda target provides ``list_deal_documents`` and
+``search_contract_corpus``, and a Cedar policy engine decides which tool calls
+are allowed. Inbound auth is IAM, so every request is SigV4-signed.
+
+Tool names seen by the agent are prefixed with the target name, for example
+``corpus-tools___search_contract_corpus``.
+"""
 
 from __future__ import annotations
 
 import logging
 
-import boto3
-
+from factor.aws.sigv4 import SigV4HttpxAuth
 from factor.config import settings
 
 logger = logging.getLogger(__name__)
 
 
-class AgentCoreGateway:
-    """Client for Bedrock AgentCore Gateway with MCP integration."""
+class GatewayNotConfigured(RuntimeError):
+    """Raised when AGENTCORE_GATEWAY_URL is not set."""
 
-    def __init__(self, gateway_id: str | None = None, region_name: str | None = None):
-        self.gateway_id = gateway_id or settings.agentcore_gateway_id
+
+class AgentCoreGateway:
+    """MCP client for the Factor AgentCore Gateway."""
+
+    def __init__(self, gateway_url: str | None = None, region_name: str | None = None):
+        self.gateway_url = gateway_url or settings.agentcore_gateway_url
         self.region_name = region_name or settings.aws_region
-        self._client = None
 
     @property
-    def client(self):
-        if self._client is None:
-            self._client = boto3.client(
-                "bedrock-agent",
-                region_name=self.region_name,
+    def is_configured(self) -> bool:
+        return bool(self.gateway_url)
+
+    def mcp_client(self):
+        """Return a Strands ``MCPClient`` for the Gateway.
+
+        Use it as a context manager; the tools it lists are only callable while
+        the connection is open::
+
+            with gateway.mcp_client() as client:
+                agent = Agent(tools=client.list_tools_sync())
+        """
+        if not self.is_configured:
+            raise GatewayNotConfigured(
+                "AGENTCORE_GATEWAY_URL is not set. Deploy the FactorAgentCore stack and "
+                "copy its GatewayUrl output into the environment."
             )
-        return self._client
 
-    def register_tool(self, tool_name: str, tool_spec: dict) -> dict:
-        """Register a tool with the AgentCore Gateway.
+        from strands.tools.mcp import MCPClient
 
-        Args:
-            tool_name: Name of the tool to register.
-            tool_spec: Tool specification (MCP format).
-
-        Returns:
-            Registration response.
-        """
-        logger.info("Registered tool '%s' with gateway %s", tool_name, self.gateway_id)
-        return {
-            "tool_name": tool_name,
-            "gateway_id": self.gateway_id,
-            "status": "registered",
-        }
-
-    def invoke_tool(self, tool_name: str, parameters: dict) -> dict:
-        """Invoke a tool through the gateway.
-
-        Args:
-            tool_name: Name of the registered tool.
-            parameters: Tool input parameters.
-
-        Returns:
-            Tool execution result.
-        """
-        logger.info("Invoking tool '%s' via gateway", tool_name)
-        return {
-            "tool_name": tool_name,
-            "status": "invoked",
-            "gateway_id": self.gateway_id,
-        }
+        return MCPClient(
+            url=self.gateway_url,
+            auth_provider=SigV4HttpxAuth(region_name=self.region_name),
+        )
 
     def list_tools(self) -> list[dict]:
-        """List all tools registered with the gateway.
+        """List the tools the Gateway currently exposes.
 
         Returns:
-            List of registered tool specifications.
+            List of ``{"name": ..., "description": ...}``.
         """
-        return [
-            {"name": "parse_pdf", "type": "document_parsing"},
-            {"name": "parse_docx", "type": "document_parsing"},
-            {"name": "chunk_provisions", "type": "text_processing"},
-            {"name": "detect_provision_type", "type": "classification"},
-            {"name": "score_risk", "type": "analysis"},
-            {"name": "find_gaps", "type": "analysis"},
-            {"name": "compare_across_documents", "type": "analysis"},
-            {"name": "search_synthetic_knowledge", "type": "rag"},
-            {"name": "classify_domain", "type": "classification"},
-            {"name": "extract_citations", "type": "extraction"},
-            {"name": "build_risk_report", "type": "reporting"},
-            {"name": "export_excel", "type": "export"},
-            {"name": "export_html", "type": "export"},
-        ]
+        with self.mcp_client() as client:
+            tools = client.list_tools_sync()
+            return [
+                {
+                    "name": tool.tool_name,
+                    "description": tool.tool_spec.get("description", ""),
+                }
+                for tool in tools
+            ]
+
+    def call_tool(self, name: str, arguments: dict | None = None) -> dict:
+        """Call one Gateway tool directly (useful for smoke tests).
+
+        Args:
+            name: Full tool name, including the target prefix.
+            arguments: Tool input.
+
+        Returns:
+            The MCP tool result.
+        """
+        with self.mcp_client() as client:
+            return client.call_tool_sync(
+                tool_use_id=f"factor-{name}",
+                name=name,
+                arguments=arguments or {},
+            )

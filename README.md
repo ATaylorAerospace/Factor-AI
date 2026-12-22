@@ -9,9 +9,9 @@
 [![Dataset](https://img.shields.io/badge/Dataset-Taylor658%2Fsynthetic--legal-yellow.svg)](https://huggingface.co/datasets/Taylor658/synthetic-legal)
 [![Contact](https://img.shields.io/badge/Contact-Get%20In%20Touch-green.svg)](https://ataylor.getform.com/5w8wz)
 
-**Autonomous AI agents that batch analyze legal contracts for missing provisions, unusual terms, and risk flags - powered by AWS Strands Agents SDK and Amazon Bedrock AgentCore.**
+**Autonomous AI agents that batch analyze legal contracts for missing provisions, unusual terms, and risk flags - built with the AWS Strands Agents SDK and hosted on Amazon Bedrock AgentCore (Runtime, Memory, Gateway, and Policy).**
 
-> 🚧 **Status:** Core agents stable · Dashboard live · AgentCore deployment ready
+> 🚧 **Status:** Core agents stable · Dashboard live · AgentCore Runtime, Memory, Gateway and Policy defined in CDK and tested locally · first deployment to an AWS account still to be run
 
 ---
 
@@ -43,6 +43,16 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 │                    FACTOR AGENT SYSTEM                   │
 │                                                         │
 │  ┌───────────────────────────────────────────────────┐  │
+│  │  AMAZON BEDROCK AGENTCORE                          │  │
+│  │  Runtime  hosts the Coordinator (one microVM per   │  │
+│  │           session)                                 │  │
+│  │  Memory   stores each session's conversation       │  │
+│  │  Gateway  MCP tools for the corpus (Lambda target) │  │
+│  │  Policy   Cedar rules allow/deny each tool call    │  │
+│  │  Observability → CloudWatch                        │  │
+│  └─────────────────────────┬─────────────────────────┘  │
+│                            │                             │
+│  ┌─────────────────────────▼─────────────────────────┐  │
 │  │            Coordinator Agent                       │  │
 │  │  Receives document batch, plans analysis strategy, │  │
 │  │  delegates to specialist agents, assembles report  │  │
@@ -79,8 +89,6 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 │  └───────────────────────────────────────────────────┘  │
 │                                                         │
 │  ┌───────────────────────────────────────────────────┐  │
-│  │  Bedrock AgentCore Runtime │ Memory │ Gateway      │  │
-│  │  Policy │ Observability │ Identity                 │  │
 │  │  Amazon Bedrock (Foundation Models)                │  │
 │  │  S3 │ DynamoDB │ CloudWatch │ Cognito │ Lambda     │  │
 │  └───────────────────────────────────────────────────┘  │
@@ -93,7 +101,7 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 
 | Agent | Role | Tools | Status |
 |-------|------|-------|--------|
-| 🎯 **Coordinator** | Orchestrates pipeline, delegates tasks, assembles results | `ingest_documents`, `analyze_provisions`, `search_knowledge`, `generate_report` | ✅ Stable |
+| 🎯 **Coordinator** | Orchestrates pipeline, delegates tasks, assembles results. This is the agent hosted on AgentCore Runtime | `ingest_documents`, `analyze_provisions`, `search_knowledge`, `generate_report`; on AgentCore also `fetch_deal_documents` and the Gateway tools | ✅ Stable |
 | 📄 **Ingestion** | Parses PDF/DOCX, chunks into provisions | `parse_pdf`, `parse_docx`, `chunk_provisions` | ✅ Stable |
 | 🔍 **Analysis** | Detects types, scores risk, finds gaps, compares | `detect_provision_type`, `score_risk`, `find_gaps`, `compare_across_documents` | ✅ Stable |
 | 📚 **Knowledge** | Searches synthetic KB and the contract corpus, classifies domains, extracts citations | `search_synthetic_knowledge`, `search_contract_corpus`, `classify_domain`, `extract_citations` | ✅ Stable |
@@ -112,6 +120,7 @@ Factor AI deploys a system of **autonomous AI agents** that collaboratively anal
 - 🧯 **Resilient Batches** - Corrupt, password-protected, or scanned (image-only) files are reported as *not analyzed* while the rest of the batch completes
 - 📚 **RAG Knowledge Search** - Synthetic legal knowledge base (Taylor658/synthetic-legal)
 - 🩺 **Hallucination & Drift Monitoring** - Bedrock evaluation jobs check the contract Knowledge Base on demand (or on an optional EventBridge schedule); hallucinated answers are logged for review and reviewers are alerted when the drift policy is breached
+- ⚡ **Hosted on Bedrock AgentCore** - The Coordinator runs on AgentCore Runtime with session Memory, Gateway tools over MCP, and a Cedar policy engine on every tool call
 - 🗄️ **Managed Contract Corpus** - Contracts in S3 indexed by a Bedrock Knowledge Base on Amazon S3 Vectors (no OpenSearch)
 - 📋 **Structured Reports** - Executive summary, risk assessment, gap analysis, comparison results
 - 📥 **Export** - One-click download of Excel (with disclaimer tab) and HTML (with disclaimers on every page)
@@ -140,7 +149,8 @@ factor/
 │   ├── tools/               # @tool decorated functions + contract-type detection
 │   ├── knowledge/           # ChromaDB vector store + dataset loader
 │   ├── models/              # Pydantic data models
-│   ├── aws/                 # Bedrock, Knowledge Base, AgentCore, S3, Cognito
+│   ├── runtime/             # AgentCore Runtime entrypoint (the hosted Coordinator)
+│   ├── aws/                 # AgentCore Runtime/Memory/Gateway clients, Bedrock, Knowledge Base, S3, Cognito
 │   ├── evaluation/          # Scheduled hallucination & drift monitor (Bedrock evaluation jobs)
 │   ├── reporting/           # HTML report templates
 │   ├── db/                  # Session store (thread-safe)
@@ -219,6 +229,75 @@ docker compose up -d phoenix
 | `GUARDRAIL_LOOP_THRESHOLD` | `5` | Repeat count within window that trips a loop |
 | `GUARDRAIL_INPUT_COST_PER_1M` | `3.0` | Input token price (USD per 1M) |
 | `GUARDRAIL_OUTPUT_COST_PER_1M` | `15.0` | Output token price (USD per 1M) |
+
+---
+
+## ⚡ Running on Amazon Bedrock AgentCore
+
+The Coordinator agent runs on **Amazon Bedrock AgentCore**. It does not use classic Bedrock Agents (`AWS::Bedrock::Agent` / `InvokeAgent`); a test fails if that API ever appears in the code.
+
+| AgentCore service | What Factor uses it for | Where |
+|-------------------|-------------------------|-------|
+| **Runtime** | Hosts the Coordinator as an arm64 container. Each session ID gets its own isolated microVM; responses stream back as events | `src/factor/runtime/app.py`, `docker/Dockerfile.agentcore` |
+| **Memory** | Each turn is written as an event and read back at the start of the next invocation, so a conversation can be resumed | `src/factor/aws/memory.py` |
+| **Gateway** | An MCP endpoint that serves two shared tools, `list_deal_documents` and `search_contract_corpus`, implemented by a Lambda target | `src/factor/aws/gateway.py`, `infra/lambda/corpus_tools/` |
+| **Policy** | A Cedar policy engine attached to the Gateway. It is default-deny: a tool call succeeds only if a `permit` matches and no `forbid` does | `policies/gateway_tools.cedar` |
+| **Observability** | The container starts under `opentelemetry-instrument` (AWS Distro for OpenTelemetry), which sends traces to CloudWatch; Runtime logs and metrics are automatic | `docker/Dockerfile.agentcore` |
+
+### Request flow
+
+```
+POST /api/v1/agent/invoke            Factor API (FastAPI)
+        │  InvokeAgentRuntime (bedrock-agentcore, SigV4)
+        ▼
+AgentCore Runtime                    factor.runtime.app  →  Coordinator agent (Strands)
+        ├── AgentCore Memory         load earlier turns · store this turn
+        ├── AgentCore Gateway (MCP)  corpus tools → Lambda   (Cedar policy engine decides)
+        ├── S3 corpus                fetch_deal_documents downloads a deal room
+        ├── Financial guardrail      every model call and tool call is metered
+        └── Amazon Bedrock           Claude Sonnet
+        ▼
+text · tool · result  (or guardrail_halt)   streamed back as server-sent events
+```
+
+The financial guardrail runs inside the Runtime: token usage from every model call is charged to the session budget, identical repeated tool calls trip the loop detector, and a tripped breaker ends the stream with a `guardrail_halt` event.
+
+`POST /api/v1/analyze` is a separate path. It runs the deterministic detection and scoring pipeline inside the API process and does not call a model or AgentCore.
+
+### Deploy
+
+```bash
+# 1. Provision storage, the Knowledge Base, and the AgentCore resources.
+#    CDK builds the arm64 agent image (Docker with buildx required) and pushes it to ECR.
+cd infra && cdk deploy FactorStorage FactorKnowledgeBase FactorAgentCore
+
+# 2. Write the stack outputs to .env.agentcore, then list the Gateway tools
+#    and invoke the agent once
+python scripts/deploy_agentcore.py --smoke-test
+
+# 3. Analyze a deal room from the S3 corpus
+curl -N -X POST localhost:8000/api/v1/agent/invoke \
+  -H 'content-type: application/json' -d '{"deal_id": "deal_001"}'
+```
+
+Whatever runs the API needs permission to invoke the Runtime; the stack outputs a managed policy for that (`InvokeAgentPolicyArn`). To trial a policy change without blocking tool calls, deploy with `-c gateway_policy_mode=LOG_ONLY`.
+
+Run the agent locally, without deploying, with `python -m factor.runtime.app` (serves `POST /invocations` and `GET /ping` on port 8080, the same contract AgentCore Runtime calls).
+
+| Env Var | Default | Description |
+|---------|---------|-------------|
+| `AGENTCORE_RUNTIME_ARN` | *(empty)* | Runtime to invoke; `/api/v1/agent/invoke` returns 503 while empty |
+| `AGENTCORE_RUNTIME_QUALIFIER` | `DEFAULT` | Runtime endpoint to call |
+| `AGENTCORE_MEMORY_ID` | *(empty)* | Memory resource; conversation memory is off while empty |
+| `AGENTCORE_GATEWAY_URL` | *(empty)* | Gateway MCP endpoint; Gateway tools are off while empty |
+
+### What is and is not in place
+
+- **Tested locally:** the Runtime entrypoint, including the `/ping` and `/invocations` contract and a run with a real Strands agent on a scripted model; the Memory, Gateway and Runtime clients against the real `bedrock-agentcore` API shapes; the Lambda tools; and the synthesized CloudFormation for every AgentCore resource.
+- **Not yet done:** the stack has not been deployed to an AWS account from this repository, so the first `cdk deploy` is the real test of the IAM permissions and the Cedar policies.
+- **Inbound auth is IAM.** The Runtime and the Gateway accept SigV4-signed calls. End users are authenticated by the API (Cognito), not by AgentCore Identity.
+- **Memory is short-term only.** Turns are kept for 30 days; no long-term extraction strategy is configured.
+- **Only the Coordinator is hosted.** The four specialist agents are defined with Strands but are not deployed as separate Runtimes; the Coordinator calls their tools directly.
 
 ---
 
@@ -451,14 +530,14 @@ pytest tests/ -v --cov=src/factor
 |-------|-----------|---------|
 | 🤖 **Agent Framework** | Strands Agents SDK | Model-driven agents with @tool |
 | 🧠 **Foundation Model** | Amazon Bedrock (Anthropic Sonnet) | Reasoning + tool-use |
-| ⚡ **Agent Runtime** | Bedrock AgentCore Runtime | Serverless execution |
-| 💾 **Agent Memory** | Bedrock AgentCore Memory | Persistent context |
-| 🔧 **Agent Gateway** | Bedrock AgentCore Gateway | MCP tool access |
-| 🛡️ **Agent Policy** | Bedrock AgentCore Policy (Cedar) | Action boundaries |
-| 📊 **Observability** | Bedrock AgentCore + OTEL | Tracing + dashboards |
+| ⚡ **Agent Runtime** | Bedrock AgentCore Runtime (`bedrock-agentcore` SDK, arm64 container) | Hosts the Coordinator; one isolated session per conversation |
+| 💾 **Agent Memory** | Bedrock AgentCore Memory (short-term events) | Conversation turns survive across invocations |
+| 🔧 **Agent Gateway** | Bedrock AgentCore Gateway (MCP) + Lambda target | Shared corpus tools for agents |
+| 🛡️ **Agent Policy** | AgentCore Policy engine (Cedar) on the Gateway | Allows or denies each tool call |
+| 📊 **Observability** | AgentCore Observability (AWS Distro for OpenTelemetry → CloudWatch) | Traces, logs, metrics for the hosted agent |
 | 📡 **AI Telemetry** | Arize Phoenix (OTLP, self-hosted) | Per-step token auditing + trace UI |
 | 💰 **Cost Guardrail** | Custom circuit breaker harness | Budget + loop-detection hard halt |
-| 🔐 **Identity** | Bedrock AgentCore Identity / Cognito | Authentication |
+| 🔐 **Identity** | IAM (SigV4) for Runtime and Gateway · Cognito for API users | Authentication |
 | 🔢 **Embeddings** | sentence-transformers | Vector embeddings |
 | 📚 **Vector Store (reference data)** | ChromaDB (local) | Synthetic legal dataset indexing |
 | 🗄️ **Contract Corpus RAG** | Bedrock Knowledge Base + Amazon S3 Vectors + Titan Text Embeddings V2 | Managed ingestion, embedding, retrieval |
@@ -490,7 +569,9 @@ pytest tests/ -v --cov=src/factor
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `POST` | `/api/v1/analyze` | Upload documents (PDF, DOCX, TXT) + stream agentic analysis |
+| `POST` | `/api/v1/analyze` | Upload documents (PDF, DOCX, TXT) + stream the analysis (deterministic pipeline, runs in the API process) |
+| `POST` | `/api/v1/agent/invoke` | Run the Coordinator agent on AgentCore Runtime and stream its events (`prompt`, optional `deal_id`, `session_id`) |
+| `GET` | `/api/v1/agent/status` | Which AgentCore services this API is configured to use |
 | `GET` | `/api/v1/sessions/{id}` | Session status (`processing` · `completed` · `halted` · `failed` · `cancelled`) + results |
 | `DELETE` | `/api/v1/sessions/{id}` | Delete a session, its report, and exported files |
 | `GET` | `/api/v1/sessions/{id}/trace` | Agent reasoning trace |
@@ -564,9 +645,11 @@ Tests cover:
 - ✅ HTML export is byte-for-byte UTF-8; parsers return per-page detail only when asked
 - ✅ Guardrail span processor feeds the breaker without performing any export
 - ✅ Citation regex: party names never swallow the preceding sentence; linear-time on long capitalised prose
+- ✅ AgentCore: the Runtime entrypoint over its real `/ping` and `/invocations` contract, a run with a real Strands agent on a scripted model, Memory events, SigV4-signed Gateway access, the Lambda tools, and every AgentCore resource in the synthesized stack
+- ✅ No classic Bedrock Agents: the code never calls `InvokeAgent` and the stack has no `AWS::Bedrock::Agent`
 - ✅ All outputs label synthetic content
 
-> 🧮 **250 tests** run in CI on Python 3.11 and 3.12.
+> 🧮 **300 tests** run in CI on Python 3.11 and 3.12.
 
 ---
 
@@ -587,12 +670,14 @@ docker compose -f docker/docker-compose.yml up --build
 ### AWS CDK (AgentCore)
 
 ```bash
-# Deploy infrastructure
+# Deploy everything, including the AgentCore Runtime, Memory, Gateway and policy engine
 cd infra && cdk deploy --all
 
-# Deploy agent configuration
-python scripts/deploy_agentcore.py --env production
+# Write the AgentCore stack outputs to .env.agentcore and run a smoke test
+python scripts/deploy_agentcore.py --smoke-test
 ```
+
+See [Running on Amazon Bedrock AgentCore](#-running-on-amazon-bedrock-agentcore) for what gets deployed.
 
 ---
 

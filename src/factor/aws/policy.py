@@ -1,4 +1,10 @@
-"""Amazon Bedrock AgentCore Policy — Cedar-based action controls."""
+"""Application-level access checks for the Factor API.
+
+These checks run inside the FastAPI service (session ownership). They are not
+AgentCore Policy: the Cedar policies that AgentCore enforces on Gateway tool
+calls live in ``policies/gateway_tools.cedar`` and are deployed by
+``infra/stacks/agentcore_stack.py``.
+"""
 
 from __future__ import annotations
 
@@ -10,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 class AgentCorePolicy:
-    """Cedar policy enforcement for agent actions."""
+    """Session-ownership checks used by the API, plus a loader for the Cedar files."""
 
     def __init__(self, policies_dir: str = "policies"):
         self.policies_dir = Path(policies_dir)

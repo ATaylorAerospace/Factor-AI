@@ -1,0 +1,32 @@
+# Factor Coordinator agent for Amazon Bedrock AgentCore Runtime.
+#
+# AgentCore Runtime requires a linux/arm64 image that serves HTTP on port 8080
+# (POST /invocations, GET /ping); bedrock_agentcore's BedrockAgentCoreApp
+# provides both. Built and pushed by `cdk deploy FactorAgentCore`.
+#
+# Build context is the repository root:
+#   docker buildx build --platform linux/arm64 -f docker/Dockerfile.agentcore .
+FROM --platform=linux/arm64 python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements-agentcore.txt .
+RUN pip install --no-cache-dir -r requirements-agentcore.txt
+
+COPY src/ src/
+COPY data/provision_definitions.json data/risk_rubric.json data/
+COPY policies/ policies/
+
+ENV PYTHONPATH=/app/src \
+    PYTHONUNBUFFERED=1 \
+    FACTOR_ENV=production \
+    PHOENIX_ENABLED=false
+
+RUN useradd --create-home --uid 1000 agent && mkdir -p /app/reports && chown -R agent /app
+USER agent
+
+EXPOSE 8080
+
+# opentelemetry-instrument (AWS Distro for OpenTelemetry) sends the agent's
+# traces to AgentCore Observability in CloudWatch.
+CMD ["opentelemetry-instrument", "python", "-m", "factor.runtime.app"]
