@@ -148,7 +148,7 @@ def sample_pdf_path(temp_dir):
 def mock_bedrock_model():
     """Mock BedrockModel for agent testing."""
     mock = MagicMock()
-    mock.model_id = "us.anthropic.claude-sonnet-4-20250514-v1:0"
+    mock.model_id = "us.anthropic.claude-sonnet-5-5"
     mock.region_name = "us-west-2"
     return mock
 

@@ -194,7 +194,7 @@ The two span processors are deliberately separate: guardrail accounting must run
 
 | Component | Responsibility |
 |-----------|----------------|
-| `SessionBudget` | Accumulates input/output token cost per session (Sonnet pricing: $3 / $15 per 1M) |
+| `SessionBudget` | Accumulates input/output token cost per session at the configured price (defaults $3 / $15 per 1M; set them to your model's current Bedrock price) |
 | `LoopDetector` | Sliding-window detection of repeated reasoning actions |
 | `CircuitBreaker` | Combines budget + step-limit + loop checks; raises to **hard-halt** the agent |
 | `GuardedBedrockModel` | Proxy around `BedrockModel` that checks the breaker before every invocation |
@@ -255,7 +255,7 @@ AgentCore Runtime                    factor.runtime.app  →  Coordinator agent 
         ├── AgentCore Gateway (MCP)  corpus tools → Lambda   (Cedar policy engine decides)
         ├── S3 corpus                fetch_deal_documents downloads a deal room
         ├── Financial guardrail      every model call and tool call is metered
-        └── Amazon Bedrock           Claude Sonnet
+        └── Amazon Bedrock           Claude Sonnet 5.5
         ▼
 text · tool · result  (or guardrail_halt)   streamed back as server-sent events
 ```
@@ -529,7 +529,7 @@ pytest tests/ -v --cov=src/factor
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
 | 🤖 **Agent Framework** | Strands Agents SDK | Model-driven agents with @tool |
-| 🧠 **Foundation Model** | Amazon Bedrock (Anthropic Sonnet) | Reasoning + tool-use |
+| 🧠 **Foundation Model** | Amazon Bedrock — Claude Sonnet 5.5 (`us.anthropic.claude-sonnet-5-5`, US geo inference profile) | Reasoning + tool-use |
 | ⚡ **Agent Runtime** | Bedrock AgentCore Runtime (`bedrock-agentcore` SDK, arm64 container) | Hosts the Coordinator; one isolated session per conversation |
 | 💾 **Agent Memory** | Bedrock AgentCore Memory (short-term events) | Conversation turns survive across invocations |
 | 🔧 **Agent Gateway** | Bedrock AgentCore Gateway (MCP) + Lambda target | Shared corpus tools for agents |

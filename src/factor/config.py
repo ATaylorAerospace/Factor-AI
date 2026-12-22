@@ -16,7 +16,10 @@ class Settings(BaseSettings):
     # AWS
     aws_region: str = "us-west-2"
     aws_profile: str = "default"
-    bedrock_model_id: str = "us.anthropic.claude-sonnet-4-20250514-v1:0"
+    # Claude Sonnet 5.5 through the US geo inference profile. The bare model ID
+    # only works in-Region in eu-west-2; elsewhere use a geo (us./eu./...) or
+    # global. profile ID.
+    bedrock_model_id: str = "us.anthropic.claude-sonnet-5-5"
 
     # Bedrock AgentCore. Values come from the FactorAgentCore CDK stack outputs
     # (scripts/deploy_agentcore.py writes them to .env.agentcore). Each feature
