@@ -38,7 +38,7 @@ GATEWAY_TARGET_NAME = "corpus-tools"
 POLICY_ENGINE_NAME = "factor_gateway_policy"
 CORPUS_PREFIX = "corpus/"
 MEMORY_EVENT_EXPIRY_DAYS = 30
-MODEL_ID = "us.anthropic.claude-sonnet-4-20250514-v1:0"
+MODEL_ID = "us.anthropic.claude-sonnet-5-5"
 GATEWAY_POLICY_MODES = ("ENFORCE", "LOG_ONLY")
 
 # Files that never belong in the Runtime image's build context.

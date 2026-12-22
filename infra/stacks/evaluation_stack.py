@@ -75,7 +75,7 @@ METRIC_NAMESPACE = "Factor/Evaluation"
 # Model that answers the golden-set questions (the model under test) and the
 # judge that scores the answers. The judge must be one Bedrock supports as an
 # evaluator model; both must be enabled for the account in this region.
-DEFAULT_GENERATOR_MODEL = "us.anthropic.claude-sonnet-4-20250514-v1:0"
+DEFAULT_GENERATOR_MODEL = "us.anthropic.claude-sonnet-5-5"
 DEFAULT_EVALUATOR_MODEL = "us.amazon.nova-pro-v1:0"
 
 # The monitor module is deployed on its own: it imports only boto3, which the

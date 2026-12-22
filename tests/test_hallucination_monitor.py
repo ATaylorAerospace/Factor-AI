@@ -34,7 +34,7 @@ CONFIG = MonitorConfig(
     region="us-west-2",
     knowledge_base_id="KB12345678",
     role_arn="arn:aws:iam::123456789012:role/factor-eval",
-    generator_model="us.anthropic.claude-sonnet-4-20250514-v1:0",
+    generator_model="us.anthropic.claude-sonnet-5-5",
     evaluator_model="us.amazon.nova-pro-v1:0",
 )
 

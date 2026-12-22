@@ -9,8 +9,9 @@ import time
 class SessionBudget:
     """Accumulates token costs for a single agent session.
 
-    Pricing defaults match Anthropic Claude Sonnet on Bedrock
-    ($3 / 1M input tokens, $15 / 1M output tokens).
+    Prices default to $3 / 1M input tokens and $15 / 1M output tokens. They are
+    not looked up: set GUARDRAIL_INPUT_COST_PER_1M and GUARDRAIL_OUTPUT_COST_PER_1M
+    to the current Bedrock price of the configured model.
     """
 
     def __init__(
