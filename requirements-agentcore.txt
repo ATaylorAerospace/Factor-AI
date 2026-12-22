@@ -1,0 +1,20 @@
+# Dependencies of the AgentCore Runtime container (docker/Dockerfile.agentcore).
+# A subset of requirements.txt: the Coordinator agent, its tools, and the
+# AgentCore SDK. The local vector store, embedding models, the web API and the
+# test tools are deliberately left out to keep the image small.
+bedrock-agentcore>=1.30.0
+strands-agents>=1.0.0
+boto3>=1.40.0
+httpx>=0.27.0
+pydantic>=2.9.0
+pydantic-settings>=2.5.0
+pymupdf>=1.24.0
+python-docx>=1.1.0
+pdfplumber>=0.11.0
+openpyxl>=3.1.0
+jinja2>=3.1.0
+opentelemetry-api>=1.27.0
+opentelemetry-sdk>=1.27.0
+# AgentCore Observability: auto-instruments Strands and Bedrock calls and sends
+# traces to CloudWatch when the container starts under opentelemetry-instrument.
+aws-opentelemetry-distro>=0.10.0

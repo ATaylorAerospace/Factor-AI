@@ -206,7 +206,11 @@ def generate_report(analysis_results: dict, output_dir: str = "./reports") -> di
     return report
 
 
-def create_coordinator_agent(breaker: CircuitBreaker | None = None) -> Agent:
+def create_coordinator_agent(
+    breaker: CircuitBreaker | None = None,
+    extra_tools: list | None = None,
+    messages: list | None = None,
+) -> Agent:
     """Create and return the Coordinator Agent.
 
     The Coordinator orchestrates the full due diligence pipeline:
@@ -214,6 +218,9 @@ def create_coordinator_agent(breaker: CircuitBreaker | None = None) -> Agent:
 
     Args:
         breaker: Optional circuit breaker for financial guardrails.
+        extra_tools: Additional tools, such as the S3 corpus fetcher and the
+            tools served by AgentCore Gateway when running on AgentCore Runtime.
+        messages: Prior conversation turns to resume from (AgentCore Memory).
     """
     model = BedrockModel(
         model_id=settings.bedrock_model_id,
@@ -231,9 +238,11 @@ def create_coordinator_agent(breaker: CircuitBreaker | None = None) -> Agent:
             analyze_provisions,
             search_knowledge,
             generate_report,
+            *(extra_tools or []),
         ],
+        messages=messages or None,
     )
 
-    logger.info("Created Coordinator Agent with model=%s guarded=%s",
-                settings.bedrock_model_id, breaker is not None)
+    logger.info("Created Coordinator Agent with model=%s guarded=%s extra_tools=%d",
+                settings.bedrock_model_id, breaker is not None, len(extra_tools or []))
     return agent

@@ -1,9 +1,11 @@
 """Generate the Factor-AI architecture diagram.
 
-Three tiers, top to bottom: the Strands agents, the Financial-Guardrail &
-Telemetry Harness every model call passes through, and the managed AWS
-services (Bedrock Knowledge Base on S3 Vectors, plus hallucination and drift
-monitoring with Bedrock evaluation jobs and EventBridge).
+Four tiers, top to bottom: Amazon Bedrock AgentCore (the Runtime that hosts
+the Coordinator, with Memory, Gateway and the Cedar policy engine), the Strands
+agents, the Financial-Guardrail & Telemetry Harness every model call passes
+through, and the managed AWS services (Bedrock Knowledge Base on S3 Vectors,
+plus hallucination and drift monitoring with Bedrock evaluation jobs and
+EventBridge).
 
 Keeps the original look (white background, solid-fill rounded boxes with drop
 shadows, "~ " title prefixes, color emojis and italic sublabels).
@@ -34,6 +36,7 @@ PURPLE     = "#40299B"   # knowledge base
 CRIMSON    = "#C0392B"   # circuit breaker
 TEAL       = "#0E8174"   # budget / loop / guarded model
 INDIGO     = "#3B3F9E"   # phoenix
+SQUID_INK  = "#232F3E"   # AgentCore tier header
 SHADOW     = "#BDBDBD"
 DASH_GREY  = "#9E9E9E"
 GREY_TEXT  = "#555555"
@@ -119,7 +122,7 @@ def header(ax, cx, y, label, color=BLACK):
 # ── build figure ──────────────────────────────────────────────────────
 # Every arrow below starts on one box (or container header) and ends on
 # another; none may end in empty space.
-FIG_W, FIG_H = 10.6, 16.3
+FIG_W, FIG_H = 10.6, 20.05
 fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
 fig.patch.set_facecolor(WHITE)
 fig.subplots_adjust(left=0, right=1, bottom=0, top=1)  # no outer margin
@@ -130,22 +133,56 @@ ax.axis("off")
 CX = FIG_W / 2
 
 # title
-ax.text(CX, 15.9, "FACTOR-AI", ha="center", va="center",
+ax.text(CX, 19.65, "FACTOR-AI", ha="center", va="center",
         fontsize=24, fontweight="bold", color=BLACK)
-ax.text(CX, 15.48, "Agentic AI Legal Due Diligence Platform",
+ax.text(CX, 19.23, "Agentic AI Legal Due Diligence Platform",
         ha="center", va="center", fontsize=12.5, color=GREY_TEXT)
 
 # user / client
-draw_box(ax, 3.7, 14.7, 3.2, 0.55, "User / Dashboard",
+draw_box(ax, 3.7, 18.45, 3.2, 0.55, "User / Dashboard / API",
          fill=WHITE, text_color=BLACK, title_size=11.5,
          prefix="", emoji="👤", radius=0.05)
-arrow(ax, CX, 14.7, CX, 14.27)
+arrow(ax, CX, 18.45, CX, 18.02)
 
 # four equal columns shared by every tier
 COL_W, COL_GAP = 2.0, 0.5
 COL_X = [0.55 + i * (COL_W + COL_GAP) for i in range(4)]
 COL_CX = [x + COL_W / 2 for x in COL_X]
 ROW_W = COL_X[3] + COL_W - COL_X[0]
+
+# ── tier 0: Amazon Bedrock AgentCore ─────────────────────────────────
+dashed_container(ax, 0.3, 14.65, 10.0, 3.35)
+header(ax, CX, 17.83, "AMAZON BEDROCK AGENTCORE", SQUID_INK)
+
+cy, ch = 16.0, 1.3
+agentcore_boxes = [
+    ("AgentCore\nMemory", "Stores each session's\nconversation turns.", PURPLE, WHITE, "💾"),
+    ("AgentCore\nRuntime", "Hosts the Coordinator;\none microVM per session.", ORANGE, WHITE, "⚡"),
+    ("AgentCore\nGateway", "MCP tools for the corpus,\nserved by Lambda.", TEAL, WHITE, "🔧"),
+    ("Policy\nEngine", "Cedar rules allow or\ndeny each tool call.", CRIMSON, WHITE, "🛡️"),
+]
+for x0, (title, sub, fill, text_color, emoji) in zip(COL_X, agentcore_boxes):
+    draw_box(ax, x0, cy, COL_W, ch, title, sub, fill=fill, text_color=text_color,
+             title_size=10.5, sub_size=7.2, emoji=emoji)
+
+cmid = cy + ch / 2
+# the Runtime reads and writes Memory and calls Gateway; the policy engine gates Gateway
+arrow(ax, COL_X[1], cmid, COL_X[0] + COL_W, cmid, SQUID_INK)
+arrow(ax, COL_X[1] + COL_W, cmid, COL_X[2], cmid, SQUID_INK)
+arrow(ax, COL_X[3], cmid, COL_X[2] + COL_W, cmid, SQUID_INK)
+
+# observability bar spans all four columns
+oy, oh = 15.0, 0.6
+draw_box(ax, COL_X[0], oy, ROW_W, oh,
+         "AgentCore Observability — traces, logs and metrics to CloudWatch",
+         fill=WHITE, text_color=BLACK, title_size=9.6, prefix="",
+         emoji="🔭", radius=0.05)
+arrow(ax, COL_CX[1], cy, COL_CX[1], oy + oh, SQUID_INK)
+
+# AgentCore Runtime runs the Strands agents below
+arrow(ax, CX, 14.65, CX, 14.27, ORANGE)
+ax.text(CX + 0.15, 14.46, "Runtime runs the Coordinator", ha="left", va="center",
+        fontsize=7.6, fontstyle="italic", color="#B35A00")
 
 # ── tier 1: agents ───────────────────────────────────────────────────
 dashed_container(ax, 0.3, 9.85, 10.0, 4.4)

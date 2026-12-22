@@ -18,10 +18,13 @@ class Settings(BaseSettings):
     aws_profile: str = "default"
     bedrock_model_id: str = "us.anthropic.claude-sonnet-4-20250514-v1:0"
 
-    # AgentCore
-    agentcore_runtime_arn: str = ""
-    agentcore_memory_store_id: str = "factor-memory"
-    agentcore_gateway_id: str = "factor-gateway"
+    # Bedrock AgentCore. Values come from the FactorAgentCore CDK stack outputs
+    # (scripts/deploy_agentcore.py writes them to .env.agentcore). Each feature
+    # is off while its setting is empty.
+    agentcore_runtime_arn: str = ""          # Runtime hosting factor.runtime.app
+    agentcore_runtime_qualifier: str = "DEFAULT"
+    agentcore_memory_id: str = ""            # Memory resource for conversation turns
+    agentcore_gateway_url: str = ""          # Gateway MCP endpoint for shared tools
 
     # Bedrock Knowledge Base (managed RAG over the contract corpus; S3 Vectors store).
     # IDs come from the FactorKnowledgeBase CDK stack outputs.
