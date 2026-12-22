@@ -64,3 +64,21 @@ data/evaluation/
 
 # AgentCore stack outputs written by scripts/deploy_agentcore.py
 .env.agentcore
+
+# Secrets and credentials: never commit these
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+credentials
+credentials.json
+*.tfstate
+*.tfstate.*
+.aws/
+# CDK caches account IDs and lookups here
+cdk.context.json
