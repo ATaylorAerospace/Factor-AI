@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Upload a local contract corpus to S3 and sync the Bedrock Knowledge Base.
 
-The Knowledge Base (S3 Vectors store) is created by the FactorKnowledgeBase CDK
+The Knowledge Bases (S3 Vectors and Aurora) are created by the FactorKnowledgeBase CDK
 stack. This script only uploads files under the corpus prefix and starts an
 ingestion job; it never creates a Knowledge Base or a vector store.
 
 WARNING: the corpus is synthetic. Do not upload real contracts.
 
 Prerequisites:
-    cd infra && cdk deploy FactorStorage FactorKnowledgeBase
+    cd infra && cdk deploy FactorStorage FactorAurora FactorKnowledgeBase
     export FACTOR_S3_BUCKET=<BucketName output>
-    export BEDROCK_KNOWLEDGE_BASE_ID=<KnowledgeBaseId output>
-    export BEDROCK_KB_DATA_SOURCE_ID=<DataSourceId output>
+    export BEDROCK_KNOWLEDGE_BASE_ID=<ActiveKnowledgeBaseId output>
+    export BEDROCK_KB_DATA_SOURCE_ID=<ActiveDataSourceId output>
+    (or the AuroraKnowledgeBaseId / AuroraDataSourceId pair to load the Aurora one)
 
 Usage:
     python scripts/sync_corpus.py data/sample_docs [--no-ingest] [--wait]

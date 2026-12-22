@@ -1,7 +1,9 @@
 {
   "app": "python3 app.py",
   "watch": {
-    "include": ["**"],
+    "include": [
+      "**"
+    ],
     "exclude": [
       "README.md",
       "cdk*.json",
@@ -15,6 +17,27 @@
   "context": {
     "@aws-cdk/core:stackRelativeExports": true,
     "@aws-cdk/aws-apigateway:usagePlanKeyOrderInsensitiveId": true,
-    "@aws-cdk/aws-lambda:recognizeLayerVersion": true
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "active_knowledge_base": "s3vectors",
+    "kb_embedding_model_id": "amazon.titan-embed-text-v2:0",
+    "kb_embedding_dimension": 1024,
+    "kb_embedding_data_type": "FLOAT32",
+    "kb_parsing_strategy": "BEDROCK_FOUNDATION_MODEL",
+    "kb_parsing_model_id": "us.anthropic.claude-sonnet-5-5",
+    "kb_parent_chunk_tokens": 1500,
+    "kb_child_chunk_tokens": 300,
+    "kb_chunk_overlap_tokens": 60,
+    "kb_number_of_results": 15,
+    "kb_search_type": "",
+    "kb_retry_budget_seconds": 75,
+    "kb_tool_timeout_seconds": 90,
+    "kb_metadata_filtering": false,
+    "aurora_engine_version": "16.11",
+    "aurora_min_capacity_acu": 0,
+    "aurora_max_capacity_acu": 4,
+    "aurora_auto_pause_seconds": 300,
+    "aurora_database_name": "factor_kb",
+    "aurora_table_name": "bedrock_integration.bedrock_kb",
+    "aurora_deletion_protection": false
   }
 }

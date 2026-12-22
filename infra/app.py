@@ -9,7 +9,9 @@ from stacks.agentcore_stack import AgentCoreStack
 from stacks.observability_stack import ObservabilityStack
 from stacks.knowledge_base_stack import KnowledgeBaseStack
 from stacks.evaluation_stack import EvaluationStack, start_schedule_for
-from stacks.guards import enforce_s3_vectors_only
+from stacks.aurora_stack import AuroraStack
+from stacks.guards import enforce_allowed_vector_stores
+from stacks.settings import KnowledgeBaseSettings
 
 app = cdk.App()
 
@@ -17,10 +19,18 @@ env = cdk.Environment(region="us-west-2")
 
 storage = StorageStack(app, "FactorStorage", env=env)
 auth = AuthStack(app, "FactorAuth", env=env)
+# Knowledge base, chunking, parser and Aurora settings: the "context" block of
+# cdk.json, overridable per deployment with -c name=value. For example, to move
+# the agents and evaluation jobs to the Aurora knowledge base (and back):
+#   cdk deploy --all -c active_knowledge_base=aurora
+kb_settings = KnowledgeBaseSettings.from_context(app.node)
+aurora = AuroraStack(app, "FactorAurora", env=env, settings=kb_settings)
 knowledge_base = KnowledgeBaseStack(
     app, "FactorKnowledgeBase",
     env=env,
     storage_stack=storage,
+    aurora_stack=aurora,
+    settings=kb_settings,
 )
 agentcore = AgentCoreStack(
     app, "FactorAgentCore",
@@ -53,9 +63,9 @@ evaluation = EvaluationStack(
     ],
 )
 
-# The only vector store this app may deploy is S3 Vectors. This raises, before
-# any template is written, on an OpenSearch resource or a Knowledge Base with
-# another storage type.
-enforce_s3_vectors_only(app)
+# The only vector stores this app may deploy are S3 Vectors and Aurora. This
+# raises, before any template is written, on an OpenSearch resource or a
+# Knowledge Base with any other storage type.
+enforce_allowed_vector_stores(app)
 
 app.synth()

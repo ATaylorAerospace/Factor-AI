@@ -66,7 +66,8 @@ dev = [
 ]
 infra = [
     # 2.278.0 is the version this was built and tested with; the stack needs
-    # the aws_s3vectors module and S3 Vectors Knowledge Base storage.
+    # the aws_s3vectors module, S3 Vectors and RDS Knowledge Base storage, and
+    # Aurora Serverless v2 auto-pause.
     "aws-cdk-lib>=2.278.0",
     "constructs>=10.0.0",
 ]

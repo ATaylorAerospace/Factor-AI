@@ -39,6 +39,8 @@ from aws_cdk import (
     aws_sns_subscriptions as subscriptions,
 )
 
+from stacks.settings import KnowledgeBaseSettings
+
 EVALUATION_PREFIX = "evaluation/"
 DATASET_KEY = f"{EVALUATION_PREFIX}datasets/golden_set.jsonl"
 RESULTS_PREFIX = f"{EVALUATION_PREFIX}results/"
@@ -106,7 +108,9 @@ class EvaluationStack(cdk.Stack):
         super().__init__(scope, construct_id, **kwargs)
 
         bucket = storage_stack.documents_bucket
+        # The active knowledge base (see active_knowledge_base in cdk.json).
         knowledge_base = knowledge_base_stack.knowledge_base
+        kb_settings = KnowledgeBaseSettings.from_context(self.node)
         evaluation_job_arn = (
             f"arn:{self.partition}:bedrock:{self.region}:{self.account}:evaluation-job/*"
         )
@@ -201,6 +205,8 @@ class EvaluationStack(cdk.Stack):
             environment={
                 "EVAL_BUCKET": bucket.bucket_name,
                 "EVAL_KNOWLEDGE_BASE_ID": knowledge_base.attr_knowledge_base_id,
+                "EVAL_RETRIEVAL_RESULTS": str(kb_settings.number_of_results),
+                "EVAL_WARMUP_BUDGET_SECONDS": str(kb_settings.retry_budget_seconds),
                 "EVAL_ROLE_ARN": self.evaluation_role.role_arn,
                 "EVAL_GENERATOR_MODEL": generator_model,
                 "EVAL_EVALUATOR_MODEL": evaluator_model,
@@ -229,6 +235,13 @@ class EvaluationStack(cdk.Stack):
                     knowledge_base.attr_knowledge_base_arn,
                     *model_arns,
                 ],
+            )
+        )
+        self.monitor_function.add_to_role_policy(
+            iam.PolicyStatement(
+                sid="WarmUpKnowledgeBase",
+                actions=["bedrock:Retrieve"],
+                resources=[knowledge_base.attr_knowledge_base_arn],
             )
         )
         self.monitor_function.add_to_role_policy(

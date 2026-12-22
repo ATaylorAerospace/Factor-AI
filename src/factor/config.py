@@ -29,10 +29,20 @@ class Settings(BaseSettings):
     agentcore_memory_id: str = ""            # Memory resource for conversation turns
     agentcore_gateway_url: str = ""          # Gateway MCP endpoint for shared tools
 
-    # Bedrock Knowledge Base (managed RAG over the contract corpus; S3 Vectors store).
-    # IDs come from the FactorKnowledgeBase CDK stack outputs.
+    # Bedrock Knowledge Base (managed RAG over the contract corpus). The IDs come
+    # from the FactorKnowledgeBase CDK stack outputs: ActiveKnowledgeBaseId and
+    # ActiveDataSourceId, or the Aurora/S3 Vectors pair explicitly. Pointing these
+    # at the other knowledge base is how the application switches or rolls back.
     bedrock_knowledge_base_id: str = ""
     bedrock_kb_data_source_id: str = ""
+    # Results requested per query. With hierarchical chunking this counts child
+    # chunks; children that share a parent are merged, so fewer can come back.
+    bedrock_kb_number_of_results: int = 15
+    # "" lets Bedrock choose; "HYBRID" or "SEMANTIC" overrides it. Hybrid search
+    # needs a store that supports it (Aurora does, S3 Vectors does not).
+    bedrock_kb_search_type: Literal["", "HYBRID", "SEMANTIC"] = ""
+    # Total time to keep retrying a call while a paused Aurora cluster resumes.
+    bedrock_kb_retry_budget_seconds: float = 75.0
     factor_corpus_prefix: str = "corpus/"
 
     # Hallucination monitoring (scheduled Bedrock evaluation jobs; see the

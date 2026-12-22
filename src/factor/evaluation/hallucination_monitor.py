@@ -41,6 +41,8 @@ from __future__ import annotations
 import json
 import logging
 import os
+import random
+import time
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Any, Mapping
@@ -100,6 +102,9 @@ class MonitorConfig:
     job_prefix: str = "factor-hallucination"
     metrics: tuple[str, ...] = DEFAULT_METRICS
     retrieval_results: int = 5
+    # Seconds to wait for a paused Aurora knowledge base to resume before a job
+    # starts. 0 skips the warm-up (the S3 Vectors knowledge base never pauses).
+    warmup_budget_seconds: float = 0.0
     lookback_days: int = 7
     event_bus_name: str = "default"
 
@@ -151,6 +156,9 @@ class MonitorConfig:
             findings_prefix=env.get("EVAL_FINDINGS_PREFIX", defaults.findings_prefix),
             metrics=names("EVAL_METRICS") or defaults.metrics,
             retrieval_results=int(env.get("EVAL_RETRIEVAL_RESULTS", defaults.retrieval_results)),
+            warmup_budget_seconds=float(
+                env.get("EVAL_WARMUP_BUDGET_SECONDS", defaults.warmup_budget_seconds)
+            ),
             lookback_days=int(env.get("EVAL_LOOKBACK_DAYS", defaults.lookback_days)),
             event_bus_name=env.get("EVAL_EVENT_BUS", defaults.event_bus_name),
             faithfulness_threshold=number(
@@ -355,12 +363,55 @@ class HallucinationMonitor:
         s3_client=None,
         cloudwatch_client=None,
         events_client=None,
+        retrieval_client=None,
+        sleep=time.sleep,
     ):
         self.config = config
+        self._retrieval = retrieval_client
+        self._sleep = sleep
         self._bedrock = bedrock_client
         self._s3 = s3_client
         self._cloudwatch = cloudwatch_client
         self._events = events_client
+
+    @property
+    def retrieval(self):
+        if self._retrieval is None:
+            self._retrieval = boto3.client("bedrock-agent-runtime", region_name=self.config.region)
+        return self._retrieval
+
+    def warm_up_knowledge_base(self) -> int:
+        """Wake a paused Aurora knowledge base before an evaluation job starts.
+
+        The job's own RetrieveAndGenerate calls are made by Bedrock and cannot be
+        retried from here, so one Retrieve is retried with backoff and jitter
+        until the database answers. Returns the number of attempts made.
+        """
+        budget = self.config.warmup_budget_seconds
+        if budget <= 0:
+            return 0
+        deadline = time.monotonic() + budget
+        attempt = 0
+        while True:
+            attempt += 1
+            try:
+                self.retrieval.retrieve(
+                    knowledgeBaseId=self.config.knowledge_base_id,
+                    retrievalQuery={"text": "warm-up"},
+                    retrievalConfiguration={"vectorSearchConfiguration": {"numberOfResults": 1}},
+                )
+                return attempt
+            except Exception as error:
+                code = getattr(error, "response", {}).get("Error", {}).get("Code", "")
+                if code in ("AccessDeniedException", "ResourceNotFoundException"):
+                    raise
+                ceiling = min(15.0, 2.0 ** (attempt - 1))
+                delay = random.uniform(ceiling / 2, ceiling)
+                if time.monotonic() + delay > deadline:
+                    raise
+                logger.info("Knowledge base not ready (%s); retry %d in %.1fs",
+                            type(error).__name__, attempt, delay)
+                self._sleep(delay)
 
     @property
     def bedrock(self):
@@ -477,6 +528,7 @@ class HallucinationMonitor:
 
         now = now or datetime.now(timezone.utc)
         job_name = f"{self.config.job_prefix}-{now:%Y%m%d-%H%M%S}"[:MAX_JOB_NAME_CHARS]
+        self.warm_up_knowledge_base()
         response = self.bedrock.create_evaluation_job(**self.build_job_request(job_name))
         logger.info("Started evaluation job %s (%s)", job_name, response.get("jobArn"))
         return {"started": True, "job_name": job_name, "job_arn": response.get("jobArn", "")}

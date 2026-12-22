@@ -13,9 +13,13 @@ WARNING: the corpus is synthetic.
 
 import json
 import os
+import random
 import re
+import time
 
 import boto3
+from botocore.config import Config
+from botocore.exceptions import BotoCoreError, ClientError
 
 BUCKET = os.environ["CORPUS_BUCKET"]
 CORPUS_PREFIX = os.environ.get("CORPUS_PREFIX", "corpus/").strip("/")
@@ -24,9 +28,50 @@ KNOWLEDGE_BASE_ID = os.environ.get("KNOWLEDGE_BASE_ID", "")
 DEAL_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 TOOL_NAME_DELIMITER = "___"
 MAX_RESULTS = 20
+# Set by the CDK stack from infra/cdk.json; the fallbacks only apply to a local run.
+DEFAULT_RESULTS = int(os.environ.get("KB_NUMBER_OF_RESULTS", "15"))
+SEARCH_TYPE = os.environ.get("KB_SEARCH_TYPE", "")
+RETRY_BUDGET_SECONDS = float(os.environ.get("KB_RETRY_BUDGET_SECONDS", "75"))
+
+# The Aurora knowledge base pauses when idle; the first query afterwards can fail
+# while it resumes, so retrieval is retried with backoff and jitter.
+RETRYABLE_CODES = {
+    "ThrottlingException", "ServiceUnavailableException", "InternalServerException",
+    "DependencyFailedException", "BadGatewayException", "DatabaseResumingException",
+}
+RESUMING_HINTS = ("resum", "auto-pause", "autopause", "paused")
 
 _s3 = boto3.client("s3")
-_kb = boto3.client("bedrock-agent-runtime")
+_kb = boto3.client(
+    "bedrock-agent-runtime",
+    config=Config(connect_timeout=10, read_timeout=60, retries={"max_attempts": 1}),
+)
+
+
+def is_retryable(error):
+    if isinstance(error, ClientError):
+        details = error.response.get("Error", {})
+        message = str(details.get("Message", "")).lower()
+        return details.get("Code") in RETRYABLE_CODES or any(h in message for h in RESUMING_HINTS)
+    return isinstance(error, BotoCoreError)  # timeouts and connection errors
+
+
+def call_with_retry(operation, budget_seconds=None, sleep=time.sleep, clock=time.monotonic):
+    budget_seconds = RETRY_BUDGET_SECONDS if budget_seconds is None else budget_seconds
+    deadline = clock() + budget_seconds
+    attempt = 0
+    while True:
+        try:
+            return operation()
+        except Exception as error:
+            if not is_retryable(error):
+                raise
+            attempt += 1
+            ceiling = min(15.0, 2.0 ** (attempt - 1))
+            delay = random.uniform(ceiling / 2, ceiling)
+            if clock() + delay > deadline:
+                raise
+            sleep(delay)
 
 
 def list_deal_documents(event):
@@ -53,21 +98,37 @@ def search_contract_corpus(event):
     if not KNOWLEDGE_BASE_ID:
         return {"error": "Knowledge Base is not configured"}
 
-    top_k = max(1, min(int(event.get("top_k", 5)), MAX_RESULTS))
-    response = _kb.retrieve(
+    top_k = max(1, min(int(event.get("top_k") or DEFAULT_RESULTS), MAX_RESULTS))
+    vector_search = {"numberOfResults": top_k}
+    if SEARCH_TYPE:
+        vector_search["overrideSearchType"] = SEARCH_TYPE
+    response = call_with_retry(lambda: _kb.retrieve(
         knowledgeBaseId=KNOWLEDGE_BASE_ID,
         retrievalQuery={"text": query},
-        retrievalConfiguration={"vectorSearchConfiguration": {"numberOfResults": top_k}},
-    )
-    passages = [
-        {
-            "content": result.get("content", {}).get("text", ""),
-            "score": result.get("score"),
-            "source_uri": result.get("location", {}).get("s3Location", {}).get("uri", ""),
-        }
-        for result in response.get("retrievalResults", [])
-    ]
-    return {"query": query, "passages": passages, "count": len(passages), "is_synthetic": True}
+        retrievalConfiguration={"vectorSearchConfiguration": vector_search},
+    ))
+    passages = [passage_from(result) for result in response.get("retrievalResults", [])]
+    # With hierarchical chunking, passages that share a parent section are merged,
+    # so count can be lower than requested.
+    return {"query": query, "passages": passages, "count": len(passages),
+            "requested": top_k, "is_synthetic": True}
+
+
+def passage_from(result):
+    content = result.get("content", {})
+    metadata = result.get("metadata", {}) or {}
+    source_uri = result.get("location", {}).get("s3Location", {}).get("uri", "")
+    return {
+        "content": content.get("text", ""),
+        "content_type": content.get("type", "TEXT"),
+        "score": result.get("score"),
+        "source_uri": source_uri,
+        # Images the parser extracted, stored in the multimodal bucket.
+        "image_uris": sorted({
+            v for v in metadata.values()
+            if isinstance(v, str) and v.startswith("s3://") and v != source_uri
+        }),
+    }
 
 
 TOOLS = {
